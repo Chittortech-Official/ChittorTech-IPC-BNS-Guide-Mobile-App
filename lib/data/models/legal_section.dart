@@ -1,0 +1,133 @@
+import '../../core/l10n/app_strings.dart';
+
+enum VerificationStatus {
+  verified,
+  pendingVerification,
+  needsReview;
+
+  static VerificationStatus fromString(String? raw) {
+    return switch (raw) {
+      'verified' => VerificationStatus.verified,
+      'needs_review' => VerificationStatus.needsReview,
+      _ => VerificationStatus.pendingVerification,
+    };
+  }
+}
+
+class LegalSection {
+  const LegalSection({
+    required this.id,
+    required this.actCode,
+    required this.sectionNumber,
+    required this.sectionSortKey,
+    this.chapterNumber,
+    this.chapterTitleEn,
+    this.chapterTitleHi,
+    required this.sectionTitleEn,
+    this.sectionTitleHi,
+    required this.legalTextEn,
+    this.legalTextHi,
+    this.shortExplanationEn,
+    this.shortExplanationHi,
+    this.keywordsEn,
+    this.keywordsHi,
+    this.effectiveDate,
+    required this.amendmentVersion,
+    this.sourceId,
+    required this.sourceUrl,
+    this.sourceDocumentId,
+    required this.verificationStatus,
+    this.lastVerifiedAt,
+  });
+
+  final String id;
+  final String actCode;
+  final String sectionNumber;
+  final String sectionSortKey;
+  final String? chapterNumber;
+  final String? chapterTitleEn;
+  final String? chapterTitleHi;
+  final String sectionTitleEn;
+  final String? sectionTitleHi;
+  final String legalTextEn;
+  final String? legalTextHi;
+  final String? shortExplanationEn;
+  final String? shortExplanationHi;
+  final String? keywordsEn;
+  final String? keywordsHi;
+  final String? effectiveDate;
+  final String amendmentVersion;
+  final String? sourceId;
+  final String sourceUrl;
+  final String? sourceDocumentId;
+  final VerificationStatus verificationStatus;
+  final String? lastVerifiedAt;
+
+  String get shortActLabel => switch (actCode) {
+        'IPC_1860' => 'IPC',
+        'BNS_2023' => 'BNS',
+        'CRPC_1973' => 'CrPC',
+        'BNSS_2023' => 'BNSS',
+        'IEA_1872' => 'IEA',
+        'BSA_2023' => 'BSA',
+        _ => actCode,
+      };
+
+  String get displayCode => '$shortActLabel $sectionNumber';
+
+  String localizedTitle(AppLanguage lang) {
+    if (lang == AppLanguage.hi && sectionTitleHi != null && sectionTitleHi!.isNotEmpty) {
+      return sectionTitleHi!;
+    }
+    return sectionTitleEn;
+  }
+
+  String localizedText(AppLanguage lang) {
+    if (lang == AppLanguage.hi && legalTextHi != null && legalTextHi!.isNotEmpty) {
+      return legalTextHi!;
+    }
+    return legalTextEn;
+  }
+
+  String? localizedExplanation(AppLanguage lang) {
+    if (lang == AppLanguage.hi && shortExplanationHi != null && shortExplanationHi!.isNotEmpty) {
+      return shortExplanationHi;
+    }
+    return shortExplanationEn;
+  }
+
+  String? localizedChapterTitle(AppLanguage lang) {
+    if (lang == AppLanguage.hi && chapterTitleHi != null && chapterTitleHi!.isNotEmpty) {
+      return chapterTitleHi;
+    }
+    return chapterTitleEn;
+  }
+
+  factory LegalSection.fromMap(Map<String, Object?> map) {
+    return LegalSection(
+      id: map['id'] as String,
+      actCode: map['act_code'] as String,
+      sectionNumber: map['section_number'] as String,
+      sectionSortKey: map['section_sort_key'] as String,
+      chapterNumber: map['chapter_number'] as String?,
+      chapterTitleEn: map['chapter_title_en'] as String?,
+      chapterTitleHi: map['chapter_title_hi'] as String?,
+      sectionTitleEn: map['section_title_en'] as String,
+      sectionTitleHi: map['section_title_hi'] as String?,
+      legalTextEn: map['legal_text_en'] as String,
+      legalTextHi: map['legal_text_hi'] as String?,
+      shortExplanationEn: map['short_explanation_en'] as String?,
+      shortExplanationHi: map['short_explanation_hi'] as String?,
+      keywordsEn: map['keywords_en'] as String?,
+      keywordsHi: map['keywords_hi'] as String?,
+      effectiveDate: map['effective_date'] as String?,
+      amendmentVersion: (map['amendment_version'] as String?) ?? 'original',
+      sourceId: map['source_id'] as String?,
+      sourceUrl: map['source_url'] as String,
+      sourceDocumentId: map['source_document_id'] as String?,
+      verificationStatus: VerificationStatus.fromString(map['verification_status'] as String?),
+      lastVerifiedAt: map['last_verified_at'] as String?,
+    );
+  }
+}
+

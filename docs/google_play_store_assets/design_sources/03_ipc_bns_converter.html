@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .stage {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 52px;
+      position: relative;
+      z-index: 2;
+    }
+    .phone-conv {
+      width: 660px;
+      transform: translateX(-18px);
+    }
+    .badge-float {
+      position: absolute;
+      right: 68px;
+      top: 140px;
+      padding: 20px 28px;
+      border-radius: 24px;
+      background: rgba(11, 37, 69, 0.92);
+      border: 1.5px solid rgba(246, 173, 85, 0.55);
+      box-shadow: 0 20px 44px rgba(2, 8, 23, 0.45);
+      z-index: 5;
+      text-align: center;
+    }
+    .badge-float .top {
+      font-size: 20px;
+      font-weight: 700;
+      color: #FCD34D;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .badge-float .val {
+      font-size: 32px;
+      font-weight: 800;
+      color: #F8FAFC;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas bg-navy-gold">
+    <div class="grid-overlay"></div>
+    <div class="header-block">
+      <div class="eyebrow eyebrow-gold">IPC ⇄ BNS Mapping</div>
+      <h1 class="headline">Compare IPC &amp;<br>BNS Sections</h1>
+      <div class="gold-rule"></div>
+      <p class="subhead">Explore available section mappings in one place.</p>
+    </div>
+    <div class="stage">
+      <div class="badge-float">
+        <div class="top">Mappings</div>
+        <div class="val">1:1 &amp; 1:N</div>
+      </div>
+      <div class="phone-frame phone-conv">
+        <div class="camera-dot"></div>
+        <div class="phone-screen-wrap">
+          <img src="../source_screenshots/04_converter.png" alt="IPC BNS Converter">
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+

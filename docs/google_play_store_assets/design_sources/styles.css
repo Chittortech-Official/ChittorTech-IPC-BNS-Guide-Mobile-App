@@ -1,0 +1,207 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Segoe UI', 'Nirmala UI', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.canvas {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Subtle architectural grid overlay */
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 72px 72px;
+  pointer-events: none;
+}
+
+.grid-overlay.dark-lines {
+  background-image:
+    linear-gradient(rgba(11, 37, 69, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 37, 69, 0.04) 1px, transparent 1px);
+}
+
+/* Background Themes */
+.bg-navy-gold {
+  background: radial-gradient(circle at 75% 20%, rgba(212, 160, 57, 0.18), transparent 48%),
+              radial-gradient(circle at 20% 80%, rgba(30, 58, 95, 0.65), transparent 55%),
+              linear-gradient(155deg, #05132E 0%, #0B2545 55%, #12335E 100%);
+  color: #F8FAFC;
+}
+
+.bg-slate-royal {
+  background: radial-gradient(circle at 20% 18%, rgba(56, 189, 248, 0.14), transparent 45%),
+              radial-gradient(circle at 82% 75%, rgba(212, 160, 57, 0.16), transparent 50%),
+              linear-gradient(160deg, #071936 0%, #102C54 55%, #183C6E 100%);
+  color: #F8FAFC;
+}
+
+.bg-light-studio {
+  background: radial-gradient(circle at 80% 15%, rgba(212, 160, 57, 0.16), transparent 45%),
+              radial-gradient(circle at 15% 85%, rgba(15, 118, 110, 0.10), transparent 50%),
+              linear-gradient(165deg, #F8FAFC 0%, #E8EFF8 55%, #DCE7F5 100%);
+  color: #0B2545;
+}
+
+.bg-navy-teal {
+  background: radial-gradient(circle at 78% 22%, rgba(45, 212, 191, 0.18), transparent 48%),
+              radial-gradient(circle at 20% 80%, rgba(212, 160, 57, 0.12), transparent 50%),
+              linear-gradient(160deg, #05182E 0%, #0B2A46 52%, #0F3E56 100%);
+  color: #F8FAFC;
+}
+
+/* Typography */
+.header-block {
+  position: relative;
+  z-index: 3;
+  padding: 96px 84px 0 84px;
+}
+
+.header-block.center {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+
+.eyebrow-gold {
+  background: rgba(212, 160, 57, 0.16);
+  border: 1.5px solid rgba(246, 173, 85, 0.45);
+  color: #FCD34D;
+}
+
+.eyebrow-teal {
+  background: rgba(45, 212, 191, 0.16);
+  border: 1.5px solid rgba(94, 234, 212, 0.45);
+  color: #5EEAD4;
+}
+
+.eyebrow-navy {
+  background: rgba(11, 37, 69, 0.08);
+  border: 1.5px solid rgba(11, 37, 69, 0.22);
+  color: #0B2545;
+}
+
+h1.headline {
+  font-size: 80px;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -1.5px;
+  margin-bottom: 24px;
+}
+
+.gold-rule {
+  width: 96px;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #D4A039, #FCD34D);
+  margin-bottom: 24px;
+}
+
+p.subhead {
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.38;
+  max-width: 880px;
+  opacity: 0.88;
+}
+
+/* Realistic Android Smartphone Mockup */
+.phone-frame {
+  position: relative;
+  border-radius: 58px;
+  padding: 18px;
+  background: linear-gradient(145deg, #2A3548 0%, #0F172A 45%, #1E293B 100%);
+  box-shadow:
+    0 42px 90px rgba(2, 8, 23, 0.62),
+    0 12px 28px rgba(2, 8, 23, 0.38),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.16);
+}
+
+.phone-frame.light-shadow {
+  box-shadow:
+    0 42px 90px rgba(11, 37, 69, 0.28),
+    0 12px 28px rgba(11, 37, 69, 0.16),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.22);
+}
+
+.phone-screen-wrap {
+  position: relative;
+  width: 100%;
+  border-radius: 42px;
+  overflow: hidden;
+  background: #0F172A;
+}
+
+.phone-screen-wrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Punch-hole camera accent */
+.camera-dot {
+  position: absolute;
+  top: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #090D16;
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  z-index: 5;
+}
+
+.brand-footer {
+  position: absolute;
+  bottom: 38px;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  opacity: 0.85;
+}
+
+.brand-footer img {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+}
+

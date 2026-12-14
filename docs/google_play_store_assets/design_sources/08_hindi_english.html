@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .bilingual-sub {
+      margin-top: 16px;
+      font-size: 32px;
+      font-weight: 600;
+      color: #FCD34D;
+    }
+    .dual-stage {
+      flex: 1;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 64px;
+    }
+    .phone-left {
+      width: 500px;
+      transform: translateX(36px) translateY(60px) rotate(-3deg);
+      z-index: 2;
+    }
+    .phone-right {
+      width: 500px;
+      transform: translateX(-36px) translateY(0px) rotate(3deg);
+      z-index: 3;
+    }
+    .lang-tag {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 8px 22px;
+      border-radius: 999px;
+      font-size: 22px;
+      font-weight: 700;
+      background: #0B2545;
+      border: 1.5px solid #F6AD55;
+      color: #FCD34D;
+      z-index: 6;
+      white-space: nowrap;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas bg-navy-gold">
+    <div class="grid-overlay"></div>
+    <div class="header-block center">
+      <div class="eyebrow eyebrow-gold">Bilingual Interface</div>
+      <h1 class="headline">Designed for<br>Hindi &amp; English</h1>
+      <div class="gold-rule"></div>
+      <p class="subhead">Switch between supported languages with ease.</p>
+      <p class="bilingual-sub">हिन्दी और अंग्रेज़ी में उपलब्ध</p>
+    </div>
+    <div class="dual-stage">
+      <div class="phone-frame phone-left">
+        <div class="lang-tag">English</div>
+        <div class="camera-dot"></div>
+        <div class="phone-screen-wrap">
+          <img src="../source_screenshots/01_home_en.png" alt="English Home">
+        </div>
+      </div>
+      <div class="phone-frame phone-right">
+        <div class="lang-tag">हिन्दी</div>
+        <div class="camera-dot"></div>
+        <div class="phone-screen-wrap">
+          <img src="../source_screenshots/02_home_hi.png" alt="Hindi Home">
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+

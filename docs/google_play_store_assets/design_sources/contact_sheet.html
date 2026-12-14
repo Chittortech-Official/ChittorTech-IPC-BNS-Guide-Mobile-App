@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 2200px;
+      height: 1750px;
+      background: #071226;
+      color: #F8FAFC;
+      font-family: 'Segoe UI', 'Nirmala UI', system-ui, sans-serif;
+      padding: 48px;
+    }
+    .title-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+      border-bottom: 2px solid rgba(246, 173, 85, 0.35);
+      padding-bottom: 20px;
+    }
+    .title-bar h1 { font-size: 38px; font-weight: 800; }
+    .title-bar span { font-size: 22px; color: #FCD34D; font-weight: 600; }
+    .top-row {
+      display: flex;
+      gap: 36px;
+      align-items: center;
+      margin-bottom: 36px;
+    }
+    .card {
+      background: #0E1F3D;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card label { font-size: 16px; font-weight: 700; color: #CBD5E1; }
+    .icon-img { width: 220px; height: 220px; border-radius: 32px; }
+    .fg-img { width: 720px; height: 351px; border-radius: 12px; }
+    .shots-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .shot-img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="title-bar">
+    <h1>ChittorTech IPC BNS Guide — Google Play Store Asset Contact Sheet</h1>
+    <span>com.chittortech.police_legal_assistant</span>
+  </div>
+  <div class="top-row">
+    <div class="card">
+      <label>App Icon (512 &times; 512)</label>
+      <img class="icon-img" src="../app_icon/play_store_app_icon_512.png" alt="Icon">
+    </div>
+    <div class="card">
+      <label>Feature Graphic (1024 &times; 500)</label>
+      <img class="fg-img" src="../feature_graphic/play_store_feature_graphic_1024x500.png" alt="Feature Graphic">
+    </div>
+  </div>
+  <div class="shots-grid">
+    <div class="card"><label>01_app_introduction.png</label><img class="shot-img" src="../phone_screenshots/01_app_introduction.png"></div>
+    <div class="card"><label>02_legal_search.png</label><img class="shot-img" src="../phone_screenshots/02_legal_search.png"></div>
+    <div class="card"><label>03_ipc_bns_converter.png</label><img class="shot-img" src="../phone_screenshots/03_ipc_bns_converter.png"></div>
+    <div class="card"><label>04_legal_changes.png</label><img class="shot-img" src="../phone_screenshots/04_legal_changes.png"></div>
+    <div class="card"><label>05_quick_book.png</label><img class="shot-img" src="../phone_screenshots/05_quick_book.png"></div>
+    <div class="card"><label>06_situation_finder.png</label><img class="shot-img" src="../phone_screenshots/06_situation_finder.png"></div>
+    <div class="card"><label>07_offline_reference.png</label><img class="shot-img" src="../phone_screenshots/07_offline_reference.png"></div>
+    <div class="card"><label>08_hindi_english.png</label><img class="shot-img" src="../phone_screenshots/08_hindi_english.png"></div>
+  </div>
+</body>
+</html>
+

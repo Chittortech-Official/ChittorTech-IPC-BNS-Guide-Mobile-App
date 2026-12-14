@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .pills-row {
+      display: flex;
+      gap: 14px;
+      margin-top: 30px;
+    }
+    .q-pill {
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      font-size: 24px;
+      font-weight: 600;
+      color: #E2E8F0;
+    }
+    .stage {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 48px;
+      position: relative;
+      z-index: 2;
+    }
+    .phone-angled {
+      width: 650px;
+      transform: rotate(-2.5deg) translateX(22px);
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas bg-slate-royal">
+    <div class="grid-overlay"></div>
+    <div class="header-block">
+      <div class="eyebrow eyebrow-gold">Instant Legal Search</div>
+      <h1 class="headline">Find Legal<br>Sections Faster</h1>
+      <div class="gold-rule"></div>
+      <p class="subhead">Search by section number, keyword, or legal terminology.</p>
+      <div class="pills-row">
+        <span class="q-pill">IPC 302</span>
+        <span class="q-pill">BNS 103(1)</span>
+        <span class="q-pill">Theft • चोरी</span>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="phone-frame phone-angled">
+        <div class="camera-dot"></div>
+        <div class="phone-screen-wrap">
+          <img src="../source_screenshots/03_search_ipc302.png" alt="Search IPC 302">
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+

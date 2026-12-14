@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .stage {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 56px;
+      position: relative;
+      z-index: 2;
+    }
+    .phone-hero {
+      width: 660px;
+    }
+    .aura {
+      position: absolute;
+      top: 460px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 820px;
+      height: 820px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 160, 57, 0.20) 0%, transparent 68%);
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas bg-navy-gold">
+    <div class="grid-overlay"></div>
+    <div class="aura"></div>
+    <div class="header-block center">
+      <div class="eyebrow eyebrow-gold">ChittorTech IPC BNS Guide</div>
+      <h1 class="headline">IPC &amp; BNS,<br>Made Simple</h1>
+      <div class="gold-rule"></div>
+      <p class="subhead">Explore legal provisions through a modern reference experience.</p>
+    </div>
+    <div class="stage">
+      <div class="phone-frame phone-hero">
+        <div class="camera-dot"></div>
+        <div class="phone-screen-wrap">
+          <img src="../source_screenshots/01_home_en.png" alt="Home Screen">
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+
