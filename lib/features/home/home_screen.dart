@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/l10n/app_strings.dart';
+import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/utils/debouncer.dart';
 import '../../data/providers/app_providers.dart';
 import '../../data/repositories/legal_repository.dart';
+import '../../shared/widgets/premium_ui_components.dart';
 import '../../shared/widgets/section_mapping_card.dart';
 import '../../shared/widgets/status_badges.dart';
 
@@ -18,23 +21,14 @@ class HomeScreen extends ConsumerStatefulWidget {
 }
 
 class _HomeScreenState extends ConsumerState<HomeScreen> {
-  final TextEditingController _searchController = TextEditingController();
-  final FocusNode _searchFocus = FocusNode();
-  final Debouncer _debouncer = Debouncer(milliseconds: 140);
-
+  final _searchController = TextEditingController();
+  final _searchFocus = FocusNode();
+  final _debouncer = Debouncer(milliseconds: 220);
   List<SectionWithMappings> _results = [];
+  int _totalResults = 0;
+  bool _hasMoreResults = false;
   bool _isSearching = false;
-  bool _hasFocused = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _searchFocus.addListener(() {
-      if (mounted) {
-        setState(() => _hasFocused = _searchFocus.hasFocus);
-      }
-    });
-  }
+  bool _loadingMore = false;
 
   @override
   void dispose() {
@@ -49,7 +43,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     if (query.isEmpty) {
       setState(() {
         _results = [];
+        _totalResults = 0;
+        _hasMoreResults = false;
         _isSearching = false;
+        _loadingMore = false;
       });
       return;
     }
@@ -57,133 +54,141 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     setState(() => _isSearching = true);
     _debouncer.run(() async {
       final repo = ref.read(legalRepositoryProvider);
-      final matches = await repo.searchSectionsWithMappings(query, limit: 15);
+      final page = await repo.searchSectionsWithMappingsPaged(query, limit: 30, offset: 0);
       if (mounted && _searchController.text.trim() == query) {
         setState(() {
-          _results = matches;
+          _results = page.items;
+          _totalResults = page.totalCount;
+          _hasMoreResults = page.hasMore;
           _isSearching = false;
         });
       }
     });
   }
 
+  Future<void> _loadMoreSearchResults() async {
+    final query = _searchController.text.trim();
+    if (query.isEmpty || _loadingMore || !_hasMoreResults) return;
+    setState(() => _loadingMore = true);
+    final page = await ref
+        .read(legalRepositoryProvider)
+        .searchSectionsWithMappingsPaged(query, limit: 30, offset: _results.length);
+    if (mounted && _searchController.text.trim() == query) {
+      setState(() {
+        _results = [..._results, ...page.items];
+        _totalResults = page.totalCount;
+        _hasMoreResults = page.hasMore;
+        _loadingMore = false;
+      });
+    }
+  }
+
+  void _applyQuickQuery(String query) {
+    _searchController.text = query;
+    _searchController.selection = TextSelection.collapsed(offset: query.length);
+    _onQueryChanged(query);
+  }
+
   @override
   Widget build(BuildContext context) {
     final lang = ref.watch(languageProvider);
     final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
     final recentsAsync = ref.watch(recentSectionsProvider);
-    final bookmarksAsync = ref.watch(bookmarksProvider);
+    final changesAsync = ref.watch(notableChangesProvider);
     final queryActive = _searchController.text.trim().isNotEmpty;
 
-    return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: AppSpacing.maxContentWidth),
-            child: CustomScrollView(
-              slivers: [
-                // Compact Branded Header
-                SliverToBoxAdapter(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      AppSpacing.md,
-                      AppSpacing.sm,
-                      AppSpacing.sm,
-                      AppSpacing.xs,
-                    ),
-                    child: Row(
-                      children: [
-                        Image.asset(
-                          AppConstants.officialLogoAsset,
-                          width: 34,
-                          height: 34,
-                          semanticLabel: AppConstants.appName,
+    final titleColor = isDark ? AppColors.textPrimaryDark : AppColors.primaryLight;
+    final headerSurface = isDark ? AppColors.surfaceDark : AppColors.surfaceLight;
+    final quickQueries = lang == AppLanguage.hi
+        ? const ['IPC 302', 'BNS 103(1)', 'IPC 420', 'चोरी']
+        : const ['IPC 302', 'BNS 103(1)', 'IPC 420', 'Theft'];
+
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
+      child: Scaffold(
+        body: SafeArea(
+          bottom: false,
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: AppSpacing.maxContentWidth),
+              child: CustomScrollView(
+                slivers: [
+                  // Refined Clean Surface Header (Deep Navy Title, Gold Accent, No Bright Blue)
+                  SliverToBoxAdapter(
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: headerSurface,
+                        border: Border(
+                          bottom: BorderSide(color: theme.colorScheme.outline, width: 0.8),
                         ),
-                        const SizedBox(width: AppSpacing.xs),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                AppStrings.get(lang, 'appTitle'),
-                                style: theme.textTheme.titleMedium,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                              const SizedBox(height: 3),
-                              Row(
-                                children: [
-                                  OfflineBadge(lang: lang),
-                                  const SizedBox(width: AppSpacing.xs),
-                                  Flexible(
-                                    child: Text(
-                                      AppStrings.get(lang, 'appSubtitle'),
-                                      style: theme.textTheme.bodySmall,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
+                      ),
+                      padding: const EdgeInsets.fromLTRB(
+                        AppSpacing.md,
+                        AppSpacing.sm,
+                        AppSpacing.xs,
+                        AppSpacing.sm,
+                      ),
+                      child: Row(
+                        children: [
+                          Image.asset(
+                            AppConstants.officialLogoAsset,
+                            width: 30,
+                            height: 30,
+                            semanticLabel: AppConstants.appName,
+                          ),
+                          const SizedBox(width: AppSpacing.xs),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  AppStrings.get(lang, 'appTitle'),
+                                  style: theme.textTheme.titleMedium?.copyWith(
+                                    color: titleColor,
+                                    fontWeight: FontWeight.w700,
                                   ),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ),
-                        Semantics(
-                          button: true,
-                          label: AppStrings.get(lang, 'language'),
-                          child: IconButton(
-                            visualDensity: VisualDensity.compact,
-                            tooltip: AppStrings.get(lang, 'language'),
-                            onPressed: () => setAppLanguage(
-                              ref,
-                              lang == AppLanguage.en ? AppLanguage.hi : AppLanguage.en,
-                            ),
-                            icon: Text(
-                              lang == AppLanguage.en ? 'हि' : 'EN',
-                              style: theme.textTheme.labelLarge?.copyWith(
-                                color: theme.colorScheme.primary,
-                              ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                                Text(
+                                  AppStrings.get(lang, 'appSubtitle'),
+                                  style: theme.textTheme.bodySmall,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ],
                             ),
                           ),
-                        ),
-                        Semantics(
-                          button: true,
-                          label: AppStrings.get(lang, 'settings'),
-                          child: IconButton(
-                            visualDensity: VisualDensity.compact,
-                            tooltip: AppStrings.get(lang, 'settings'),
+                          TextButton(
+                            onPressed: () {
+                              ref.read(languageProvider.notifier).state =
+                                  lang == AppLanguage.en ? AppLanguage.hi : AppLanguage.en;
+                            },
+                            style: TextButton.styleFrom(
+                              minimumSize: const Size(40, 36),
+                              padding: const EdgeInsets.symmetric(horizontal: 8),
+                            ),
+                            child: Text(lang == AppLanguage.en ? 'हिन्दी' : 'EN'),
+                          ),
+                          IconButton(
+                            tooltip: AppStrings.get(lang, 'settingsTitle'),
                             onPressed: () => context.push('/settings'),
-                            icon: const Icon(Icons.tune_rounded, size: 22),
+                            icon: const Icon(Icons.settings_outlined),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
-                ),
 
-                // Hero Search Input
-                SliverToBoxAdapter(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      AppSpacing.md,
-                      AppSpacing.md,
-                      AppSpacing.md,
-                      AppSpacing.xs,
-                    ),
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 180),
-                      curve: Curves.easeOutCubic,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
-                        boxShadow: _hasFocused
-                            ? [
-                                BoxShadow(
-                                  color: theme.colorScheme.primary.withValues(alpha: 0.08),
-                                  blurRadius: 14,
-                                  offset: const Offset(0, 4),
-                                ),
-                              ]
-                            : const [],
+                  // Search Bar
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(
+                        AppSpacing.md,
+                        AppSpacing.sm,
+                        AppSpacing.md,
+                        AppSpacing.xs,
                       ),
                       child: TextField(
                         controller: _searchController,
@@ -191,11 +196,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         onChanged: _onQueryChanged,
                         textInputAction: TextInputAction.search,
                         decoration: InputDecoration(
-                          hintText: AppStrings.get(lang, 'searchPlaceholder'),
+                          hintText: AppStrings.get(lang, 'searchHint'),
                           prefixIcon: const Icon(Icons.search_rounded),
                           suffixIcon: queryActive
                               ? IconButton(
-                                  tooltip: AppStrings.get(lang, 'clearSearch'),
                                   icon: const Icon(Icons.close_rounded),
                                   onPressed: () {
                                     _searchController.clear();
@@ -207,306 +211,327 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       ),
                     ),
                   ),
-                ),
 
-                if (!queryActive)
-                  SliverToBoxAdapter(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-                      child: Text(
-                        AppStrings.get(lang, 'searchExamples'),
-                        style: theme.textTheme.bodySmall,
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-                  ),
-
-                // Search Results or Dashboard
-                if (queryActive) ...[
-                  if (_isSearching)
-                    const SliverToBoxAdapter(
-                      child: Padding(
-                        padding: EdgeInsets.all(AppSpacing.lg),
+                  if (queryActive) ...[
+                    if (_isSearching)
+                      const SliverFillRemaining(
+                        hasScrollBody: false,
                         child: Center(child: CircularProgressIndicator.adaptive()),
-                      ),
-                    )
-                  else if (_results.isEmpty)
-                    SliverToBoxAdapter(
-                      child: EmptyStateView(
-                        icon: Icons.search_off_rounded,
-                        title: AppStrings.get(lang, 'noResultsTitle'),
-                        subtitle: AppStrings.get(lang, 'noResultsBody'),
-                      ),
-                    )
-                  else
-                    SliverPadding(
-                      padding: const EdgeInsets.all(AppSpacing.md),
-                      sliver: SliverList.separated(
-                        itemCount: _results.length,
-                        separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.xs),
-                        itemBuilder: (context, index) {
-                          final item = _results[index];
-                          return SectionMappingCard(
-                            item: item,
-                            lang: lang,
-                            onTap: () => context.push('/section/${item.section.id}'),
-                          );
-                        },
-                      ),
-                    ),
-                ] else ...[
-                  // 2x2 Balanced Action Grid (fits cleanly above the fold)
-                  SliverToBoxAdapter(
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(
-                        AppSpacing.md,
-                        AppSpacing.md,
-                        AppSpacing.md,
-                        AppSpacing.xs,
-                      ),
-                      child: Text(
-                        AppStrings.get(lang, 'coreFeatures'),
-                        style: theme.textTheme.labelLarge?.copyWith(
-                          color: theme.colorScheme.primary,
+                      )
+                    else if (_results.isEmpty)
+                      SliverFillRemaining(
+                        hasScrollBody: false,
+                        child: EmptyStateView(
+                          icon: Icons.search_off_rounded,
+                          title: AppStrings.get(lang, 'noResultsTitle'),
+                          subtitle: AppStrings.get(lang, 'noResultsBody'),
+                        ),
+                      )
+                    else ...[
+                      SliverToBoxAdapter(
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.md, 0),
+                          child: SectionHeaderLabel(
+                            title: 'Showing ${_results.length} of $_totalResults ${AppStrings.get(lang, 'provisionsLabel')}',
+                          ),
                         ),
                       ),
-                    ),
-                  ),
-                  SliverToBoxAdapter(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-                      child: Column(
-                        children: [
-                          IntrinsicHeight(
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                Expanded(
-                                  child: _ActionTile(
-                                    icon: Icons.swap_horiz_rounded,
-                                    title: AppStrings.get(lang, 'featureConverterTitle'),
-                                    subtitle: AppStrings.get(lang, 'featureConverterDesc'),
-                                    onTap: () => context.push('/converter'),
-                                  ),
+                      SliverPadding(
+                        padding: const EdgeInsets.all(AppSpacing.md),
+                        sliver: SliverList.separated(
+                          itemCount: _results.length + (_hasMoreResults ? 1 : 0),
+                          separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.xs),
+                          itemBuilder: (context, index) {
+                            if (index == _results.length) {
+                              return Padding(
+                                padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+                                child: Center(
+                                  child: _loadingMore
+                                      ? const CircularProgressIndicator.adaptive()
+                                      : OutlinedButton(
+                                          onPressed: _loadMoreSearchResults,
+                                          child: Text('Load more (${_totalResults - _results.length} remaining)'),
+                                        ),
                                 ),
-                                const SizedBox(width: AppSpacing.xs),
-                                Expanded(
-                                  child: _ActionTile(
-                                    icon: Icons.compare_arrows_rounded,
-                                    title: AppStrings.get(lang, 'featureChangedTitle'),
-                                    subtitle: AppStrings.get(lang, 'featureChangedDesc'),
-                                    onTap: () => context.push('/notable-changes'),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(height: AppSpacing.xs),
-                          IntrinsicHeight(
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                Expanded(
-                                  child: _ActionTile(
-                                    icon: Icons.bookmark_outline_rounded,
-                                    title: AppStrings.get(lang, 'featureQuickBookTitle'),
-                                    subtitle: AppStrings.get(lang, 'featureQuickBookDesc'),
-                                    badgeCount: bookmarksAsync.valueOrNull?.length,
-                                    onTap: () => context.push('/quick-book'),
-                                  ),
-                                ),
-                                const SizedBox(width: AppSpacing.xs),
-                                Expanded(
-                                  child: _ActionTile(
-                                    icon: Icons.fact_check_outlined,
-                                    title: AppStrings.get(lang, 'featureSituationTitle'),
-                                    subtitle: AppStrings.get(lang, 'featureSituationDesc'),
-                                    onTap: () => context.push('/situations'),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
+                              );
+                            }
+                            final item = _results[index];
+                            return SectionMappingCard(
+                              item: item,
+                              lang: lang,
+                              onTap: () => context.push('/section/${item.section.id}'),
+                            );
+                          },
+                        ),
                       ),
-                    ),
-                  ),
+                    ],
+                  ] else ...[
+                    // Development Dataset Preview Indicator (only when USE_STAGING_DB=true)
+                    if (AppConstants.useStagingDataset)
+                      SliverToBoxAdapter(
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.md, AppSpacing.xs),
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
+                            onTap: () => _showDevDatasetDialog(context),
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                              decoration: BoxDecoration(
+                                color: theme.colorScheme.secondaryContainer.withValues(alpha: 0.45),
+                                borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
+                                border: Border.all(color: theme.colorScheme.secondary.withValues(alpha: 0.45)),
+                              ),
+                              child: Row(
+                                children: [
+                                  Icon(Icons.science_outlined, size: 15, color: theme.colorScheme.secondary),
+                                  const SizedBox(width: 6),
+                                  Expanded(
+                                    child: Text(
+                                      'LEGAL DATASET — DEVELOPMENT PREVIEW (Tap for DB stats)',
+                                      style: theme.textTheme.labelSmall?.copyWith(
+                                        color: theme.colorScheme.onSecondaryContainer,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                  ),
+                                  Icon(Icons.info_outline_rounded, size: 15, color: theme.colorScheme.secondary),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
 
-                  // Compact Transitional Notice
-                  SliverToBoxAdapter(
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(
-                        AppSpacing.md,
-                        AppSpacing.md,
-                        AppSpacing.md,
-                        AppSpacing.xs,
+                    // Quick-Query Chips
+                    SliverToBoxAdapter(
+                      child: SizedBox(
+                        height: 36,
+                        child: ListView.separated(
+                          scrollDirection: Axis.horizontal,
+                          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                          itemCount: quickQueries.length,
+                          separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.xs),
+                          itemBuilder: (context, index) {
+                            final q = quickQueries[index];
+                            final chipAccent = isDark ? AppColors.tabHomeDark : AppColors.tabHomeLight;
+                            return ActionChip(
+                              label: Text(
+                                q,
+                                style: theme.textTheme.labelSmall?.copyWith(
+                                  color: chipAccent,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              visualDensity: VisualDensity.compact,
+                              onPressed: () => _applyQuickQuery(q),
+                            );
+                          },
+                        ),
                       ),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: AppSpacing.sm,
-                          vertical: 10,
+                    ),
+
+                    // Direct Browse All IPC / BNS Entry Buttons
+                    SliverToBoxAdapter(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.sm, AppSpacing.md, 0),
+                        child: Consumer(
+                          builder: (context, ref, _) {
+                            final info = ref.watch(datasetInfoProvider).valueOrNull;
+                            final ipcCount = info?.ipcCount ?? 574;
+                            final bnsCount = info?.bnsNumberedCount ?? 358;
+                            return Row(
+                              children: [
+                                Expanded(
+                                  child: OutlinedButton.icon(
+                                    onPressed: () {
+                                      ref.read(converterActFilterProvider.notifier).state = 'IPC_1860';
+                                      StatefulNavigationShell.of(context).goBranch(1);
+                                    },
+                                    icon: const Icon(Icons.gavel_rounded, size: 16),
+                                    label: Text('Browse IPC ($ipcCount)'),
+                                  ),
+                                ),
+                                const SizedBox(width: AppSpacing.xs),
+                                Expanded(
+                                  child: OutlinedButton.icon(
+                                    onPressed: () {
+                                      ref.read(converterActFilterProvider.notifier).state = 'BNS_2023';
+                                      StatefulNavigationShell.of(context).goBranch(1);
+                                    },
+                                    icon: const Icon(Icons.menu_book_rounded, size: 16),
+                                    label: Text('Browse BNS ($bnsCount)'),
+                                  ),
+                                ),
+                              ],
+                            );
+                          },
                         ),
-                        decoration: BoxDecoration(
-                          color: theme.colorScheme.surfaceContainerHighest,
-                          borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
+                      ),
+                    ),
+
+                    // Legal Transition Notice
+                    SliverToBoxAdapter(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.sm, AppSpacing.md, 0),
+                        child: Container(
+                          padding: const EdgeInsets.all(AppSpacing.sm),
+                          decoration: BoxDecoration(
+                            color: theme.colorScheme.surfaceContainerHighest,
+                            borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                            border: Border.all(color: theme.colorScheme.outline, width: 0.8),
+                          ),
+                          child: Row(
+                            children: [
+                              Icon(Icons.info_outline_rounded, size: 18, color: theme.colorScheme.primary),
+                              const SizedBox(width: AppSpacing.xs),
+                              Expanded(
+                                child: Text(
+                                  AppStrings.get(lang, 'bnsEffectiveBanner'),
+                                  style: theme.textTheme.bodySmall,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Icon(
-                              Icons.info_outline_rounded,
-                              size: 16,
-                              color: theme.colorScheme.primary,
-                            ),
-                            const SizedBox(width: AppSpacing.xs),
-                            Expanded(
+                      ),
+                    ),
+
+                    // Notable Changes Preview
+                    SliverToBoxAdapter(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, AppSpacing.xs),
+                        child: SectionHeaderLabel(title: AppStrings.get(lang, 'featureChangedTitle')),
+                      ),
+                    ),
+                    changesAsync.when(
+                      data: (items) {
+                        final preview = items.take(3).toList();
+                        if (preview.isEmpty) {
+                          return const SliverToBoxAdapter(child: SizedBox.shrink());
+                        }
+                        return SliverPadding(
+                          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                          sliver: SliverList.separated(
+                            itemCount: preview.length,
+                            separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.xs),
+                            itemBuilder: (context, index) {
+                              final c = preview[index];
+                              return Card(
+                                child: ListTile(
+                                  dense: true,
+                                  title: Text(
+                                    '${c.sourceSection?.displayCode ?? 'IPC'} → ${c.targetSection?.displayCode ?? 'BNS'}',
+                                    style: theme.textTheme.titleSmall,
+                                  ),
+                                  subtitle: Text(
+                                    c.localizedExplanation(lang),
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                  trailing: const Icon(Icons.chevron_right_rounded),
+                                  onTap: () => context.push('/comparison/${c.id}', extra: c),
+                                ),
+                              );
+                            },
+                          ),
+                        );
+                      },
+                      loading: () => const SliverToBoxAdapter(child: SizedBox.shrink()),
+                      error: (_, _) => const SliverToBoxAdapter(child: SizedBox.shrink()),
+                    ),
+
+                    // Recently Viewed
+                    SliverToBoxAdapter(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, AppSpacing.xs),
+                        child: SectionHeaderLabel(title: AppStrings.get(lang, 'recentlyViewed')),
+                      ),
+                    ),
+                    recentsAsync.when(
+                      data: (items) {
+                        if (items.isEmpty) {
+                          return SliverToBoxAdapter(
+                            child: Padding(
+                              padding: const EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.md, AppSpacing.lg),
                               child: Text(
-                                AppStrings.get(lang, 'transitionalBanner'),
+                                AppStrings.get(lang, 'noRecents'),
                                 style: theme.textTheme.bodySmall,
                               ),
                             ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-
-                  // Recently Viewed Sections
-                  SliverToBoxAdapter(
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(
-                        AppSpacing.md,
-                        AppSpacing.md,
-                        AppSpacing.md,
-                        AppSpacing.xs,
-                      ),
-                      child: Text(
-                        AppStrings.get(lang, 'recentlyViewed'),
-                        style: theme.textTheme.labelLarge,
-                      ),
-                    ),
-                  ),
-                  SliverToBoxAdapter(
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(
-                        AppSpacing.md,
-                        0,
-                        AppSpacing.md,
-                        AppSpacing.lg,
-                      ),
-                      child: recentsAsync.when(
-                        loading: () => const SizedBox.shrink(),
-                        error: (_, _) => const SizedBox.shrink(),
-                        data: (recents) {
-                          if (recents.isEmpty) {
-                            return Text(
-                              AppStrings.get(lang, 'noRecentYet'),
-                              style: theme.textTheme.bodySmall,
-                            );
-                          }
-                          return Wrap(
-                            spacing: AppSpacing.xs,
-                            runSpacing: AppSpacing.xs,
-                            children: recents.map((sec) {
-                              return ActionChip(
-                                label: Text(
-                                  '${sec.displayCode} · ${sec.localizedTitle(lang)}',
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                                onPressed: () => context.push('/section/${sec.id}'),
-                              );
-                            }).toList(),
                           );
-                        },
-                      ),
+                        }
+                        return SliverPadding(
+                          padding: const EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.md, AppSpacing.lg),
+                          sliver: SliverList.separated(
+                            itemCount: items.length,
+                            separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.xs),
+                            itemBuilder: (context, index) {
+                              final s = items[index];
+                              return Card(
+                                child: ListTile(
+                                  dense: true,
+                                  leading: CircleAvatar(
+                                    radius: 16,
+                                    child: Text(
+                                      s.shortActLabel,
+                                      style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w700),
+                                    ),
+                                  ),
+                                  title: Text(s.displayCode, style: theme.textTheme.titleSmall),
+                                  subtitle: Text(
+                                    s.localizedTitle(lang),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                  trailing: const Icon(Icons.chevron_right_rounded),
+                                  onTap: () => context.push('/section/${s.id}'),
+                                ),
+                              );
+                            },
+                          ),
+                        );
+                      },
+                      loading: () => const SliverToBoxAdapter(child: SizedBox.shrink()),
+                      error: (_, _) => const SliverToBoxAdapter(child: SizedBox.shrink()),
                     ),
-                  ),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         ),
       ),
     );
   }
-}
 
-class _ActionTile extends StatelessWidget {
-  const _ActionTile({
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-    required this.onTap,
-    this.badgeCount,
-  });
-
-  final IconData icon;
-  final String title;
-  final String subtitle;
-  final VoidCallback onTap;
-  final int? badgeCount;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Semantics(
-      button: true,
-      label: '$title. $subtitle',
-      child: Card(
-        child: InkWell(
-          borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.sm),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Container(
-                      width: 36,
-                      height: 36,
-                      decoration: BoxDecoration(
-                        color: theme.colorScheme.secondaryContainer,
-                        borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
-                      ),
-                      child: Icon(
-                        icon,
-                        size: 20,
-                        color: theme.colorScheme.onSecondaryContainer,
-                      ),
-                    ),
-                    const Spacer(),
-                    if (badgeCount != null && badgeCount! > 0)
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-                        decoration: BoxDecoration(
-                          color: theme.colorScheme.surfaceContainerHighest,
-                          borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
-                        ),
-                        child: Text('$badgeCount', style: theme.textTheme.labelSmall),
-                      ),
-                  ],
-                ),
-                const SizedBox(height: AppSpacing.xs),
-                Text(
-                  title,
-                  style: theme.textTheme.titleMedium,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  subtitle,
-                  style: theme.textTheme.bodySmall,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ],
+  Future<void> _showDevDatasetDialog(BuildContext context) async {
+    final info = await ref.read(legalRepositoryProvider).getDatasetInfo();
+    if (!context.mounted) return;
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Legal Dataset — Development Preview'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Dataset Version: ${info.version}'),
+            const SizedBox(height: 6),
+            Text('Total Legal Records: ${info.totalSections}'),
+            Text('IPC Records: ${info.ipcCount} (Repealed: ${info.repealedCount}, Source Unavailable: ${info.unresolvedIpcCount})'),
+            Text('BNS Records: ${info.bnsCount} (${info.bnsNumberedCount} numbered + ${info.bnsCompatCount} compat IDs)'),
+            Text('BNS Subsections: ${info.subsectionsCount}'),
+            Text('IPC–BNS Correspondences: ${info.correspondencesCount}'),
+            const SizedBox(height: 8),
+            const Text(
+              'Offline SQLite (FTS5 enabled). Note: Some IPC/Hindi statutory texts and mappings remain under verification and are NOT officially certified.',
+              style: TextStyle(fontSize: 12),
             ),
-          ),
+          ],
         ),
+        actions: [
+          TextButton(onPressed: () => Navigator.of(ctx).pop(), child: const Text('Close')),
+        ],
       ),
     );
   }

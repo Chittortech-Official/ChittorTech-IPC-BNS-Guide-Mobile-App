@@ -11,7 +11,7 @@ class AppSpacing {
   static const double xxl = 48;
 
   static const double radiusSm = 8;
-  static const double radiusMd = 12;
+  static const double radiusMd = 14;
   static const double radiusLg = 16;
   static const double radiusPill = 28;
 
@@ -21,4 +21,3 @@ class AppSpacing {
   /// Maximum readable content width for tablets/large phones.
   static const double maxContentWidth = 760;
 }
-

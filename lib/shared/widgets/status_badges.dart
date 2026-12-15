@@ -47,10 +47,12 @@ class VerificationBadge extends StatelessWidget {
     super.key,
     required this.status,
     required this.lang,
+    this.compact = false,
   });
 
   final VerificationStatus status;
   final AppLanguage lang;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -76,6 +78,30 @@ class VerificationBadge extends StatelessWidget {
           Icons.rate_review_outlined,
         ),
     };
+
+    if (compact) {
+      final compactFg = status == VerificationStatus.pendingVerification
+          ? Theme.of(context).colorScheme.onSurfaceVariant
+          : fg;
+      return Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 13, color: compactFg),
+          const SizedBox(width: 5),
+          Flexible(
+            child: Text(
+              label,
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                    color: compactFg,
+                    fontWeight: FontWeight.w500,
+                  ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        ],
+      );
+    }
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),

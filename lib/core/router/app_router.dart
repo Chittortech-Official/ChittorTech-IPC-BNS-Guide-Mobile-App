@@ -10,6 +10,7 @@ import '../../features/settings/settings_screen.dart';
 import '../../features/situation_finder/situation_detail_screen.dart';
 import '../../features/situation_finder/situation_finder_screen.dart';
 import '../../features/splash/splash_screen.dart';
+import '../../shared/widgets/app_shell_scaffold.dart';
 
 final appRouter = GoRouter(
   initialLocation: '/splash',
@@ -18,17 +19,52 @@ final appRouter = GoRouter(
       path: '/splash',
       builder: (context, state) => const SplashScreen(),
     ),
-    GoRoute(
-      path: '/',
-      builder: (context, state) => const HomeScreen(),
-    ),
-    GoRoute(
-      path: '/converter',
-      builder: (context, state) => const ConverterScreen(),
-    ),
-    GoRoute(
-      path: '/notable-changes',
-      builder: (context, state) => const NotableChangesScreen(),
+    StatefulShellRoute.indexedStack(
+      builder: (context, state, navigationShell) => AppShellScaffold(
+        navigationShell: navigationShell,
+      ),
+      branches: [
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/',
+              builder: (context, state) => const HomeScreen(),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/converter',
+              builder: (context, state) => const ConverterScreen(),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/notable-changes',
+              builder: (context, state) => const NotableChangesScreen(),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/quick-book',
+              builder: (context, state) => const QuickBookScreen(),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/situations',
+              builder: (context, state) => const SituationFinderScreen(),
+            ),
+          ],
+        ),
+      ],
     ),
     GoRoute(
       path: '/section/:id',
@@ -42,14 +78,6 @@ final appRouter = GoRouter(
         correspondenceId: state.pathParameters['id'],
         correspondence: state.extra as SectionCorrespondence?,
       ),
-    ),
-    GoRoute(
-      path: '/quick-book',
-      builder: (context, state) => const QuickBookScreen(),
-    ),
-    GoRoute(
-      path: '/situations',
-      builder: (context, state) => const SituationFinderScreen(),
     ),
     GoRoute(
       path: '/situations/:id',

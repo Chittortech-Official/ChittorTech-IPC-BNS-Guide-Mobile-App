@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/l10n/app_strings.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/utils/date_formatter.dart';
 import '../../data/providers/app_providers.dart';
 import '../../data/remote/supabase_sync_service.dart';
 
@@ -127,7 +128,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                             style: theme.textTheme.bodyMedium),
                         Text(
                           '${AppStrings.get(lang, 'lastVerified')}: '
-                          '${lang == AppLanguage.hi && info.lastVerifiedAt.toLowerCase().startsWith('pending') ? AppStrings.get(lang, 'pendingGazetteVerification') : info.lastVerifiedAt}',
+                          '${lang == AppLanguage.hi && info.lastVerifiedAt.toLowerCase().startsWith('pending') ? AppStrings.get(lang, 'pendingGazetteVerification') : DateFormatter.formatDisplayDate(info.lastVerifiedAt)}',
                           style: theme.textTheme.bodyMedium,
                         ),
                         Text(

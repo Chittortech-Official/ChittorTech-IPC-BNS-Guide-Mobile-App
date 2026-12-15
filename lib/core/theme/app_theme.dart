@@ -85,12 +85,14 @@ class AppTheme {
       scaffoldBackgroundColor: scaffoldBg,
       textTheme: textTheme,
       appBarTheme: AppBarTheme(
-        backgroundColor: scaffoldBg,
+        backgroundColor: cardBg,
         foregroundColor: textPrimary,
         elevation: 0,
-        scrolledUnderElevation: 0.5,
+        scrolledUnderElevation: 1,
+        surfaceTintColor: Colors.transparent,
         centerTitle: false,
         titleTextStyle: textTheme.titleLarge,
+        shape: Border(bottom: BorderSide(color: borderColor, width: 0.8)),
       ),
       cardTheme: CardThemeData(
         color: cardBg,
@@ -98,7 +100,14 @@ class AppTheme {
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-          side: BorderSide(color: borderColor, width: 1),
+          side: BorderSide(color: borderColor, width: 0.9),
+        ),
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: cardBg,
+        surfaceTintColor: Colors.transparent,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
         ),
       ),
       chipTheme: ChipThemeData(

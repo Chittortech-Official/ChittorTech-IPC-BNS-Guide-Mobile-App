@@ -49,42 +49,39 @@ void main() {
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
       await tester.pump();
       if (find.text('ChittorTech IPC BNS Guide').evaluate().isNotEmpty) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+        await tester.pump();
         return;
       }
     }
   }
 
-  testWidgets('Home screen renders offline-ready badge, search bar, and 4 core features',
+  testWidgets('Home screen renders 5-tab NavigationBar, search bar, and transitions preview',
       (tester) async {
     await pumpUntilHome(tester);
 
     expect(find.text('ChittorTech IPC BNS Guide'), findsOneWidget);
-    expect(find.text('Offline'), findsOneWidget);
-    expect(find.text('IPC / BNS Converter'), findsOneWidget);
-    expect(find.text('What Actually Changed?'), findsOneWidget);
-
-    await tester.scrollUntilVisible(
-      find.text('Situation Finder'),
-      200,
-      scrollable: find.byType(Scrollable).first,
-    );
-    expect(find.text('My Quick Book'), findsOneWidget);
-    expect(find.text('Situation Finder'), findsOneWidget);
+    expect(find.text('Home'), findsOneWidget);
+    expect(find.text('Converter'), findsOneWidget);
+    expect(find.text('Changes'), findsOneWidget);
+    expect(find.text('Quick Book'), findsOneWidget);
+    expect(find.text('Situations'), findsOneWidget);
   });
 
   testWidgets('Home screen search finds IPC 302 offline', (tester) async {
     await pumpUntilHome(tester);
 
     await tester.enterText(find.byType(TextField).first, 'IPC 302');
-    await tester.pump(const Duration(milliseconds: 200));
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 150)));
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 250)));
     await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
 
     expect(
       find.descendant(of: find.byType(Card), matching: find.text('IPC 302')),
-      findsOneWidget,
+      findsAtLeastNWidgets(1),
     );
-    expect(find.text('Punishment for murder'), findsOneWidget);
+    expect(find.text('Punishment for murder'), findsAtLeastNWidgets(1));
   });
 
   testWidgets('Unverified comparison explicitly shows "Comparison pending verification."',

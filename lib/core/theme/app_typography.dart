@@ -7,17 +7,17 @@ class AppTypography {
   static TextTheme buildTextTheme(Color primary, Color secondary) {
     return TextTheme(
       headlineLarge: TextStyle(
-        fontSize: 26,
+        fontSize: 24,
         fontWeight: FontWeight.w700,
-        letterSpacing: -0.5,
+        letterSpacing: -0.4,
         height: 1.25,
         color: primary,
       ),
       headlineMedium: TextStyle(
         fontSize: 21,
-        fontWeight: FontWeight.w600,
+        fontWeight: FontWeight.w700,
         letterSpacing: -0.3,
-        height: 1.3,
+        height: 1.32,
         color: primary,
       ),
       titleLarge: TextStyle(
@@ -28,15 +28,15 @@ class AppTypography {
         color: primary,
       ),
       titleMedium: TextStyle(
-        fontSize: 15,
+        fontSize: 15.5,
         fontWeight: FontWeight.w600,
-        height: 1.4,
+        height: 1.42,
         color: primary,
       ),
       bodyLarge: TextStyle(
         fontSize: 15.5,
         fontWeight: FontWeight.w400,
-        height: 1.6, // Generous line height for statutory text & Devanagari matras
+        height: 1.62, // Generous line height for statutory text & Devanagari matras
         color: primary,
       ),
       bodyMedium: TextStyle(
@@ -48,7 +48,7 @@ class AppTypography {
       bodySmall: TextStyle(
         fontSize: 12.5,
         fontWeight: FontWeight.w400,
-        height: 1.4,
+        height: 1.42,
         color: secondary,
       ),
       labelLarge: TextStyle(
@@ -60,10 +60,9 @@ class AppTypography {
       labelSmall: TextStyle(
         fontSize: 11.5,
         fontWeight: FontWeight.w600,
-        letterSpacing: 0.3,
+        letterSpacing: 0.25,
         color: secondary,
       ),
     );
   }
 }
-

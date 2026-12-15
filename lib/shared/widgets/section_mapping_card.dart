@@ -3,7 +3,6 @@ import '../../core/l10n/app_strings.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../data/models/legal_section.dart';
-import '../../data/models/section_correspondence.dart';
 import '../../data/repositories/legal_repository.dart';
 import 'status_badges.dart';
 
@@ -54,8 +53,21 @@ class SectionMappingCard extends StatelessWidget {
     return Semantics(
       button: true,
       label: '${sec.displayCode}${counterpart != null ? " to ${counterpart.displayCode}" : ""}, ${sec.localizedTitle(lang)}',
-      child: Card(
-        child: InkWell(
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+          boxShadow: isDark
+              ? const []
+              : const [
+                  BoxShadow(
+                    color: AppColors.cardShadowLight,
+                    blurRadius: 10,
+                    offset: Offset(0, 3),
+                  ),
+                ],
+        ),
+        child: Card(
+          child: InkWell(
           borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
           onTap: onTap,
           child: Padding(
@@ -76,7 +88,7 @@ class SectionMappingCard extends StatelessWidget {
                             Icon(
                               Icons.arrow_forward_rounded,
                               size: 16,
-                              color: theme.colorScheme.outline,
+                              color: theme.colorScheme.onSurfaceVariant,
                             ),
                             _CodePill(
                               label: counterpart.displayCode,
@@ -84,15 +96,18 @@ class SectionMappingCard extends StatelessWidget {
                               bg: tgtBg,
                             ),
                           ],
-                          if (primaryCorr != null)
-                            MappingBadge(type: primaryCorr.mappingType, lang: lang),
                         ],
                       ),
                     ),
-                    Icon(Icons.chevron_right_rounded, color: theme.colorScheme.outline),
+                    if (primaryCorr != null) ...[
+                      const SizedBox(width: 6),
+                      MappingBadge(type: primaryCorr.mappingType, lang: lang),
+                    ],
+                    const SizedBox(width: 4),
+                    Icon(Icons.chevron_right_rounded, color: theme.colorScheme.onSurfaceVariant),
                   ],
                 ),
-                const SizedBox(height: AppSpacing.xs),
+                const SizedBox(height: 10),
                 Text(
                   sec.localizedTitle(lang),
                   style: theme.textTheme.titleMedium,
@@ -106,16 +121,42 @@ class SectionMappingCard extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                 ],
-                if (sec.verificationStatus != VerificationStatus.verified) ...[
-                  const SizedBox(height: AppSpacing.xs),
-                  VerificationBadge(status: sec.verificationStatus, lang: lang),
+                if (sec.verificationStatus != VerificationStatus.verified ||
+                    sec.isRepealed ||
+                    sec.englishVerificationStatus == 'source_unavailable') ...[
+                  const SizedBox(height: 10),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 4,
+                    children: [
+                      if (sec.verificationStatus != VerificationStatus.verified)
+                        VerificationBadge(
+                          status: sec.verificationStatus,
+                          lang: lang,
+                          compact: true,
+                        ),
+                      if (sec.isRepealed)
+                        _CodePill(
+                          label: 'Repealed',
+                          fg: theme.colorScheme.onErrorContainer,
+                          bg: theme.colorScheme.errorContainer,
+                        ),
+                      if (sec.englishVerificationStatus == 'source_unavailable')
+                        _CodePill(
+                          label: 'Text Unavailable',
+                          fg: theme.colorScheme.onSurfaceVariant,
+                          bg: theme.colorScheme.surfaceContainerHighest,
+                        ),
+                    ],
+                  ),
                 ],
               ],
             ),
           ),
         ),
       ),
-    );
+    ),
+  );
   }
 }
 

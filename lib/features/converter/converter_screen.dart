@@ -6,10 +6,11 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/utils/debouncer.dart';
 import '../../data/providers/app_providers.dart';
 import '../../data/repositories/legal_repository.dart';
+import '../../shared/widgets/premium_ui_components.dart';
 import '../../shared/widgets/section_mapping_card.dart';
 import '../../shared/widgets/status_badges.dart';
 
-/// Bidirectional IPC / BNS Converter with inline counterpart mappings.
+/// Bidirectional IPC / BNS Browser & Converter with pagination and chapter filtering.
 class ConverterScreen extends ConsumerStatefulWidget {
   const ConverterScreen({super.key});
 
@@ -18,55 +19,111 @@ class ConverterScreen extends ConsumerStatefulWidget {
 }
 
 class _ConverterScreenState extends ConsumerState<ConverterScreen> {
+  static const int _pageSize = 50;
+
   final TextEditingController _controller = TextEditingController();
+  final ScrollController _scrollController = ScrollController();
   final Debouncer _debouncer = Debouncer(milliseconds: 140);
 
-  String? _actFilter; // null = All, 'IPC_1860', 'BNS_2023'
+  String? _selectedChapter;
+  List<ChapterSummary> _chapters = [];
   List<SectionWithMappings> _items = [];
+  int _totalCount = 0;
+  bool _hasMore = false;
   bool _loading = true;
+  bool _loadingMore = false;
 
   @override
   void initState() {
     super.initState();
-    _loadSections('');
+    _scrollController.addListener(_onScroll);
+    final initialAct = ref.read(converterActFilterProvider);
+    _loadChapters(initialAct);
+    _loadSections('', actFilter: initialAct, reset: true);
   }
 
   @override
   void dispose() {
     _controller.dispose();
+    _scrollController.dispose();
     _debouncer.dispose();
     super.dispose();
   }
 
-  Future<void> _loadSections(String query) async {
-    setState(() => _loading = true);
-    final repo = ref.read(legalRepositoryProvider);
-    final results = await repo.searchSectionsWithMappings(
-      query,
-      actFilter: _actFilter,
-      limit: 60,
-    );
-    if (mounted) {
-      setState(() {
-        _items = results;
-        _loading = false;
-      });
+  void _onScroll() {
+    if (_scrollController.position.pixels >= _scrollController.position.maxScrollExtent - 250) {
+      if (_hasMore && !_loading && !_loadingMore) {
+        _loadSections(_controller.text, actFilter: ref.read(converterActFilterProvider), reset: false);
+      }
     }
+  }
+
+  Future<void> _loadChapters(String? actFilter) async {
+    if (actFilter == null) {
+      if (mounted) setState(() => _chapters = []);
+      return;
+    }
+    final chaps = await ref.read(legalRepositoryProvider).getChaptersForAct(actFilter);
+    if (mounted) {
+      setState(() => _chapters = chaps);
+    }
+  }
+
+  Future<void> _loadSections(
+    String query, {
+    String? actFilter,
+    bool reset = true,
+  }) async {
+    if (reset) {
+      setState(() => _loading = true);
+    } else {
+      setState(() => _loadingMore = true);
+    }
+
+    final repo = ref.read(legalRepositoryProvider);
+    final offset = reset ? 0 : _items.length;
+    final page = await repo.searchSectionsWithMappingsPaged(
+      query,
+      actFilter: actFilter,
+      chapterNumber: _selectedChapter,
+      limit: _pageSize,
+      offset: offset,
+    );
+
+    if (!mounted) return;
+    setState(() {
+      _items = reset ? page.items : [..._items, ...page.items];
+      _totalCount = page.totalCount;
+      _hasMore = page.hasMore;
+      _loading = false;
+      _loadingMore = false;
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     final lang = ref.watch(languageProvider);
+    final actFilter = ref.watch(converterActFilterProvider);
+    final datasetInfo = ref.watch(datasetInfoProvider).valueOrNull;
+
+    ref.listen<String?>(converterActFilterProvider, (prev, next) {
+      if (prev != next) {
+        _selectedChapter = null;
+        _loadChapters(next);
+        _loadSections(_controller.text, actFilter: next, reset: true);
+      }
+    });
+
+    final ipcLabel = datasetInfo != null && datasetInfo.ipcCount > 0
+        ? 'IPC 1860 (${datasetInfo.ipcCount})'
+        : 'IPC 1860';
+    final bnsLabel = datasetInfo != null && datasetInfo.bnsNumberedCount > 0
+        ? 'BNS 2023 (${datasetInfo.bnsNumberedCount})'
+        : 'BNS 2023';
 
     return Scaffold(
       appBar: AppBar(
         title: Text(AppStrings.get(lang, 'featureConverterTitle')),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: AppSpacing.sm),
-            child: OfflineBadge(lang: lang),
-          ),
-        ],
       ),
       body: Center(
         child: ConstrainedBox(
@@ -76,65 +133,77 @@ class _ConverterScreenState extends ConsumerState<ConverterScreen> {
               Padding(
                 padding: const EdgeInsets.fromLTRB(
                   AppSpacing.md,
-                  AppSpacing.xs,
-                  AppSpacing.md,
                   AppSpacing.sm,
+                  AppSpacing.md,
+                  AppSpacing.xs,
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    TextField(
-                      controller: _controller,
-                      onChanged: (val) => _debouncer.run(() => _loadSections(val)),
-                      decoration: InputDecoration(
-                        hintText: AppStrings.get(lang, 'searchPlaceholder'),
-                        prefixIcon: const Icon(Icons.search_rounded),
-                        suffixIcon: _controller.text.isNotEmpty
-                            ? IconButton(
-                                tooltip: AppStrings.get(lang, 'clearSearch'),
-                                icon: const Icon(Icons.close_rounded),
-                                onPressed: () {
-                                  _controller.clear();
-                                  _loadSections('');
-                                },
-                              )
-                            : null,
-                      ),
-                    ),
-                    const SizedBox(height: AppSpacing.sm),
-                    Wrap(
-                      spacing: AppSpacing.xs,
-                      runSpacing: AppSpacing.xs,
-                      children: [
-                        ChoiceChip(
-                          label: Text(AppStrings.get(lang, 'filterAll')),
-                          selected: _actFilter == null,
-                          onSelected: (_) {
-                            setState(() => _actFilter = null);
-                            _loadSections(_controller.text);
-                          },
-                        ),
-                        ChoiceChip(
-                          label: const Text('IPC 1860'),
-                          selected: _actFilter == 'IPC_1860',
-                          onSelected: (_) {
-                            setState(() => _actFilter = 'IPC_1860');
-                            _loadSections(_controller.text);
-                          },
-                        ),
-                        ChoiceChip(
-                          label: const Text('BNS 2023'),
-                          selected: _actFilter == 'BNS_2023',
-                          onSelected: (_) {
-                            setState(() => _actFilter = 'BNS_2023');
-                            _loadSections(_controller.text);
-                          },
-                        ),
-                      ],
-                    ),
-                  ],
+                child: ElevatedSearchField(
+                  controller: _controller,
+                  hintText: AppStrings.get(lang, 'searchPlaceholder'),
+                  clearTooltip: AppStrings.get(lang, 'clearSearch'),
+                  onChanged: (val) => _debouncer.run(
+                    () => _loadSections(val, actFilter: actFilter, reset: true),
+                  ),
+                  onClear: () {
+                    _controller.clear();
+                    _loadSections('', actFilter: actFilter, reset: true);
+                  },
                 ),
               ),
+              Padding(
+                padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+                child: SingleRowFilterBar<String?>(
+                  options: [
+                    FilterOption(value: null, label: AppStrings.get(lang, 'filterAll')),
+                    FilterOption(value: 'IPC_1860', label: ipcLabel),
+                    FilterOption(value: 'BNS_2023', label: bnsLabel),
+                  ],
+                  selected: actFilter,
+                  onSelected: (val) {
+                    ref.read(converterActFilterProvider.notifier).state = val;
+                  },
+                ),
+              ),
+              if (_chapters.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.md, AppSpacing.xs),
+                  child: DropdownButtonFormField<String?>(
+                    initialValue: _selectedChapter,
+                    isExpanded: true,
+                    decoration: const InputDecoration(
+                      labelText: 'Filter by Chapter',
+                      isDense: true,
+                      contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    ),
+                    items: [
+                      const DropdownMenuItem<String?>(value: null, child: Text('All Chapters')),
+                      ..._chapters.map(
+                        (c) => DropdownMenuItem<String?>(
+                          value: c.chapterNumber,
+                          child: Text(
+                            'Ch. ${c.chapterNumber} — ${c.chapterTitleEn}',
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ),
+                    ],
+                    onChanged: (val) {
+                      setState(() => _selectedChapter = val);
+                      _loadSections(_controller.text, actFilter: actFilter, reset: true);
+                    },
+                  ),
+                ),
+              if (!_loading && _items.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.md, AppSpacing.xs),
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      'Showing ${_items.length} of $_totalCount ${AppStrings.get(lang, 'provisionsLabel')}',
+                      style: Theme.of(context).textTheme.labelSmall,
+                    ),
+                  ),
+                ),
               const Divider(height: 1),
               Expanded(
                 child: _loading
@@ -146,10 +215,28 @@ class _ConverterScreenState extends ConsumerState<ConverterScreen> {
                             subtitle: AppStrings.get(lang, 'noResultsBody'),
                           )
                         : ListView.separated(
+                            controller: _scrollController,
                             padding: const EdgeInsets.all(AppSpacing.md),
-                            itemCount: _items.length,
+                            itemCount: _items.length + (_hasMore ? 1 : 0),
                             separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.xs),
                             itemBuilder: (context, index) {
+                              if (index == _items.length) {
+                                return Padding(
+                                  padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+                                  child: Center(
+                                    child: _loadingMore
+                                        ? const CircularProgressIndicator.adaptive()
+                                        : OutlinedButton(
+                                            onPressed: () => _loadSections(
+                                              _controller.text,
+                                              actFilter: actFilter,
+                                              reset: false,
+                                            ),
+                                            child: Text('Load more (${_totalCount - _items.length} remaining)'),
+                                          ),
+                                  ),
+                                );
+                              }
                               final item = _items[index];
                               return SectionMappingCard(
                                 item: item,

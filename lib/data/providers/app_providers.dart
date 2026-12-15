@@ -12,6 +12,7 @@ import '../repositories/preferences_repository.dart';
 import '../repositories/situation_repository.dart';
 
 final themeModeProvider = StateProvider<ThemeMode>((ref) => ThemeMode.system);
+final converterActFilterProvider = StateProvider<String?>((ref) => null);
 
 final legalRepositoryProvider = Provider<LegalRepository>((ref) => LegalRepository());
 final bookmarkRepositoryProvider = Provider<BookmarkRepository>((ref) => BookmarkRepository());

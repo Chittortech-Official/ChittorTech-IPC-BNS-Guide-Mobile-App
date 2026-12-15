@@ -1,50 +1,52 @@
-# Privacy Policy — ChittorTech Legal Assistant
+# Privacy Policy — ChittorTech IPC BNS Guide
 
-**Effective date:** 14 December 2026  
+**Effective date:** 15 December 2026  
 **Developer:** ChittorTech  
-**Application:** ChittorTech Legal Assistant (Android)  
+**Application:** ChittorTech IPC BNS Guide (Android)  
 **Package name:** `com.chittortech.police_legal_assistant`  
 **Contact:** [contact@chittortech.in](mailto:contact@chittortech.in)
 
 ## 1. About this application
 
-ChittorTech Legal Assistant is an independent legal-reference application intended to help users browse and search information concerning the Indian Penal Code (IPC) and Bharatiya Nyaya Sanhita (BNS), including section comparisons, situation-based references, and saved bookmarks. It is **not an official government or police application** and does not provide legal advice. Legal content may be incomplete or pending verification; users should consult authoritative legislation and qualified professionals before relying on it.
+ChittorTech IPC BNS Guide is an independent, offline-first legal-reference application intended to help users browse, search, and compare provisions of the Indian Penal Code, 1860 (IPC) and the Bharatiya Nyaya Sanhita, 2023 (BNS), including section comparisons, situation-based references, and personal bookmarks. It is **not an official government, ministry, or police application** and does not provide legal advice. Some provisions may be repealed, uncommenced, or pending verification; users should always consult official Gazette publications and qualified legal professionals before relying on any legal reference.
 
 ## 2. Information and data handling
 
-The application is designed to provide offline access to its bundled legal-reference material. Its search, recently viewed items, bookmarks/Quick Book, language choice, and display preferences may be stored locally on the user's device to support app functionality.
+The offline release build of ChittorTech IPC BNS Guide stores its read-only legal reference database and your personal app data locally on your device using SQLite:
 
-Based on the currently described application features, the app does not require users to create an account or submit their name, phone number, or email address to use its core offline legal-reference tools.
+- **Offline legal database:** Bundled on-device for offline search, browsing, and IPC–BNS comparison.
+- **Local user data:** Bookmarks (Quick Book), custom folders, personal notes, recently viewed sections, language selection (English/Hindi), and theme preferences are stored exclusively in a private local SQLite database on your device.
+- **No personal data collection:** The application does not require account registration or login, and does not collect, transmit, or sell your name, phone number, email address, location, or usage data.
 
-**Important:** This policy must be reviewed against the final release build, its Android permissions, software development kits, backend configuration, logs, and network traffic before publication. Do not interpret the above as a verified claim that no personal data is ever collected or transmitted.
+## 3. Internet access and third-party services
 
-## 3. Internet access and legal-data updates
-
-Core reference features are designed to function offline. If remote legal-dataset updates are enabled, the app may connect to an update service to check for or download new reference data. Such connections can expose technical connection information, including an IP address, to the hosting service. Update availability and implementation may vary by release.
+- **Offline-first operation:** All core legal browsing, search, converter, comparison, situation finder, and bookmark features operate completely offline without an internet connection.
+- **No internet permission / no active backend:** The production Android release manifest does not request `INTERNET` permission, and optional remote update synchronization (Supabase) is disabled in the offline release build.
+- **No ads or third-party trackers:** The application contains no advertisements, no third-party ad SDKs, and no third-party analytics or crash-reporting trackers.
 
 ## 4. Data sharing
 
-ChittorTech does not intend to sell users' personal information through this application. Any third-party hosting, diagnostics, analytics, crash reporting, or other service used in a published build must be disclosed here accurately before release, including what data it receives and why. This draft does not assert that no third-party processing occurs.
+ChittorTech does not collect, share, or sell any user personal information. Locally created bookmarks, notes, folders, and preferences remain on your device and are never transmitted to ChittorTech or third-party servers.
 
 ## 5. Data retention and deletion
 
-Locally saved bookmarks, recent history, and preferences may remain on the device until removed through available app controls, cleared through Android app settings, or deleted by uninstalling the app. Removing the app generally deletes its app-private local data, subject to device backup and restore settings. Data handled by any enabled remote service is subject to that service's actual retention practices, which must be documented before publication.
+Your locally saved bookmarks, folders, notes, recent history, and preferences remain on your device until you delete them within the app, clear the app's storage in Android System Settings, or uninstall the application. Uninstalling the app removes its app-private local SQLite databases, subject to standard Android device backup settings if enabled by the user.
 
 ## 6. Security
 
-We aim to use reasonable technical measures to protect application data and updates. No software or transmission method is completely secure. Users should install updates from trusted distribution channels.
+The bundled legal reference database is opened in read-only mode during normal app operation, strictly separated from your private local user database. Users should install and update the application only from official distribution channels such as Google Play.
 
 ## 7. Children's privacy
 
-The application is a general legal-reference tool and is not specifically designed for children. If the published version collects personal information from children or targets children, this policy and the application's practices must be updated to comply with applicable requirements.
+ChittorTech IPC BNS Guide is a general legal-reference tool intended for adults, students, and legal/law-enforcement researchers, and is not specifically directed at children. Because the offline release does not collect personal information, no personal data from children is knowingly collected or stored.
 
 ## 8. External sources and accuracy
 
-The application may reference Indian legislation and official legal resources. ChittorTech is not affiliated with, endorsed by, or acting on behalf of the Government of India, any state government, or any police department. References and section mappings are informational and must not replace current official statutory publications or professional legal advice.
+Statutory references are compiled from publicly available Government of India publications (such as India Code, Gazette of India, and NCRB Sankalan references) for informational purposes only. ChittorTech is not affiliated with, endorsed by, or acting on behalf of the Government of India, any state government, or any police department.
 
 ## 9. Changes to this policy
 
-We may update this policy as features, data practices, or legal requirements change. The updated version will be published at the public policy URL with a revised effective date.
+We may update this policy as application features or legal requirements change. Any updated version will be published at the public Privacy Policy URL with a revised effective date.
 
 ## 10. Contact
 
@@ -53,7 +55,3 @@ For questions about privacy or data handling, contact:
 **ChittorTech**  
 Email: [contact@chittortech.in](mailto:contact@chittortech.in)  
 Website: [https://chittortech.in](https://chittortech.in)
-
----
-
-> **Pre-publication checklist (remove this section before publishing):** Confirm all Android permissions; SDKs; analytics/crash reporting; Supabase or other remote endpoints; IP/device identifiers and server logs; update download behavior; backup/retention; data deletion options; and Google Play Data safety declarations. Update sections 2–7 with verified facts, then remove this checklist. A GitHub Markdown file alone may not satisfy Google Play's requirement for a publicly accessible, non-editable web-page privacy policy: publish it using GitHub Pages and submit the Pages URL, not the GitHub file-editing URL.

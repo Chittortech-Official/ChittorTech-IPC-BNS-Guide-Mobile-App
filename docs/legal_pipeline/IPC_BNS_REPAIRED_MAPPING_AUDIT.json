@@ -1,0 +1,43 @@
+{
+  "generated_at": "2026-12-15",
+  "original_correspondence_count": 921,
+  "rebuilt_correspondence_count": 575,
+  "curated_subsection_correspondences": 11,
+  "confirmed_source_backed": 517,
+  "uncertain_source_insufficient": 56,
+  "conflicting_evidence_bns106": 2,
+  "excluded_repealed_count": 0,
+  "excluded_repealed_samples": [],
+  "remaining_low_overlap_non_bns123": [
+    {
+      "id": "CORR_IPC_1860_376A_TO_BNS_2023_66",
+      "ipc": "376A: Intercourse by a man with his wife during separation.",
+      "bns": "66: Punishment for causing death or resulting in persistent vegetative state of victim.",
+      "jaccard": "0.018"
+    },
+    {
+      "id": "CORR_IPC_1860_370_TO_BNS_2023_143",
+      "ipc": "370: Buying or disposing of any person as a slave",
+      "bns": "143: Trafficking of person. (Change)",
+      "jaccard": "0.029"
+    },
+    {
+      "id": "CORR_IPC_1860_143_TO_BNS_2023_189",
+      "ipc": "143: Punishment",
+      "bns": "189: Unlawful assembly.",
+      "jaccard": "0.030"
+    },
+    {
+      "id": "CORR_IPC_1860_501_TO_BNS_2023_356",
+      "ipc": "501: Printing or engraving matter known to be defamatory",
+      "bns": "356: &#160; Defamation. (Change)",
+      "jaccard": "0.040"
+    },
+    {
+      "id": "CORR_IPC_1860_502_TO_BNS_2023_356",
+      "ipc": "502: Sale of printed or engraved substance containing defamatory matter.",
+      "bns": "356: &#160; Defamation. (Change)",
+      "jaccard": "0.047"
+    }
+  ]
+}

@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/l10n/app_strings.dart';
+import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../data/providers/app_providers.dart';
+import '../../shared/widgets/premium_ui_components.dart';
 import '../../shared/widgets/status_badges.dart';
 
 /// Feature 4: Real-Life Situation Finder.
@@ -43,49 +45,26 @@ class _SituationFinderScreenState extends ConsumerState<SituationFinderScreen> {
               Padding(
                 padding: const EdgeInsets.fromLTRB(
                   AppSpacing.md,
-                  AppSpacing.xs,
+                  AppSpacing.sm,
                   AppSpacing.md,
                   AppSpacing.sm,
                 ),
                 child: Column(
                   children: [
-                    TextField(
+                    ElevatedSearchField(
                       controller: _controller,
+                      hintText: AppStrings.get(lang, 'searchIncidentHint'),
+                      clearTooltip: AppStrings.get(lang, 'clearSearch'),
                       onChanged: (v) => setState(() => _query = v.trim()),
-                      decoration: InputDecoration(
-                        hintText: AppStrings.get(lang, 'searchIncidentHint'),
-                        prefixIcon: const Icon(Icons.search_rounded),
-                        suffixIcon: _query.isNotEmpty
-                            ? IconButton(
-                                tooltip: AppStrings.get(lang, 'clearSearch'),
-                                icon: const Icon(Icons.close_rounded),
-                                onPressed: () {
-                                  _controller.clear();
-                                  setState(() => _query = '');
-                                },
-                              )
-                            : null,
-                      ),
+                      onClear: () {
+                        _controller.clear();
+                        setState(() => _query = '');
+                      },
                     ),
                     const SizedBox(height: AppSpacing.sm),
-                    Container(
-                      padding: const EdgeInsets.all(AppSpacing.sm),
-                      decoration: BoxDecoration(
-                        color: theme.colorScheme.surfaceContainerHighest,
-                        borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-                      ),
-                      child: Row(
-                        children: [
-                          Icon(Icons.shield_outlined, size: 18, color: theme.colorScheme.primary),
-                          const SizedBox(width: AppSpacing.xs),
-                          Expanded(
-                            child: Text(
-                              AppStrings.get(lang, 'situationDisclaimer'),
-                              style: theme.textTheme.bodySmall,
-                            ),
-                          ),
-                        ],
-                      ),
+                    StatutoryNoticeBanner(
+                      icon: Icons.shield_outlined,
+                      text: AppStrings.get(lang, 'situationDisclaimer'),
                     ),
                   ],
                 ),
@@ -109,24 +88,63 @@ class _SituationFinderScreenState extends ConsumerState<SituationFinderScreen> {
                       separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.xs),
                       itemBuilder: (context, index) {
                         final item = items[index];
+                        final isDark = theme.brightness == Brightness.dark;
+                        final iconBg = isDark
+                            ? AppColors.secondaryContainerDark
+                            : AppColors.secondaryContainerLight;
+                        final iconFg = isDark
+                            ? AppColors.secondaryDark
+                            : AppColors.primaryLight;
+
                         return Card(
-                          child: ListTile(
-                            contentPadding: const EdgeInsets.all(AppSpacing.md),
-                            title: Text(
-                              item.localizedTitle(lang),
-                              style: theme.textTheme.titleMedium,
-                            ),
-                            subtitle: Padding(
-                              padding: const EdgeInsets.only(top: 4),
-                              child: Text(
-                                item.localizedDescription(lang),
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                style: theme.textTheme.bodySmall,
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                            onTap: () => context.push('/situations/${item.id}'),
+                            child: Padding(
+                              padding: const EdgeInsets.all(AppSpacing.md),
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Container(
+                                    width: 42,
+                                    height: 42,
+                                    decoration: BoxDecoration(
+                                      color: iconBg,
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                    child: Icon(
+                                      _categoryIcon(item.id),
+                                      size: 22,
+                                      color: iconFg,
+                                    ),
+                                  ),
+                                  const SizedBox(width: AppSpacing.sm),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          item.localizedTitle(lang),
+                                          style: theme.textTheme.titleMedium,
+                                        ),
+                                        const SizedBox(height: 4),
+                                        Text(
+                                          item.localizedDescription(lang),
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: theme.textTheme.bodySmall,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  const SizedBox(width: AppSpacing.xs),
+                                  Icon(
+                                    Icons.chevron_right_rounded,
+                                    color: theme.colorScheme.onSurfaceVariant,
+                                  ),
+                                ],
                               ),
                             ),
-                            trailing: const Icon(Icons.chevron_right_rounded),
-                            onTap: () => context.push('/situations/${item.id}'),
                           ),
                         );
                       },
@@ -139,6 +157,29 @@ class _SituationFinderScreenState extends ConsumerState<SituationFinderScreen> {
         ),
       ),
     );
+  }
+
+  IconData _categoryIcon(String id) {
+    final lower = id.toLowerCase();
+    if (lower.contains('theft') || lower.contains('snatch')) {
+      return Icons.shopping_bag_outlined;
+    }
+    if (lower.contains('assault') || lower.contains('hurt')) {
+      return Icons.health_and_safety_outlined;
+    }
+    if (lower.contains('intimidat') || lower.contains('threat')) {
+      return Icons.record_voice_over_outlined;
+    }
+    if (lower.contains('mischief') || lower.contains('damage')) {
+      return Icons.broken_image_outlined;
+    }
+    if (lower.contains('cyber') || lower.contains('fraud') || lower.contains('cheat')) {
+      return Icons.security_outlined;
+    }
+    if (lower.contains('trespass') || lower.contains('property')) {
+      return Icons.home_work_outlined;
+    }
+    return Icons.gavel_rounded;
   }
 }
 

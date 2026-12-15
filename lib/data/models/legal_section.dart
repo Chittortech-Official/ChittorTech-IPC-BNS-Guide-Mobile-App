@@ -38,6 +38,18 @@ class LegalSection {
     this.sourceDocumentId,
     required this.verificationStatus,
     this.lastVerifiedAt,
+    this.englishVerificationStatus,
+    this.hindiVerificationStatus,
+    this.repealStatus,
+    this.gapClassification,
+    this.amendmentAct,
+    this.effectiveFrom,
+    this.effectiveTo,
+    this.verificationNotes,
+    this.punishmentSummary,
+    this.cognizable,
+    this.bailable,
+    this.triableBy,
   });
 
   final String id;
@@ -62,6 +74,22 @@ class LegalSection {
   final String? sourceDocumentId;
   final VerificationStatus verificationStatus;
   final String? lastVerifiedAt;
+  final String? englishVerificationStatus;
+  final String? hindiVerificationStatus;
+  final String? repealStatus;
+  final String? gapClassification;
+  final String? amendmentAct;
+  final String? effectiveFrom;
+  final String? effectiveTo;
+  final String? verificationNotes;
+  final String? punishmentSummary;
+  final String? cognizable;
+  final String? bailable;
+  final String? triableBy;
+
+  bool get isRepealed => repealStatus == 'repealed';
+  bool get isCompatibilityId =>
+      actCode == 'BNS_2023' && sectionNumber.contains('(');
 
   String get shortActLabel => switch (actCode) {
         'IPC_1860' => 'IPC',
@@ -123,10 +151,45 @@ class LegalSection {
       effectiveDate: map['effective_date'] as String?,
       amendmentVersion: (map['amendment_version'] as String?) ?? 'original',
       sourceId: map['source_id'] as String?,
-      sourceUrl: map['source_url'] as String,
+      sourceUrl: (map['source_url'] as String?) ?? '',
       sourceDocumentId: map['source_document_id'] as String?,
       verificationStatus: VerificationStatus.fromString(map['verification_status'] as String?),
       lastVerifiedAt: map['last_verified_at'] as String?,
+      englishVerificationStatus: map['english_verification_status'] as String?,
+      hindiVerificationStatus: map['hindi_verification_status'] as String?,
+      repealStatus: map['repeal_status'] as String?,
+      gapClassification: map['gap_classification'] as String?,
+      amendmentAct: map['amendment_act'] as String?,
+      effectiveFrom: map['effective_from'] as String?,
+      effectiveTo: map['effective_to'] as String?,
+      verificationNotes: map['verification_notes'] as String?,
+      punishmentSummary: map['punishment_summary'] as String?,
+      cognizable: map['cognizable'] as String?,
+      bailable: map['bailable'] as String?,
+      triableBy: map['triable_by'] as String?,
+    );
+  }
+}
+
+class LegalSubsection {
+  const LegalSubsection({
+    required this.id,
+    required this.sectionId,
+    required this.subsectionLabel,
+    required this.subsectionTextEn,
+  });
+
+  final String id;
+  final String sectionId;
+  final String subsectionLabel;
+  final String subsectionTextEn;
+
+  factory LegalSubsection.fromMap(Map<String, Object?> map) {
+    return LegalSubsection(
+      id: map['id'] as String,
+      sectionId: map['section_id'] as String,
+      subsectionLabel: map['subsection_label'] as String,
+      subsectionTextEn: map['subsection_text_en'] as String,
     );
   }
 }

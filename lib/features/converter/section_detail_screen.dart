@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/l10n/app_strings.dart';
+import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/utils/date_formatter.dart';
 import '../../data/models/legal_section.dart';
 import '../../data/models/section_correspondence.dart';
 import '../../data/providers/app_providers.dart';
@@ -20,6 +22,7 @@ class SectionDetailScreen extends ConsumerStatefulWidget {
 class _SectionDetailScreenState extends ConsumerState<SectionDetailScreen> {
   LegalSection? _section;
   List<SectionCorrespondence> _correspondences = [];
+  List<LegalSubsection> _subsections = [];
   bool _isBookmarked = false;
   bool _loading = true;
 
@@ -37,6 +40,9 @@ class _SectionDetailScreenState extends ConsumerState<SectionDetailScreen> {
     final corrs = sec != null
         ? await legalRepo.getCorrespondencesForSection(sec.id)
         : <SectionCorrespondence>[];
+    final subs = sec != null
+        ? await legalRepo.getSubsectionsForSection(sec.id)
+        : <LegalSubsection>[];
     final bm = await bookmarkRepo.getBookmark(widget.sectionId);
     if (sec != null) {
       await bookmarkRepo.recordRecentSection(sec.id);
@@ -47,6 +53,7 @@ class _SectionDetailScreenState extends ConsumerState<SectionDetailScreen> {
       setState(() {
         _section = sec;
         _correspondences = corrs;
+        _subsections = subs;
         _isBookmarked = bm != null;
         _loading = false;
       });
@@ -125,6 +132,33 @@ class _SectionDetailScreenState extends ConsumerState<SectionDetailScreen> {
                               status: _section!.verificationStatus,
                               lang: lang,
                             ),
+                            if (_section!.isRepealed)
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                                decoration: BoxDecoration(
+                                  color: theme.colorScheme.errorContainer,
+                                  borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
+                                ),
+                                child: Text(
+                                  'Repealed (${_section!.effectiveTo ?? 'Historical'})',
+                                  style: theme.textTheme.labelSmall?.copyWith(
+                                    color: theme.colorScheme.onErrorContainer,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
+                            if (_section!.englishVerificationStatus == 'source_unavailable')
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                                decoration: BoxDecoration(
+                                  color: theme.colorScheme.surfaceContainerHighest,
+                                  borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
+                                ),
+                                child: Text(
+                                  'Source Text Unavailable',
+                                  style: theme.textTheme.labelSmall,
+                                ),
+                              ),
                             if (_section!.effectiveDate != null)
                               Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -133,7 +167,7 @@ class _SectionDetailScreenState extends ConsumerState<SectionDetailScreen> {
                                   borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
                                 ),
                                 child: Text(
-                                  '${AppStrings.get(lang, 'effectiveDate')}: ${_section!.effectiveDate}',
+                                  '${AppStrings.get(lang, 'effectiveDate')}: ${DateFormatter.formatDisplayDate(_section!.effectiveDate)}',
                                   style: theme.textTheme.labelSmall,
                                 ),
                               ),
@@ -254,22 +288,82 @@ class _SectionDetailScreenState extends ConsumerState<SectionDetailScreen> {
                           const SizedBox(height: AppSpacing.md),
                         ],
 
-                        // 4. Statutory Text & Official Source
-                        Card(
-                          child: Padding(
+                        // 4. Statutory Text & Official Source (distinct legal-text styling)
+                        Container(
+                          decoration: BoxDecoration(
+                            color: theme.colorScheme.surfaceContainerHighest,
+                            borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                            border: Border.all(color: theme.colorScheme.outline, width: 0.9),
+                          ),
+                          clipBehavior: Clip.antiAlias,
+                          child: Container(
+                            decoration: BoxDecoration(
+                              border: Border(
+                                left: BorderSide(
+                                  color: theme.brightness == Brightness.dark
+                                      ? AppColors.primaryDark
+                                      : AppColors.primaryLight,
+                                  width: 4,
+                                ),
+                              ),
+                            ),
                             padding: const EdgeInsets.all(AppSpacing.md),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(
-                                  AppStrings.get(lang, 'legalText'),
-                                  style: theme.textTheme.labelLarge,
+                                Row(
+                                  children: [
+                                    Icon(
+                                      Icons.menu_book_rounded,
+                                      size: 16,
+                                      color: theme.colorScheme.primary,
+                                    ),
+                                    const SizedBox(width: 6),
+                                    Text(
+                                      AppStrings.get(lang, 'legalText'),
+                                      style: theme.textTheme.labelLarge?.copyWith(
+                                        color: theme.colorScheme.primary,
+                                      ),
+                                    ),
+                                  ],
                                 ),
                                 const SizedBox(height: AppSpacing.xs),
                                 SelectableText(
                                   _section!.localizedText(lang),
                                   style: theme.textTheme.bodyLarge,
                                 ),
+                                if (_subsections.isNotEmpty) ...[
+                                  const SizedBox(height: AppSpacing.md),
+                                  Text(
+                                    'Subsections (${_subsections.length})',
+                                    style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.primary),
+                                  ),
+                                  const SizedBox(height: AppSpacing.xs),
+                                  ..._subsections.map((sub) => Padding(
+                                        padding: const EdgeInsets.only(bottom: 6),
+                                        child: Text(
+                                          '${sub.subsectionLabel} ${sub.subsectionTextEn}',
+                                          style: theme.textTheme.bodyMedium?.copyWith(height: 1.45),
+                                        ),
+                                      )),
+                                ],
+                                if (_section!.punishmentSummary != null ||
+                                    _section!.cognizable != null ||
+                                    _section!.amendmentAct != null ||
+                                    _section!.verificationNotes != null) ...[
+                                  const SizedBox(height: AppSpacing.sm),
+                                  if (_section!.punishmentSummary != null)
+                                    Text('Punishment (BNSS Sch. I): ${_section!.punishmentSummary}', style: theme.textTheme.bodySmall),
+                                  if (_section!.cognizable != null || _section!.bailable != null)
+                                    Text(
+                                      'Classification: ${_section!.cognizable ?? '-'} · ${_section!.bailable ?? '-'} · ${_section!.triableBy ?? '-'}',
+                                      style: theme.textTheme.bodySmall,
+                                    ),
+                                  if (_section!.amendmentAct != null)
+                                    Text('Amendment/History: ${_section!.amendmentAct}', style: theme.textTheme.bodySmall),
+                                  if (_section!.verificationNotes != null)
+                                    Text('Note: ${_section!.verificationNotes}', style: theme.textTheme.bodySmall),
+                                ],
                                 const SizedBox(height: AppSpacing.sm),
                                 const Divider(),
                                 const SizedBox(height: AppSpacing.xs),
@@ -279,7 +373,7 @@ class _SectionDetailScreenState extends ConsumerState<SectionDetailScreen> {
                                 ),
                                 if (_section!.lastVerifiedAt != null)
                                   Text(
-                                    '${AppStrings.get(lang, 'lastVerified')}: ${_section!.lastVerifiedAt}',
+                                    '${AppStrings.get(lang, 'lastVerified')}: ${DateFormatter.formatDisplayDate(_section!.lastVerifiedAt)}',
                                     style: theme.textTheme.bodySmall,
                                   ),
                               ],

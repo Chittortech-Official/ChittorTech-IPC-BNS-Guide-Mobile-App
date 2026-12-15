@@ -43,7 +43,7 @@ class DatabaseHelper {
     if (isInitialized) return;
 
     final docsDir = await getApplicationDocumentsDirectory();
-    _legalDbPath = p.join(docsDir.path, AppConstants.legalRefDbFileName);
+    _legalDbPath = p.join(docsDir.path, AppConstants.activeLegalRefDbFileName);
     final userDbPath = p.join(docsDir.path, AppConstants.userLocalDbFileName);
 
     await _ensureBundledLegalDbCopied(_legalDbPath!);
@@ -64,11 +64,11 @@ class DatabaseHelper {
 
   Future<void> _ensureBundledLegalDbCopied(String targetPath) async {
     final file = File(targetPath);
-    if (await file.exists()) return;
+    final data = await rootBundle.load(AppConstants.activeLegalDbAsset);
+    final bytes = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+    if (await file.exists() && await file.length() == bytes.length) return;
 
     await file.parent.create(recursive: true);
-    final data = await rootBundle.load(AppConstants.bundledLegalDbAsset);
-    final bytes = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
     await file.writeAsBytes(bytes, flush: true);
   }
 
@@ -166,17 +166,30 @@ class DatabaseHelper {
         return false;
       }
 
-      final metaRows = await testDb.query(
-        'dataset_metadata',
-        where: 'key = ?',
-        whereArgs: ['schema_version'],
+      int schemaVer = 0;
+      final metaTables = await testDb.rawQuery(
+        "SELECT name FROM sqlite_master WHERE type='table' AND name IN ('dataset_meta', 'dataset_metadata')",
       );
-      if (metaRows.isEmpty) {
-        await testDb.close();
-        await stagingFile.delete();
-        return false;
+      final tableNames = metaTables.map((r) => r['name'] as String).toSet();
+      if (tableNames.contains('dataset_meta')) {
+        final rows = await testDb.query(
+          'dataset_meta',
+          where: 'meta_key = ?',
+          whereArgs: ['schema_version'],
+        );
+        if (rows.isNotEmpty) {
+          schemaVer = int.tryParse(rows.first['meta_value'].toString()) ?? 0;
+        }
+      } else if (tableNames.contains('dataset_metadata')) {
+        final rows = await testDb.query(
+          'dataset_metadata',
+          where: 'key = ?',
+          whereArgs: ['schema_version'],
+        );
+        if (rows.isNotEmpty) {
+          schemaVer = int.tryParse(rows.first['value'].toString()) ?? 0;
+        }
       }
-      final schemaVer = int.tryParse(metaRows.first['value'] as String) ?? 0;
       if (schemaVer < AppConstants.minSchemaVersion) {
         await testDb.close();
         await stagingFile.delete();

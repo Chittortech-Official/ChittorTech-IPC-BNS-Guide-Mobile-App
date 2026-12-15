@@ -6,6 +6,7 @@ import '../../core/theme/app_spacing.dart';
 import '../../data/models/bookmark_models.dart';
 import '../../data/models/legal_section.dart';
 import '../../data/providers/app_providers.dart';
+import '../../shared/widgets/premium_ui_components.dart';
 import '../../shared/widgets/status_badges.dart';
 
 /// Feature 3: My Quick Book.
@@ -225,63 +226,50 @@ class _QuickBookScreenState extends ConsumerState<QuickBookScreen> {
               Padding(
                 padding: const EdgeInsets.fromLTRB(
                   AppSpacing.md,
-                  AppSpacing.xs,
-                  AppSpacing.md,
                   AppSpacing.sm,
+                  AppSpacing.md,
+                  AppSpacing.xs,
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    TextField(
-                      controller: _searchController,
-                      onChanged: (v) => setState(() => _query = v.trim().toLowerCase()),
-                      decoration: InputDecoration(
-                        hintText: AppStrings.get(lang, 'searchSavedHint'),
-                        prefixIcon: const Icon(Icons.search_rounded),
-                        suffixIcon: _query.isNotEmpty
-                            ? IconButton(
-                                tooltip: AppStrings.get(lang, 'clearSearch'),
-                                icon: const Icon(Icons.close_rounded),
-                                onPressed: () {
-                                  _searchController.clear();
-                                  setState(() => _query = '');
-                                },
-                              )
-                            : null,
+                child: ElevatedSearchField(
+                  controller: _searchController,
+                  hintText: AppStrings.get(lang, 'searchSavedHint'),
+                  clearTooltip: AppStrings.get(lang, 'clearSearch'),
+                  onChanged: (v) => setState(() => _query = v.trim().toLowerCase()),
+                  onClear: () {
+                    _searchController.clear();
+                    setState(() => _query = '');
+                  },
+                ),
+              ),
+              foldersAsync.when(
+                loading: () => const SizedBox.shrink(),
+                error: (_, _) => const SizedBox.shrink(),
+                data: (folders) => Padding(
+                  padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                  child: SingleRowFilterBar<String?>(
+                    options: [
+                      FilterOption(value: null, label: AppStrings.get(lang, 'allSaved')),
+                      FilterOption(
+                        value: 'pinned',
+                        label: AppStrings.get(lang, 'pinned'),
+                        icon: Icons.push_pin_outlined,
                       ),
-                    ),
-                    const SizedBox(height: AppSpacing.sm),
-                    foldersAsync.when(
-                      loading: () => const SizedBox.shrink(),
-                      error: (_, _) => const SizedBox.shrink(),
-                      data: (folders) => Wrap(
-                        spacing: AppSpacing.xs,
-                        runSpacing: AppSpacing.xs,
-                        children: [
-                          ChoiceChip(
-                            label: Text(AppStrings.get(lang, 'allSaved')),
-                            selected: _selectedFilter == null,
-                            onSelected: (_) => setState(() => _selectedFilter = null),
-                          ),
-                          ChoiceChip(
-                            label: Text(AppStrings.get(lang, 'pinned')),
-                            selected: _selectedFilter == 'pinned',
-                            onSelected: (_) => setState(() => _selectedFilter = 'pinned'),
-                          ),
-                          ChoiceChip(
-                            label: Text(AppStrings.get(lang, 'recentlyViewed')),
-                            selected: _selectedFilter == 'recent',
-                            onSelected: (_) => setState(() => _selectedFilter = 'recent'),
-                          ),
-                          ...folders.map((f) => ChoiceChip(
-                                label: Text(f.name),
-                                selected: _selectedFilter == f.id,
-                                onSelected: (_) => setState(() => _selectedFilter = f.id),
-                              )),
-                        ],
+                      FilterOption(
+                        value: 'recent',
+                        label: AppStrings.get(lang, 'recentlyViewed'),
+                        icon: Icons.history_rounded,
                       ),
-                    ),
-                  ],
+                      ...folders.map(
+                        (f) => FilterOption<String?>(
+                          value: f.id,
+                          label: f.name,
+                          icon: Icons.folder_outlined,
+                        ),
+                      ),
+                    ],
+                    selected: _selectedFilter,
+                    onSelected: (val) => setState(() => _selectedFilter = val),
+                  ),
                 ),
               ),
               const Divider(height: 1),
@@ -351,6 +339,15 @@ class _QuickBookScreenState extends ConsumerState<QuickBookScreen> {
                                   final bm = visible[index];
                                   final sec = secMap[bm.sectionId];
                                   if (sec == null) return const SizedBox.shrink();
+                                  String? folderName;
+                                  if (bm.folderId != null) {
+                                    for (final f in folders) {
+                                      if (f.id == bm.folderId) {
+                                        folderName = f.name;
+                                        break;
+                                      }
+                                    }
+                                  }
 
                                   return Card(
                                     child: InkWell(
@@ -387,6 +384,28 @@ class _QuickBookScreenState extends ConsumerState<QuickBookScreen> {
                                                         ),
                                                   ),
                                                 ),
+                                                if (folderName != null) ...[
+                                                  const SizedBox(width: AppSpacing.xs),
+                                                  Container(
+                                                    padding: const EdgeInsets.symmetric(
+                                                      horizontal: 8,
+                                                      vertical: 3,
+                                                    ),
+                                                    decoration: BoxDecoration(
+                                                      color: Theme.of(context)
+                                                          .colorScheme
+                                                          .surfaceContainerHighest,
+                                                      borderRadius: BorderRadius.circular(
+                                                          AppSpacing.radiusSm),
+                                                    ),
+                                                    child: Text(
+                                                      folderName,
+                                                      style: Theme.of(context)
+                                                          .textTheme
+                                                          .labelSmall,
+                                                    ),
+                                                  ),
+                                                ],
                                                 const Spacer(),
                                                 IconButton(
                                                   visualDensity: VisualDensity.compact,

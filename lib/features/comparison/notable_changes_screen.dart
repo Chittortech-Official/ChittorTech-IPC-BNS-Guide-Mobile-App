@@ -5,6 +5,7 @@ import '../../core/l10n/app_strings.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../data/models/section_correspondence.dart';
 import '../../data/providers/app_providers.dart';
+import '../../shared/widgets/premium_ui_components.dart';
 import '../../shared/widgets/status_badges.dart';
 
 /// Dedicated "What Actually Changed?" screen listing notable IPC -> BNS transitions,
@@ -37,64 +38,35 @@ class _NotableChangesScreenState extends ConsumerState<NotableChangesScreen> {
               Padding(
                 padding: const EdgeInsets.fromLTRB(
                   AppSpacing.md,
-                  AppSpacing.xs,
+                  AppSpacing.sm,
                   AppSpacing.md,
                   AppSpacing.sm,
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(AppSpacing.sm),
-                      decoration: BoxDecoration(
-                        color: theme.colorScheme.surfaceContainerHighest,
-                        borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
-                      ),
-                      child: Row(
-                        children: [
-                          Icon(Icons.verified_user_outlined,
-                              size: 18, color: theme.colorScheme.primary),
-                          const SizedBox(width: AppSpacing.xs),
-                          Expanded(
-                            child: Text(
-                              AppStrings.get(lang, 'noNotableChangesYet'),
-                              style: theme.textTheme.bodySmall,
-                            ),
-                          ),
-                        ],
-                      ),
+                child: StatutoryNoticeBanner(
+                  icon: Icons.verified_user_outlined,
+                  text: AppStrings.get(lang, 'noNotableChangesYet'),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                child: SingleRowFilterBar<MappingType?>(
+                  options: [
+                    FilterOption(value: null, label: AppStrings.get(lang, 'filterAll')),
+                    FilterOption(
+                      value: MappingType.oneToMany,
+                      label: MappingType.oneToMany.label(lang),
                     ),
-                    const SizedBox(height: AppSpacing.sm),
-                    Wrap(
-                      spacing: AppSpacing.xs,
-                      runSpacing: AppSpacing.xs,
-                      children: [
-                        ChoiceChip(
-                          label: Text(AppStrings.get(lang, 'filterAll')),
-                          selected: _filterType == null,
-                          onSelected: (_) => setState(() => _filterType = null),
-                        ),
-                        ChoiceChip(
-                          label: Text(MappingType.oneToMany.label(lang)),
-                          selected: _filterType == MappingType.oneToMany,
-                          onSelected: (_) =>
-                              setState(() => _filterType = MappingType.oneToMany),
-                        ),
-                        ChoiceChip(
-                          label: Text(MappingType.partial.label(lang)),
-                          selected: _filterType == MappingType.partial,
-                          onSelected: (_) =>
-                              setState(() => _filterType = MappingType.partial),
-                        ),
-                        ChoiceChip(
-                          label: Text(MappingType.newProvision.label(lang)),
-                          selected: _filterType == MappingType.newProvision,
-                          onSelected: (_) =>
-                              setState(() => _filterType = MappingType.newProvision),
-                        ),
-                      ],
+                    FilterOption(
+                      value: MappingType.partial,
+                      label: MappingType.partial.label(lang),
+                    ),
+                    FilterOption(
+                      value: MappingType.newProvision,
+                      label: MappingType.newProvision.label(lang),
                     ),
                   ],
+                  selected: _filterType,
+                  onSelected: (val) => setState(() => _filterType = val),
                 ),
               ),
               const Divider(height: 1),
@@ -179,11 +151,12 @@ class _NotableChangesScreenState extends ConsumerState<NotableChangesScreen> {
                                     maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
                                   ),
-                                  const SizedBox(height: AppSpacing.xs),
+                                  const SizedBox(height: 10),
                                   VerificationBadge(
                                     status: corr.comparison?.verificationStatus ??
                                         corr.reviewStatus,
                                     lang: lang,
+                                    compact: true,
                                   ),
                                 ],
                               ),

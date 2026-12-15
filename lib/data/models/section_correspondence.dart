@@ -50,6 +50,9 @@ class SectionCorrespondence {
     this.sourceSection,
     this.targetSection,
     this.comparison,
+    this.clauseComparisonStatus,
+    this.proceduralVerificationStatus,
+    this.humanApprovalStatus,
   });
 
   final String id;
@@ -68,6 +71,9 @@ class SectionCorrespondence {
   final LegalSection? sourceSection;
   final LegalSection? targetSection;
   final LegalComparison? comparison;
+  final String? clauseComparisonStatus;
+  final String? proceduralVerificationStatus;
+  final String? humanApprovalStatus;
 
   String localizedExplanation(AppLanguage lang) {
     if (lang == AppLanguage.hi &&
@@ -88,18 +94,21 @@ class SectionCorrespondence {
       id: map['id'] as String,
       sourceSectionId: map['source_section_id'] as String?,
       targetSectionId: map['target_section_id'] as String?,
-      sourceActCode: map['source_act_code'] as String,
-      targetActCode: map['target_act_code'] as String,
+      sourceActCode: (map['source_act_code'] as String?) ?? 'IPC_1860',
+      targetActCode: (map['target_act_code'] as String?) ?? 'BNS_2023',
       mappingType: MappingType.fromString(map['mapping_type'] as String),
-      mappingExplanationEn: map['mapping_explanation_en'] as String,
+      mappingExplanationEn: (map['mapping_explanation_en'] as String?) ?? '',
       mappingExplanationHi: map['mapping_explanation_hi'] as String?,
-      sourceEvidence: map['source_evidence'] as String,
+      sourceEvidence: (map['source_evidence'] as String?) ?? '',
       sourceId: map['source_id'] as String?,
       reviewStatus: VerificationStatus.fromString(map['review_status'] as String?),
       lastVerifiedAt: map['last_verified_at'] as String?,
       sourceSection: sourceSection,
       targetSection: targetSection,
       comparison: comparison,
+      clauseComparisonStatus: map['clause_comparison_status'] as String?,
+      proceduralVerificationStatus: map['procedural_verification_status'] as String?,
+      humanApprovalStatus: map['human_approval_status'] as String?,
     );
   }
 }

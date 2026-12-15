@@ -3,8 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/l10n/app_strings.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/utils/date_formatter.dart';
 import '../../data/models/section_correspondence.dart';
 import '../../data/providers/app_providers.dart';
+import '../../shared/widgets/premium_ui_components.dart';
 import '../../shared/widgets/status_badges.dart';
 
 /// Feature 2: "What Actually Changed?" detailed comparison screen.
@@ -155,7 +157,7 @@ class _ComparisonScreenState extends ConsumerState<ComparisonScreen> {
                       '',
                   isNew: false,
                 ),
-                const SizedBox(height: AppSpacing.sm),
+                const ComparisonConnector(label: 'IPC 1860 → BNS 2023'),
                 _ProvisionCard(
                   header: AppStrings.get(lang, 'newProvision'),
                   code: corr.targetSection?.displayCode ?? '—',
@@ -215,7 +217,7 @@ class _ComparisonScreenState extends ConsumerState<ComparisonScreen> {
                       if (corr.lastVerifiedAt != null) ...[
                         const SizedBox(height: 4),
                         Text(
-                          '${AppStrings.get(lang, 'lastVerified')}: ${corr.lastVerifiedAt}',
+                          '${AppStrings.get(lang, 'lastVerified')}: ${DateFormatter.formatDisplayDate(corr.lastVerifiedAt)}',
                           style: theme.textTheme.bodySmall,
                         ),
                       ],
@@ -324,28 +326,11 @@ class _PendingVerificationBox extends StatelessWidget {
     final fg = isDark ? AppColors.pendingFgDark : AppColors.pendingFgLight;
     final bg = isDark ? AppColors.pendingBgDark : AppColors.pendingBgLight;
 
-    return Container(
-      padding: const EdgeInsets.all(AppSpacing.md),
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(Icons.schedule_outlined, color: fg),
-          const SizedBox(width: AppSpacing.sm),
-          Expanded(
-            child: Text(
-              AppStrings.get(lang, 'comparisonPendingMessage'),
-              style: theme.textTheme.bodyLarge?.copyWith(
-                color: fg,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-        ],
-      ),
+    return StatutoryNoticeBanner(
+      icon: Icons.schedule_outlined,
+      text: AppStrings.get(lang, 'comparisonPendingMessage'),
+      accentColor: fg,
+      backgroundColor: bg,
     );
   }
 }
