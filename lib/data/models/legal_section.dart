@@ -103,25 +103,63 @@ class LegalSection {
 
   String get displayCode => '$shortActLabel $sectionNumber';
 
+  String localizedActName(AppLanguage lang) {
+    if (lang == AppLanguage.hi) {
+      return switch (actCode) {
+        'IPC_1860' => 'भारतीय दंड संहिता (IPC)',
+        'BNS_2023' => 'भारतीय न्याय संहिता (BNS)',
+        _ => shortActLabel,
+      };
+    }
+    return shortActLabel;
+  }
+
+  String localizedCode(AppLanguage lang) {
+    if (lang == AppLanguage.hi) {
+      return '$shortActLabel धारा $sectionNumber';
+    }
+    return displayCode;
+  }
+
+  static String _cleanHtmlEntities(String input) {
+    if (!input.contains('&')) return input;
+    return input
+        .replaceAll('&#160;', ' ')
+        .replaceAll('&nbsp;', ' ')
+        .replaceAll('&amp;', '&')
+        .replaceAll('&lsquo;', "'")
+        .replaceAll('&rsquo;', "'")
+        .replaceAll('&ldquo;', '"')
+        .replaceAll('&rdquo;', '"')
+        .replaceAll('&ndash;', '–')
+        .replaceAll('&mdash;', '—')
+        .replaceAll(RegExp(r'\s{2,}'), ' ')
+        .trim();
+  }
+
   String localizedTitle(AppLanguage lang) {
     if (lang == AppLanguage.hi && sectionTitleHi != null && sectionTitleHi!.isNotEmpty) {
-      return sectionTitleHi!;
+      return _cleanHtmlEntities(sectionTitleHi!);
     }
-    return sectionTitleEn;
+    return _cleanHtmlEntities(sectionTitleEn);
   }
 
   String localizedText(AppLanguage lang) {
-    if (lang == AppLanguage.hi && legalTextHi != null && legalTextHi!.isNotEmpty) {
-      return legalTextHi!;
+    if (lang == AppLanguage.hi &&
+        hindiVerificationStatus != 'source_unavailable' &&
+        legalTextHi != null &&
+        legalTextHi!.trim().isNotEmpty &&
+        !legalTextHi!.startsWith('आधिकारिक हिंदी वैधानिक पाठ उपलब्ध नहीं')) {
+      return _cleanHtmlEntities(legalTextHi!);
     }
-    return legalTextEn;
+    return _cleanHtmlEntities(legalTextEn);
   }
 
   String? localizedExplanation(AppLanguage lang) {
     if (lang == AppLanguage.hi && shortExplanationHi != null && shortExplanationHi!.isNotEmpty) {
-      return shortExplanationHi;
+      return _cleanHtmlEntities(shortExplanationHi!);
     }
-    return shortExplanationEn;
+    return shortExplanationEn == null ? null : _cleanHtmlEntities(shortExplanationEn!);
   }
 
   String? localizedChapterTitle(AppLanguage lang) {

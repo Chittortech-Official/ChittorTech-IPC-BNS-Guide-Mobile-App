@@ -1,252 +1,388 @@
 import 'package:flutter/material.dart';
-import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/theme/app_tokens.dart';
+import 'motion_kit.dart';
 
-/// Option item for [SingleRowFilterBar].
+/// Compact act+section identification pill (`IPC 302` blue / `BNS 103(1)` green).
+class IdTag extends StatelessWidget {
+  const IdTag({
+    super.key,
+    required this.label,
+    required this.color,
+    required this.bg,
+    this.fontSize = 13.5,
+  });
+
+  final String label;
+  final Color color;
+  final Color bg;
+  final double fontSize;
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(AppSpacing.radiusId),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+        child: Text(
+          label,
+          style: TextStyle(
+            color: color,
+            fontSize: fontSize,
+            fontWeight: FontWeight.w700,
+            height: 1.2,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+enum NoticeTone { gold, green, red }
+
+/// Left 4px-ruled legal/caution notice matching Claude's `DESIGN_SYSTEM.md`.
+class NoticeBanner extends StatelessWidget {
+  const NoticeBanner({
+    super.key,
+    required this.message,
+    this.tone = NoticeTone.gold,
+    this.icon,
+    this.title,
+    this.onTap,
+    this.trailing,
+  });
+
+  final String message;
+  final NoticeTone tone;
+  final IconData? icon;
+  final String? title;
+  final VoidCallback? onTap;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final theme = Theme.of(context);
+    final (border, bg, fg) = switch (tone) {
+      NoticeTone.gold => (tokens.gold, const Color(0xFFFBF5E6), tokens.text),
+      NoticeTone.green => (tokens.bns, const Color(0xFFEAF5EF), tokens.text),
+      NoticeTone.red => (tokens.danger, tokens.dangerBg, const Color(0xFF6F1812)),
+    };
+
+    final content = ClipRRect(
+      borderRadius: const BorderRadius.only(
+        topRight: Radius.circular(AppSpacing.radiusSm),
+        bottomRight: Radius.circular(AppSpacing.radiusSm),
+      ),
+      child: Container(
+        decoration: BoxDecoration(
+          color: bg,
+          border: Border(left: BorderSide(color: border, width: 4)),
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        child: Row(
+        crossAxisAlignment: title != null ? CrossAxisAlignment.start : CrossAxisAlignment.center,
+        children: [
+          if (icon != null) ...[
+            Icon(icon, size: 19, color: tone == NoticeTone.gold ? tokens.caution : border),
+            const SizedBox(width: 8),
+          ],
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (title != null) ...[
+                  Text(
+                    title!,
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      color: fg,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: 3),
+                ],
+                Text(
+                  message,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: fg,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (trailing != null) ...[
+            const SizedBox(width: 6),
+            trailing!,
+          ],
+        ],
+      ),
+      ),
+    );
+
+    if (onTap == null) return content;
+
+    return Semantics(
+      button: true,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: const BorderRadius.only(
+          topRight: Radius.circular(AppSpacing.radiusSm),
+          bottomRight: Radius.circular(AppSpacing.radiusSm),
+        ),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: AppSpacing.minTouchTarget),
+          child: content,
+        ),
+      ),
+    );
+  }
+}
+
+/// 48dp+ search field with 1.5px border and Navy2 focus ring.
+class ElevatedSearchField extends StatefulWidget {
+  const ElevatedSearchField({
+    super.key,
+    required this.controller,
+    required this.hintText,
+    required this.clearTooltip,
+    this.onChanged,
+    this.onSubmitted,
+    this.onClear,
+    this.onTap,
+    this.readOnly = false,
+    this.autofocus = false,
+  });
+
+  final TextEditingController controller;
+  final String hintText;
+  final String clearTooltip;
+  final ValueChanged<String>? onChanged;
+  final ValueChanged<String>? onSubmitted;
+  final VoidCallback? onClear;
+  final VoidCallback? onTap;
+  final bool readOnly;
+  final bool autofocus;
+
+  @override
+  State<ElevatedSearchField> createState() => _ElevatedSearchFieldState();
+}
+
+class _ElevatedSearchFieldState extends State<ElevatedSearchField> {
+  final FocusNode _focusNode = FocusNode();
+  bool _focused = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _focusNode.addListener(() {
+      if (mounted) setState(() => _focused = _focusNode.hasFocus);
+    });
+  }
+
+  @override
+  void dispose() {
+    _focusNode.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final theme = Theme.of(context);
+
+    return AnimatedContainer(
+      duration: MotionKit.dur(context, const Duration(milliseconds: 200)),
+      constraints: const BoxConstraints(minHeight: AppSpacing.minTouchTarget),
+      decoration: BoxDecoration(
+        color: tokens.surface,
+        borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
+        border: Border.all(
+          color: _focused ? tokens.navy2 : tokens.border,
+          width: _focused ? 2.0 : 1.5,
+        ),
+      ),
+      child: TextField(
+        controller: widget.controller,
+        focusNode: _focusNode,
+        readOnly: widget.readOnly,
+        autofocus: widget.autofocus,
+        onTap: widget.onTap,
+        onChanged: widget.onChanged,
+        onSubmitted: widget.onSubmitted,
+        textInputAction: TextInputAction.search,
+        style: theme.textTheme.bodyMedium?.copyWith(color: tokens.text),
+        decoration: InputDecoration(
+          hintText: widget.hintText,
+          hintStyle: theme.textTheme.bodyMedium?.copyWith(color: tokens.textMuted),
+          prefixIcon: Icon(Icons.search_rounded, color: tokens.textMuted, size: 22),
+          suffixIcon: widget.controller.text.isNotEmpty && !widget.readOnly
+              ? IconButton(
+                  tooltip: widget.clearTooltip,
+                  onPressed: widget.onClear,
+                  icon: Icon(Icons.close_rounded, size: 20, color: tokens.textMuted),
+                )
+              : null,
+          border: InputBorder.none,
+          enabledBorder: InputBorder.none,
+          focusedBorder: InputBorder.none,
+          filled: false,
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.sm,
+            vertical: 12,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class FilterOption<T> {
   const FilterOption({
     required this.value,
     required this.label,
-    this.icon,
+    this.accent,
   });
 
   final T value;
   final String label;
-  final IconData? icon;
+  final Color? accent;
 }
 
-/// Single-row horizontally scrollable filter pill bar that avoids awkward multi-row chip wrapping.
+/// Segmented control matching Claude's `#E6E9F1` track + white active pill.
+class SegmentedControlBar<T> extends StatelessWidget {
+  const SegmentedControlBar({
+    super.key,
+    required this.options,
+    required this.selected,
+    required this.onSelected,
+  });
+
+  final List<FilterOption<T>> options;
+  final T selected;
+  final ValueChanged<T> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final theme = Theme.of(context);
+
+    return Container(
+      padding: const EdgeInsets.all(3),
+      decoration: BoxDecoration(
+        color: const Color(0xFFE6E9F1),
+        borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
+      ),
+      child: Row(
+        children: options.map((opt) {
+          final isSelected = opt.value == selected;
+          return Expanded(
+            child: Semantics(
+              button: true,
+              selected: isSelected,
+              label: opt.label,
+              child: InkWell(
+                onTap: () => onSelected(opt.value),
+                borderRadius: BorderRadius.circular(AppSpacing.radiusChip),
+                child: AnimatedContainer(
+                  duration: MotionKit.dur(context, const Duration(milliseconds: 120)),
+                  constraints: const BoxConstraints(minHeight: 42),
+                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: isSelected ? tokens.surface : Colors.transparent,
+                    borderRadius: BorderRadius.circular(AppSpacing.radiusChip),
+                    boxShadow: isSelected
+                        ? const [BoxShadow(color: Color(0x18000000), blurRadius: 2, offset: Offset(0, 1))]
+                        : const [],
+                  ),
+                  child: Center(
+                    child: Text(
+                      opt.label,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: isSelected ? tokens.navy : tokens.textMuted,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          );
+        }).toList(),
+      ),
+    );
+  }
+}
+
+/// Horizontally scrollable 48dp filter chip bar (used in Changes & Filter Sheet).
 class SingleRowFilterBar<T> extends StatelessWidget {
   const SingleRowFilterBar({
     super.key,
     required this.options,
     required this.selected,
     required this.onSelected,
-    this.padding = const EdgeInsets.symmetric(horizontal: AppSpacing.md),
   });
 
   final List<FilterOption<T>> options;
   final T selected;
   final ValueChanged<T> onSelected;
-  final EdgeInsetsGeometry padding;
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
 
-    return SizedBox(
-      height: 40,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        padding: padding,
-        itemCount: options.length,
-        separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.xs),
-        itemBuilder: (context, index) {
-          final opt = options[index];
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: List.generate(options.length, (i) {
+          final opt = options[i];
           final isSelected = opt.value == selected;
-          final bg = isSelected
-              ? (isDark ? AppColors.primaryDark : AppColors.primaryLight)
-              : theme.colorScheme.surface;
-          final fg = isSelected
-              ? (isDark ? AppColors.bgDark : Colors.white)
-              : theme.colorScheme.onSurfaceVariant;
-          final borderColor = isSelected ? bg : theme.colorScheme.outline;
-
-          return Semantics(
-            button: true,
-            selected: isSelected,
-            label: opt.label,
-            child: Material(
-              color: bg,
-              shape: StadiumBorder(
-                side: BorderSide(color: borderColor, width: 1),
-              ),
+          return Padding(
+            padding: EdgeInsets.only(right: i < options.length - 1 ? AppSpacing.xs : 0),
+            child: Semantics(
+              button: true,
+              selected: isSelected,
+              label: opt.label,
               child: InkWell(
-                customBorder: const StadiumBorder(),
                 onTap: () => onSelected(opt.value),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      if (opt.icon != null) ...[
-                        Icon(opt.icon, size: 15, color: fg),
-                        const SizedBox(width: 6),
-                      ] else if (isSelected) ...[
-                        Icon(Icons.check_rounded, size: 15, color: fg),
-                        const SizedBox(width: 5),
-                      ],
-                      Text(
-                        opt.label,
-                        style: theme.textTheme.labelLarge?.copyWith(
-                          color: fg,
-                          fontSize: 13,
-                        ),
+                borderRadius: BorderRadius.circular(AppSpacing.radiusChip),
+                child: AnimatedContainer(
+                  duration: MotionKit.dur(context, const Duration(milliseconds: 120)),
+                  constraints: const BoxConstraints(minHeight: AppSpacing.minTouchTarget),
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: isSelected ? tokens.navy : tokens.surface,
+                    borderRadius: BorderRadius.circular(AppSpacing.radiusChip),
+                    border: Border.all(
+                      color: isSelected ? tokens.navy : tokens.border,
+                    ),
+                  ),
+                  child: Center(
+                    child: Text(
+                      opt.label,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: isSelected ? Colors.white : tokens.text,
+                        fontWeight: FontWeight.w600,
                       ),
-                    ],
+                    ),
                   ),
                 ),
               ),
             ),
           );
-        },
+        }),
       ),
     );
   }
 }
 
-/// Elevated pill search field with subtle focus shadow and clear affordance.
-class ElevatedSearchField extends StatelessWidget {
-  const ElevatedSearchField({
-    super.key,
-    required this.controller,
-    required this.hintText,
-    required this.clearTooltip,
-    required this.onChanged,
-    required this.onClear,
-    this.focusNode,
-    this.hasFocus = false,
-  });
-
-  final TextEditingController controller;
-  final String hintText;
-  final String clearTooltip;
-  final ValueChanged<String> onChanged;
-  final VoidCallback onClear;
-  final FocusNode? focusNode;
-  final bool hasFocus;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    final shadowColor = isDark
-        ? Colors.black.withValues(alpha: 0.35)
-        : AppColors.cardShadowLight;
-
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 180),
-      curve: Curves.easeOutCubic,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
-        boxShadow: [
-          BoxShadow(
-            color: hasFocus
-                ? theme.colorScheme.primary.withValues(alpha: isDark ? 0.25 : 0.14)
-                : shadowColor,
-            blurRadius: hasFocus ? 16 : 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: TextField(
-        controller: controller,
-        focusNode: focusNode,
-        onChanged: onChanged,
-        textInputAction: TextInputAction.search,
-        decoration: InputDecoration(
-          hintText: hintText,
-          prefixIcon: Icon(
-            Icons.search_rounded,
-            color: hasFocus ? theme.colorScheme.primary : theme.colorScheme.onSurfaceVariant,
-          ),
-          suffixIcon: controller.text.isNotEmpty
-              ? IconButton(
-                  tooltip: clearTooltip,
-                  icon: const Icon(Icons.close_rounded),
-                  onPressed: onClear,
-                )
-              : null,
-        ),
-      ),
-    );
-  }
-}
-
-/// Slim, high-clarity notice banner for statutory cautions and transitional dates.
-class StatutoryNoticeBanner extends StatelessWidget {
-  const StatutoryNoticeBanner({
-    super.key,
-    required this.icon,
-    required this.text,
-    this.accentColor,
-    this.backgroundColor,
-  });
-
-  final IconData icon;
-  final String text;
-  final Color? accentColor;
-  final Color? backgroundColor;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final accent = accentColor ?? theme.colorScheme.primary;
-    final bg = backgroundColor ?? theme.colorScheme.surfaceContainerHighest;
-
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: 10),
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-        border: Border.all(color: theme.colorScheme.outline.withValues(alpha: 0.65)),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(top: 1),
-            child: Icon(icon, size: 17, color: accent),
-          ),
-          const SizedBox(width: AppSpacing.xs),
-          Expanded(
-            child: Text(
-              text,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurface,
-                height: 1.42,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Section header label with optional trailing widget (e.g. result count).
-class SectionHeaderLabel extends StatelessWidget {
-  const SectionHeaderLabel({
-    super.key,
-    required this.title,
-    this.trailing,
-  });
-
-  final String title;
-  final Widget? trailing;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Row(
-      children: [
-        Expanded(
-          child: Text(
-            title,
-            style: theme.textTheme.titleMedium?.copyWith(
-              color: theme.colorScheme.primary,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-        ),
-        ?trailing,
-      ],
-    );
-  }
-}
-
-/// Visual transition connector between IPC 1860 and BNS 2023 cards in stacked comparison view.
+/// Visual directional divider (`IPC 1860 -> BNS 2023`) in Comparison Screen.
 class ComparisonConnector extends StatelessWidget {
   const ComparisonConnector({
     super.key,
@@ -257,43 +393,119 @@ class ComparisonConnector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    final bg = isDark ? AppColors.surfaceSubtleDark : AppColors.surfaceSubtleLight;
-    final fg = isDark ? AppColors.goldAccentDark : AppColors.goldTextLight;
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
       child: Row(
         children: [
-          Expanded(child: Divider(color: theme.colorScheme.outline)),
-          Container(
-            margin: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
-            decoration: BoxDecoration(
-              color: bg,
-              borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
-              border: Border.all(color: theme.colorScheme.outline),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(Icons.arrow_downward_rounded, size: 14, color: fg),
-                const SizedBox(width: 5),
-                Text(
-                  label,
-                  style: theme.textTheme.labelSmall?.copyWith(
-                    color: fg,
-                    fontWeight: FontWeight.w700,
+          Expanded(child: Divider(color: tokens.border)),
+          Flexible(
+            flex: 6,
+            child: Container(
+              margin: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+              decoration: BoxDecoration(
+                color: tokens.bg,
+                borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
+                border: Border.all(color: tokens.border),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.arrow_downward_rounded, size: 15, color: tokens.textMuted),
+                  const SizedBox(width: 5),
+                  Flexible(
+                    child: Text(
+                      label,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: tokens.textMuted,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
-          Expanded(child: Divider(color: theme.colorScheme.outline)),
+          Expanded(child: Divider(color: tokens.border)),
         ],
       ),
     );
   }
 }
 
+/// Branded AppBar title with ChittorTech logo + two-line wordmark.
+class BnsHeaderTitle extends StatelessWidget {
+  const BnsHeaderTitle({
+    super.key,
+    required this.logoAsset,
+    required this.subtitle,
+  });
+
+  final String logoAsset;
+  final String subtitle;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final theme = Theme.of(context);
+
+    return Row(
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(8),
+          child: Image.asset(
+            logoAsset,
+            width: 34,
+            height: 34,
+            fit: BoxFit.contain,
+            semanticLabel: 'ChittorTech',
+          ),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text.rich(
+                TextSpan(
+                  children: [
+                    const TextSpan(
+                      text: 'Chittor',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                    TextSpan(
+                      text: 'Tech',
+                      style: TextStyle(color: tokens.gold),
+                    ),
+                  ],
+                ),
+                style: theme.textTheme.titleLarge?.copyWith(
+                  fontSize: 16.5,
+                  fontWeight: FontWeight.w700,
+                  height: 1.15,
+                ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+              Text(
+                subtitle,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  fontSize: 11.5,
+                  color: Colors.white.withValues(alpha: 0.82),
+                  height: 1.2,
+                ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}

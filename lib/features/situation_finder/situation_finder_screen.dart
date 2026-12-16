@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/l10n/app_strings.dart';
-import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/theme/app_tokens.dart';
 import '../../data/providers/app_providers.dart';
+import '../../shared/widgets/app_shell_scaffold.dart';
+import '../../shared/widgets/motion_kit.dart';
 import '../../shared/widgets/premium_ui_components.dart';
 import '../../shared/widgets/status_badges.dart';
 
-/// Feature 4: Real-Life Situation Finder.
-/// Deterministic, curated reference system — never an AI offence/FIR engine.
 class SituationFinderScreen extends ConsumerStatefulWidget {
   const SituationFinderScreen({super.key});
 
@@ -30,11 +30,21 @@ class _SituationFinderScreenState extends ConsumerState<SituationFinderScreen> {
   @override
   Widget build(BuildContext context) {
     final lang = ref.watch(languageProvider);
+    final tokens = context.tokens;
     final theme = Theme.of(context);
     final situationsAsync = ref.watch(situationsListProvider(_query));
 
     return Scaffold(
       appBar: AppBar(
+        leading: IconButton(
+          tooltip: 'Menu',
+          constraints: const BoxConstraints(
+            minWidth: AppSpacing.minTouchTarget,
+            minHeight: AppSpacing.minTouchTarget,
+          ),
+          onPressed: AppShellScaffold.openDrawer,
+          icon: const Icon(Icons.menu_rounded),
+        ),
         title: Text(AppStrings.get(lang, 'featureSituationTitle')),
       ),
       body: Center(
@@ -42,114 +52,124 @@ class _SituationFinderScreenState extends ConsumerState<SituationFinderScreen> {
           constraints: const BoxConstraints(maxWidth: AppSpacing.maxContentWidth),
           child: Column(
             children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.md,
-                  AppSpacing.sm,
-                  AppSpacing.md,
-                  AppSpacing.sm,
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxHeight: MediaQuery.sizeOf(context).height * 0.45,
                 ),
-                child: Column(
-                  children: [
-                    ElevatedSearchField(
-                      controller: _controller,
-                      hintText: AppStrings.get(lang, 'searchIncidentHint'),
-                      clearTooltip: AppStrings.get(lang, 'clearSearch'),
-                      onChanged: (v) => setState(() => _query = v.trim()),
-                      onClear: () {
-                        _controller.clear();
-                        setState(() => _query = '');
-                      },
+                child: SingleChildScrollView(
+                  child: Container(
+                    padding: const EdgeInsets.fromLTRB(
+                      AppSpacing.md,
+                      AppSpacing.sm,
+                      AppSpacing.md,
+                      AppSpacing.sm,
                     ),
-                    const SizedBox(height: AppSpacing.sm),
-                    StatutoryNoticeBanner(
-                      icon: Icons.shield_outlined,
-                      text: AppStrings.get(lang, 'situationDisclaimer'),
+                    decoration: BoxDecoration(
+                      color: tokens.surface,
+                      border: Border(
+                        bottom: BorderSide(color: tokens.border, width: 1.0),
+                      ),
                     ),
-                  ],
+                    child: Column(
+                      children: [
+                        ElevatedSearchField(
+                          controller: _controller,
+                          hintText: AppStrings.get(lang, 'searchIncidentHint'),
+                          clearTooltip: AppStrings.get(lang, 'clearSearch'),
+                          onChanged: (val) => setState(() => _query = val),
+                          onClear: () {
+                            _controller.clear();
+                            setState(() => _query = '');
+                          },
+                        ),
+                        const SizedBox(height: AppSpacing.xs),
+                        NoticeBanner(
+                          tone: NoticeTone.green,
+                          icon: Icons.shield_outlined,
+                          message: AppStrings.get(lang, 'situationDisclaimer'),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
               ),
-              const Divider(height: 1),
               Expanded(
-                child: situationsAsync.when(
-                  loading: () => const Center(child: CircularProgressIndicator.adaptive()),
-                  error: (e, _) => Center(child: Text(e.toString())),
-                  data: (items) {
-                    if (items.isEmpty) {
-                      return EmptyStateView(
-                        icon: Icons.search_off_rounded,
-                        title: AppStrings.get(lang, 'noResultsTitle'),
-                        subtitle: AppStrings.get(lang, 'noResultsBody'),
-                      );
-                    }
-                    return ListView.separated(
-                      padding: const EdgeInsets.all(AppSpacing.md),
-                      itemCount: items.length,
-                      separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.xs),
-                      itemBuilder: (context, index) {
-                        final item = items[index];
-                        final isDark = theme.brightness == Brightness.dark;
-                        final iconBg = isDark
-                            ? AppColors.secondaryContainerDark
-                            : AppColors.secondaryContainerLight;
-                        final iconFg = isDark
-                            ? AppColors.secondaryDark
-                            : AppColors.primaryLight;
-
-                        return Card(
-                          child: InkWell(
-                            borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-                            onTap: () => context.push('/situations/${item.id}'),
-                            child: Padding(
-                              padding: const EdgeInsets.all(AppSpacing.md),
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Container(
-                                    width: 42,
-                                    height: 42,
-                                    decoration: BoxDecoration(
-                                      color: iconBg,
-                                      borderRadius: BorderRadius.circular(10),
+                child: AnimatedSwitcher(
+                  duration: MotionKit.dur(context, const Duration(milliseconds: 240)),
+                  child: situationsAsync.when(
+                    loading: () => const Center(
+                      key: ValueKey('sit_loading'),
+                      child: CircularProgressIndicator.adaptive(),
+                    ),
+                    error: (e, _) => Center(child: Text(e.toString())),
+                    data: (items) {
+                      if (items.isEmpty) {
+                        return EmptyStateView(
+                          key: const ValueKey('sit_empty'),
+                          icon: Icons.search_off_rounded,
+                          title: AppStrings.get(lang, 'noResultsTitle'),
+                          subtitle: AppStrings.get(lang, 'noResultsBody'),
+                        );
+                      }
+                      return ListView.separated(
+                        key: ValueKey('sit_list_${_query}_${items.length}'),
+                        padding: const EdgeInsets.all(AppSpacing.md),
+                        itemCount: items.length,
+                        separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.xs),
+                        itemBuilder: (context, index) {
+                          final item = items[index];
+                          return StaggeredEntrance(
+                            index: index < 8 ? index : 0,
+                            child: Card(
+                              child: Padding(
+                                padding: const EdgeInsets.all(AppSpacing.md),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      item.localizedTitle(lang),
+                                      style: theme.textTheme.titleMedium?.copyWith(
+                                        fontWeight: FontWeight.w700,
+                                      ),
                                     ),
-                                    child: Icon(
-                                      _categoryIcon(item.id),
-                                      size: 22,
-                                      color: iconFg,
+                                    const SizedBox(height: 4),
+                                    Text(
+                                      item.localizedDescription(lang),
+                                      style: theme.textTheme.bodySmall,
                                     ),
-                                  ),
-                                  const SizedBox(width: AppSpacing.sm),
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          item.localizedTitle(lang),
-                                          style: theme.textTheme.titleMedium,
+                                    const SizedBox(height: AppSpacing.xs),
+                                    VerificationBadge(
+                                      status: item.verificationStatus,
+                                      lang: lang,
+                                      compact: true,
+                                    ),
+                                    const SizedBox(height: AppSpacing.sm),
+                                    PressScale(
+                                      child: OutlinedButton(
+                                        onPressed: () => context.push('/situations/${item.id}'),
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            Flexible(
+                                              child: Text(
+                                                AppStrings.get(lang, 'potentiallyRelevant'),
+                                              ),
+                                            ),
+                                            const SizedBox(width: 6),
+                                            const Icon(Icons.chevron_right_rounded, size: 18),
+                                          ],
                                         ),
-                                        const SizedBox(height: 4),
-                                        Text(
-                                          item.localizedDescription(lang),
-                                          maxLines: 2,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: theme.textTheme.bodySmall,
-                                        ),
-                                      ],
+                                      ),
                                     ),
-                                  ),
-                                  const SizedBox(width: AppSpacing.xs),
-                                  Icon(
-                                    Icons.chevron_right_rounded,
-                                    color: theme.colorScheme.onSurfaceVariant,
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
                             ),
-                          ),
-                        );
-                      },
-                    );
-                  },
+                          );
+                        },
+                      );
+                    },
+                  ),
                 ),
               ),
             ],
@@ -158,28 +178,4 @@ class _SituationFinderScreenState extends ConsumerState<SituationFinderScreen> {
       ),
     );
   }
-
-  IconData _categoryIcon(String id) {
-    final lower = id.toLowerCase();
-    if (lower.contains('theft') || lower.contains('snatch')) {
-      return Icons.shopping_bag_outlined;
-    }
-    if (lower.contains('assault') || lower.contains('hurt')) {
-      return Icons.health_and_safety_outlined;
-    }
-    if (lower.contains('intimidat') || lower.contains('threat')) {
-      return Icons.record_voice_over_outlined;
-    }
-    if (lower.contains('mischief') || lower.contains('damage')) {
-      return Icons.broken_image_outlined;
-    }
-    if (lower.contains('cyber') || lower.contains('fraud') || lower.contains('cheat')) {
-      return Icons.security_outlined;
-    }
-    if (lower.contains('trespass') || lower.contains('property')) {
-      return Icons.home_work_outlined;
-    }
-    return Icons.gavel_rounded;
-  }
 }
-

@@ -2,12 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/l10n/app_strings.dart';
-import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/theme/app_tokens.dart';
 import '../../core/utils/date_formatter.dart';
 import '../../data/models/legal_section.dart';
 import '../../data/models/section_correspondence.dart';
 import '../../data/providers/app_providers.dart';
+import '../../shared/widgets/premium_ui_components.dart';
 import '../../shared/widgets/status_badges.dart';
 
 class SectionDetailScreen extends ConsumerStatefulWidget {
@@ -23,7 +24,6 @@ class _SectionDetailScreenState extends ConsumerState<SectionDetailScreen> {
   LegalSection? _section;
   List<SectionCorrespondence> _correspondences = [];
   List<LegalSubsection> _subsections = [];
-  bool _isBookmarked = false;
   bool _loading = true;
 
   @override
@@ -34,8 +34,6 @@ class _SectionDetailScreenState extends ConsumerState<SectionDetailScreen> {
 
   Future<void> _loadData() async {
     final legalRepo = ref.read(legalRepositoryProvider);
-    final bookmarkRepo = ref.read(bookmarkRepositoryProvider);
-
     final sec = await legalRepo.getSectionById(widget.sectionId);
     final corrs = sec != null
         ? await legalRepo.getCorrespondencesForSection(sec.id)
@@ -43,59 +41,26 @@ class _SectionDetailScreenState extends ConsumerState<SectionDetailScreen> {
     final subs = sec != null
         ? await legalRepo.getSubsectionsForSection(sec.id)
         : <LegalSubsection>[];
-    final bm = await bookmarkRepo.getBookmark(widget.sectionId);
-    if (sec != null) {
-      await bookmarkRepo.recordRecentSection(sec.id);
-      ref.invalidate(recentSectionsProvider);
-    }
 
     if (mounted) {
       setState(() {
         _section = sec;
         _correspondences = corrs;
         _subsections = subs;
-        _isBookmarked = bm != null;
         _loading = false;
       });
-    }
-  }
-
-  Future<void> _toggleBookmark() async {
-    final bookmarkRepo = ref.read(bookmarkRepositoryProvider);
-    await bookmarkRepo.toggleBookmark(widget.sectionId);
-    ref.invalidate(bookmarksProvider);
-    if (mounted) {
-      setState(() => _isBookmarked = !_isBookmarked);
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final lang = ref.watch(languageProvider);
+    final tokens = context.tokens;
     final theme = Theme.of(context);
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(_section?.displayCode ?? ''),
-        actions: [
-          if (_section != null)
-            Semantics(
-              button: true,
-              label: AppStrings.get(lang, _isBookmarked ? 'bookmarked' : 'bookmark'),
-              child: IconButton(
-                tooltip: AppStrings.get(lang, _isBookmarked ? 'bookmarked' : 'bookmark'),
-                onPressed: _toggleBookmark,
-                icon: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 200),
-                  child: Icon(
-                    _isBookmarked ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
-                    key: ValueKey(_isBookmarked),
-                    color: _isBookmarked ? theme.colorScheme.primary : null,
-                  ),
-                ),
-              ),
-            ),
-        ],
+        title: Text(_section?.localizedCode(lang) ?? ''),
       ),
       body: _loading
           ? const Center(child: CircularProgressIndicator.adaptive())
@@ -111,7 +76,7 @@ class _SectionDetailScreenState extends ConsumerState<SectionDetailScreen> {
                     child: ListView(
                       padding: const EdgeInsets.all(AppSpacing.md),
                       children: [
-                        // 1. Title & Legislation Metadata
+                        // 1. Heading & Metadata (wraps, never truncated)
                         Text(
                           _section!.localizedTitle(lang),
                           style: theme.textTheme.headlineMedium,
@@ -119,7 +84,7 @@ class _SectionDetailScreenState extends ConsumerState<SectionDetailScreen> {
                         if (_section!.localizedChapterTitle(lang) != null) ...[
                           const SizedBox(height: 4),
                           Text(
-                            '${_section!.shortActLabel} • Chapter ${_section!.chapterNumber ?? ''} · ${_section!.localizedChapterTitle(lang)}',
+                            '${_section!.localizedActName(lang)} · ${AppStrings.get(lang, 'chapterLabel')} ${_section!.chapterNumber ?? ''} · ${_section!.localizedChapterTitle(lang)}',
                             style: theme.textTheme.bodySmall,
                           ),
                         ],
@@ -133,60 +98,35 @@ class _SectionDetailScreenState extends ConsumerState<SectionDetailScreen> {
                               lang: lang,
                             ),
                             if (_section!.isRepealed)
-                              Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                                decoration: BoxDecoration(
-                                  color: theme.colorScheme.errorContainer,
-                                  borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
-                                ),
-                                child: Text(
-                                  'Repealed (${_section!.effectiveTo ?? 'Historical'})',
-                                  style: theme.textTheme.labelSmall?.copyWith(
-                                    color: theme.colorScheme.onErrorContainer,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
+                              _MetaChip(
+                                label:
+                                    '${AppStrings.get(lang, 'repealedLabel')} (${_section!.effectiveTo ?? AppStrings.get(lang, 'historicalLabel')})',
+                                bg: tokens.dangerBg,
+                                fg: tokens.danger,
                               ),
                             if (_section!.englishVerificationStatus == 'source_unavailable')
-                              Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                                decoration: BoxDecoration(
-                                  color: theme.colorScheme.surfaceContainerHighest,
-                                  borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
-                                ),
-                                child: Text(
-                                  'Source Text Unavailable',
-                                  style: theme.textTheme.labelSmall,
-                                ),
+                              _MetaChip(
+                                label: AppStrings.get(lang, 'sourceTextUnavailable'),
+                                bg: const Color(0xFFE6E9F1),
+                                fg: tokens.text,
                               ),
                             if (_section!.effectiveDate != null)
-                              Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                                decoration: BoxDecoration(
-                                  color: theme.colorScheme.surfaceContainerHighest,
-                                  borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
-                                ),
-                                child: Text(
-                                  '${AppStrings.get(lang, 'effectiveDate')}: ${DateFormatter.formatDisplayDate(_section!.effectiveDate)}',
-                                  style: theme.textTheme.labelSmall,
-                                ),
+                              _MetaChip(
+                                label:
+                                    '${AppStrings.get(lang, 'effectiveDate')}: ${DateFormatter.formatDisplayDate(_section!.effectiveDate)}',
+                                bg: const Color(0xFFE6E9F1),
+                                fg: tokens.text,
                               ),
                           ],
                         ),
                         const SizedBox(height: AppSpacing.lg),
 
-                        // 2. Corresponding IPC / BNS Provision(s) & Prominent Compare Action
-                        Row(
-                          children: [
-                            Icon(Icons.swap_horiz_rounded, size: 20, color: theme.colorScheme.primary),
-                            const SizedBox(width: AppSpacing.xs),
-                            Text(
-                              'IPC / BNS Mapping',
-                              style: theme.textTheme.titleLarge,
-                            ),
-                          ],
+                        // 2. IPC / BNS Mapping
+                        Text(
+                          AppStrings.get(lang, 'ipcBnsMappingTitle'),
+                          style: theme.textTheme.titleMedium,
                         ),
-                        const SizedBox(height: AppSpacing.sm),
+                        const SizedBox(height: AppSpacing.xs),
                         if (_correspondences.isEmpty)
                           Card(
                             child: Padding(
@@ -200,10 +140,12 @@ class _SectionDetailScreenState extends ConsumerState<SectionDetailScreen> {
                         else
                           ..._correspondences.map((corr) {
                             final isSource = corr.sourceSectionId == _section!.id;
-                            final counterpart = isSource ? corr.targetSection : corr.sourceSection;
+                            final counterpart =
+                                isSource ? corr.targetSection : corr.sourceSection;
+                            final cpIsBns = counterpart?.actCode == 'BNS_2023';
 
                             return Padding(
-                              padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                              padding: const EdgeInsets.only(bottom: AppSpacing.xs),
                               child: Card(
                                 child: Padding(
                                   padding: const EdgeInsets.all(AppSpacing.md),
@@ -215,42 +157,57 @@ class _SectionDetailScreenState extends ConsumerState<SectionDetailScreen> {
                                         runSpacing: AppSpacing.xs,
                                         children: [
                                           MappingBadge(type: corr.mappingType, lang: lang),
-                                          VerificationBadge(status: corr.reviewStatus, lang: lang),
+                                          VerificationBadge(
+                                            status: corr.reviewStatus,
+                                            lang: lang,
+                                          ),
                                         ],
                                       ),
-                                      const SizedBox(height: AppSpacing.sm),
-                                      if (counterpart != null)
+                                      if (counterpart != null) ...[
+                                        const SizedBox(height: AppSpacing.sm),
                                         InkWell(
-                                          onTap: () => context.push('/section/${counterpart.id}'),
+                                          onTap: () =>
+                                              context.push('/section/${counterpart.id}'),
                                           child: Row(
+                                            crossAxisAlignment: CrossAxisAlignment.start,
                                             children: [
+                                              IdTag(
+                                                label: counterpart.localizedCode(lang),
+                                                color: cpIsBns ? tokens.bns : tokens.ipc,
+                                                bg: cpIsBns ? tokens.bnsBg : tokens.ipcBg,
+                                              ),
+                                              const SizedBox(width: 8),
                                               Expanded(
                                                 child: Text(
-                                                  '${counterpart.displayCode} — ${counterpart.localizedTitle(lang)}',
+                                                  counterpart.localizedTitle(lang),
                                                   style: theme.textTheme.titleMedium?.copyWith(
-                                                    color: theme.colorScheme.primary,
+                                                    color: tokens.navy,
                                                   ),
                                                 ),
                                               ),
-                                              const Icon(Icons.open_in_new_rounded, size: 18),
+                                              Icon(
+                                                Icons.open_in_new_rounded,
+                                                size: 18,
+                                                color: tokens.textMuted,
+                                              ),
                                             ],
                                           ),
                                         ),
+                                      ],
                                       const SizedBox(height: AppSpacing.xs),
                                       Text(
                                         corr.localizedExplanation(lang),
-                                        style: theme.textTheme.bodyMedium,
+                                        style: theme.textTheme.bodySmall,
                                       ),
                                       const SizedBox(height: AppSpacing.sm),
                                       SizedBox(
                                         width: double.infinity,
-                                        child: FilledButton.tonalIcon(
+                                        child: FilledButton(
                                           onPressed: () => context.push(
                                             '/comparison/${corr.id}',
                                             extra: corr,
                                           ),
-                                          icon: const Icon(Icons.compare_arrows_rounded, size: 18),
-                                          label: Text(AppStrings.get(lang, 'featureChangedTitle')),
+                                          child: Text(AppStrings.get(lang, 'compareBtn')),
                                         ),
                                       ),
                                     ],
@@ -260,10 +217,8 @@ class _SectionDetailScreenState extends ConsumerState<SectionDetailScreen> {
                             );
                           }),
 
-                        const SizedBox(height: AppSpacing.md),
-
-                        // 3. Field Summary
                         if (_section!.localizedExplanation(lang) != null) ...[
+                          const SizedBox(height: AppSpacing.md),
                           Card(
                             child: Padding(
                               padding: const EdgeInsets.all(AppSpacing.md),
@@ -273,109 +228,144 @@ class _SectionDetailScreenState extends ConsumerState<SectionDetailScreen> {
                                   Text(
                                     AppStrings.get(lang, 'shortExplanation'),
                                     style: theme.textTheme.labelLarge?.copyWith(
-                                      color: theme.colorScheme.primary,
+                                      color: tokens.navy,
                                     ),
                                   ),
-                                  const SizedBox(height: AppSpacing.xs),
+                                  const SizedBox(height: 6),
                                   Text(
                                     _section!.localizedExplanation(lang)!,
-                                    style: theme.textTheme.bodyLarge,
+                                    style: theme.textTheme.bodyMedium,
                                   ),
                                 ],
                               ),
                             ),
                           ),
-                          const SizedBox(height: AppSpacing.md),
                         ],
 
-                        // 4. Statutory Text & Official Source (distinct legal-text styling)
+                        const SizedBox(height: AppSpacing.lg),
+
+                        // 3. Statutory Text (serif, 4px navy bar, never shortened)
+                        Text(
+                          AppStrings.get(lang, 'legalText'),
+                          style: theme.textTheme.titleMedium,
+                        ),
+                        const SizedBox(height: AppSpacing.xs),
+                        if (lang == AppLanguage.hi &&
+                            (_section!.hindiVerificationStatus == 'source_unavailable' ||
+                                _section!.legalTextHi == null ||
+                                _section!.legalTextHi!.trim().isEmpty)) ...[
+                          NoticeBanner(
+                            tone: NoticeTone.green,
+                            message: AppStrings.get(lang, 'hindiTextUnavailableNotice'),
+                          ),
+                          const SizedBox(height: AppSpacing.xs),
+                        ],
                         Container(
                           decoration: BoxDecoration(
-                            color: theme.colorScheme.surfaceContainerHighest,
+                            color: tokens.surface,
                             borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-                            border: Border.all(color: theme.colorScheme.outline, width: 0.9),
+                            border: Border.all(color: tokens.border),
                           ),
                           clipBehavior: Clip.antiAlias,
                           child: Container(
                             decoration: BoxDecoration(
-                              border: Border(
-                                left: BorderSide(
-                                  color: theme.brightness == Brightness.dark
-                                      ? AppColors.primaryDark
-                                      : AppColors.primaryLight,
-                                  width: 4,
+                              border: Border(left: BorderSide(color: tokens.navy, width: 4)),
+                            ),
+                            padding: const EdgeInsets.all(AppSpacing.md),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              SelectableText(
+                                _section!.localizedText(lang),
+                                style: theme.textTheme.bodyLarge,
+                              ),
+                              if (_subsections.isNotEmpty) ...[
+                                const SizedBox(height: AppSpacing.md),
+                                Text(
+                                  AppStrings.subsectionsTitle(lang, _subsections.length),
+                                  style: theme.textTheme.labelLarge?.copyWith(
+                                    color: tokens.navy,
+                                  ),
                                 ),
+                                const SizedBox(height: AppSpacing.xs),
+                                ..._subsections.map((sub) => Padding(
+                                      padding: const EdgeInsets.only(bottom: 6),
+                                      child: Text(
+                                        '${sub.subsectionLabel} ${sub.subsectionTextEn}',
+                                        style: theme.textTheme.bodyLarge?.copyWith(fontSize: 15),
+                                      ),
+                                    )),
+                              ],
+                            ],
+                          ),
+                          ),
+                        ),
+
+                        // 4. Separately Labelled Classification Card
+                        if (_section!.punishmentSummary != null ||
+                            _section!.cognizable != null ||
+                            _section!.amendmentAct != null ||
+                            _section!.verificationNotes != null) ...[
+                          const SizedBox(height: AppSpacing.lg),
+                          Text(
+                            AppStrings.get(lang, 'classificationLabel'),
+                            style: theme.textTheme.titleMedium,
+                          ),
+                          const SizedBox(height: AppSpacing.xs),
+                          Card(
+                            child: Padding(
+                              padding: const EdgeInsets.all(AppSpacing.md),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  if (_section!.punishmentSummary != null)
+                                    _LabeledRow(
+                                      label: AppStrings.get(lang, 'punishmentBnssLabel'),
+                                      value: _section!.punishmentSummary!,
+                                    ),
+                                  if (_section!.cognizable != null || _section!.bailable != null)
+                                    _LabeledRow(
+                                      label: AppStrings.get(lang, 'classificationLabel'),
+                                      value:
+                                          '${_section!.cognizable ?? '-'} · ${_section!.bailable ?? '-'} · ${_section!.triableBy ?? '-'}',
+                                    ),
+                                  if (_section!.amendmentAct != null)
+                                    _LabeledRow(
+                                      label: AppStrings.get(lang, 'amendmentHistoryLabel'),
+                                      value: _section!.amendmentAct!,
+                                    ),
+                                  if (_section!.verificationNotes != null)
+                                    _LabeledRow(
+                                      label: AppStrings.get(lang, 'noteLabel'),
+                                      value: _section!.verificationNotes!,
+                                      isLast: true,
+                                    ),
+                                ],
                               ),
                             ),
+                          ),
+                        ],
+
+                        const SizedBox(height: AppSpacing.md),
+                        Card(
+                          child: Padding(
                             padding: const EdgeInsets.all(AppSpacing.md),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Row(
-                                  children: [
-                                    Icon(
-                                      Icons.menu_book_rounded,
-                                      size: 16,
-                                      color: theme.colorScheme.primary,
-                                    ),
-                                    const SizedBox(width: 6),
-                                    Text(
-                                      AppStrings.get(lang, 'legalText'),
-                                      style: theme.textTheme.labelLarge?.copyWith(
-                                        color: theme.colorScheme.primary,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                const SizedBox(height: AppSpacing.xs),
-                                SelectableText(
-                                  _section!.localizedText(lang),
-                                  style: theme.textTheme.bodyLarge,
-                                ),
-                                if (_subsections.isNotEmpty) ...[
-                                  const SizedBox(height: AppSpacing.md),
-                                  Text(
-                                    'Subsections (${_subsections.length})',
-                                    style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.primary),
-                                  ),
-                                  const SizedBox(height: AppSpacing.xs),
-                                  ..._subsections.map((sub) => Padding(
-                                        padding: const EdgeInsets.only(bottom: 6),
-                                        child: Text(
-                                          '${sub.subsectionLabel} ${sub.subsectionTextEn}',
-                                          style: theme.textTheme.bodyMedium?.copyWith(height: 1.45),
-                                        ),
-                                      )),
-                                ],
-                                if (_section!.punishmentSummary != null ||
-                                    _section!.cognizable != null ||
-                                    _section!.amendmentAct != null ||
-                                    _section!.verificationNotes != null) ...[
-                                  const SizedBox(height: AppSpacing.sm),
-                                  if (_section!.punishmentSummary != null)
-                                    Text('Punishment (BNSS Sch. I): ${_section!.punishmentSummary}', style: theme.textTheme.bodySmall),
-                                  if (_section!.cognizable != null || _section!.bailable != null)
-                                    Text(
-                                      'Classification: ${_section!.cognizable ?? '-'} · ${_section!.bailable ?? '-'} · ${_section!.triableBy ?? '-'}',
-                                      style: theme.textTheme.bodySmall,
-                                    ),
-                                  if (_section!.amendmentAct != null)
-                                    Text('Amendment/History: ${_section!.amendmentAct}', style: theme.textTheme.bodySmall),
-                                  if (_section!.verificationNotes != null)
-                                    Text('Note: ${_section!.verificationNotes}', style: theme.textTheme.bodySmall),
-                                ],
-                                const SizedBox(height: AppSpacing.sm),
-                                const Divider(),
-                                const SizedBox(height: AppSpacing.xs),
                                 Text(
-                                  '${AppStrings.get(lang, 'officialSource')}: ${_section!.sourceUrl}',
-                                  style: theme.textTheme.bodySmall,
+                                  AppStrings.get(lang, 'officialSource'),
+                                  style: theme.textTheme.labelLarge,
                                 ),
-                                if (_section!.lastVerifiedAt != null)
+                                const SizedBox(height: 4),
+                                Text(_section!.sourceUrl, style: theme.textTheme.bodySmall),
+                                if (_section!.lastVerifiedAt != null) ...[
+                                  const SizedBox(height: 4),
                                   Text(
                                     '${AppStrings.get(lang, 'lastVerified')}: ${DateFormatter.formatDisplayDate(_section!.lastVerifiedAt)}',
                                     style: theme.textTheme.bodySmall,
                                   ),
+                                ],
                               ],
                             ),
                           ),
@@ -384,6 +374,67 @@ class _SectionDetailScreenState extends ConsumerState<SectionDetailScreen> {
                     ),
                   ),
                 ),
+    );
+  }
+}
+
+class _MetaChip extends StatelessWidget {
+  const _MetaChip({
+    required this.label,
+    required this.bg,
+    required this.fg,
+  });
+
+  final String label;
+  final Color bg;
+  final Color fg;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(AppSpacing.radiusId),
+      ),
+      child: Text(
+        label,
+        style: Theme.of(context).textTheme.labelSmall?.copyWith(color: fg),
+      ),
+    );
+  }
+}
+
+class _LabeledRow extends StatelessWidget {
+  const _LabeledRow({
+    required this.label,
+    required this.value,
+    this.isLast = false,
+  });
+
+  final String label;
+  final String value;
+  final bool isLast;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: EdgeInsets.only(bottom: isLast ? 0 : 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label,
+            style: theme.textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            value,
+            style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500),
+          ),
+        ],
+      ),
     );
   }
 }

@@ -4,6 +4,7 @@ import 'package:chittortech_police_legal_assistant/data/local/database_helper.da
 import 'package:chittortech_police_legal_assistant/data/models/legal_section.dart';
 import 'package:chittortech_police_legal_assistant/data/models/section_correspondence.dart';
 import 'package:chittortech_police_legal_assistant/features/comparison/comparison_screen.dart';
+import 'package:chittortech_police_legal_assistant/features/home/home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -48,24 +49,31 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
       await tester.pump();
-      if (find.text('ChittorTech IPC BNS Guide').evaluate().isNotEmpty) {
-        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+      if (find.byIcon(Icons.settings_outlined).evaluate().isNotEmpty) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 220)));
         await tester.pump();
         return;
       }
     }
   }
 
-  testWidgets('Home screen renders 5-tab NavigationBar, search bar, and transitions preview',
+  testWidgets('Home screen renders branded AppBar without language toggle and 4-tab NavigationBar',
       (tester) async {
     await pumpUntilHome(tester);
 
-    expect(find.text('ChittorTech IPC BNS Guide'), findsOneWidget);
+    expect(
+      find.descendant(of: find.byType(HomeScreen), matching: find.text('IPC BNS Guide')),
+      findsOneWidget,
+    );
+    expect(find.text('हिन्दी'), findsNothing);
+    expect(find.text('EN'), findsNothing);
+    expect(find.byIcon(Icons.settings_outlined), findsOneWidget);
     expect(find.text('Home'), findsOneWidget);
-    expect(find.text('Converter'), findsOneWidget);
+    expect(find.text('Converter'), findsAtLeastNWidgets(1));
     expect(find.text('Changes'), findsOneWidget);
-    expect(find.text('Quick Book'), findsOneWidget);
-    expect(find.text('Situations'), findsOneWidget);
+    expect(find.text('Quick Book'), findsNothing);
+    expect(find.text('Recently Viewed'), findsNothing);
+    expect(find.text('Situations'), findsAtLeastNWidgets(1));
   });
 
   testWidgets('Home screen search finds IPC 302 offline', (tester) async {

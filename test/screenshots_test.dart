@@ -5,7 +5,6 @@ import 'package:chittortech_police_legal_assistant/data/models/legal_section.dar
 import 'package:chittortech_police_legal_assistant/data/models/section_correspondence.dart';
 import 'package:chittortech_police_legal_assistant/features/comparison/comparison_screen.dart';
 import 'package:chittortech_police_legal_assistant/features/converter/converter_screen.dart';
-import 'package:chittortech_police_legal_assistant/features/quick_book/quick_book_screen.dart';
 import 'package:chittortech_police_legal_assistant/features/situation_finder/situation_finder_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -84,17 +83,6 @@ void main() {
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('../docs/screenshots/02_converter_screen.png'),
-    );
-  });
-
-  testWidgets('Capture Quick Book Screen', (tester) async {
-    await pumpMobile(
-      tester,
-      const ProviderScope(child: MaterialApp(home: QuickBookScreen())),
-    );
-    await expectLater(
-      find.byType(MaterialApp),
-      matchesGoldenFile('../docs/screenshots/03_quick_book_screen.png'),
     );
   });
 

@@ -5,20 +5,14 @@ import '../../features/comparison/notable_changes_screen.dart';
 import '../../features/converter/converter_screen.dart';
 import '../../features/converter/section_detail_screen.dart';
 import '../../features/home/home_screen.dart';
-import '../../features/quick_book/quick_book_screen.dart';
 import '../../features/settings/settings_screen.dart';
 import '../../features/situation_finder/situation_detail_screen.dart';
 import '../../features/situation_finder/situation_finder_screen.dart';
-import '../../features/splash/splash_screen.dart';
 import '../../shared/widgets/app_shell_scaffold.dart';
 
 final appRouter = GoRouter(
-  initialLocation: '/splash',
+  initialLocation: '/',
   routes: [
-    GoRoute(
-      path: '/splash',
-      builder: (context, state) => const SplashScreen(),
-    ),
     StatefulShellRoute.indexedStack(
       builder: (context, state, navigationShell) => AppShellScaffold(
         navigationShell: navigationShell,
@@ -45,14 +39,6 @@ final appRouter = GoRouter(
             GoRoute(
               path: '/notable-changes',
               builder: (context, state) => const NotableChangesScreen(),
-            ),
-          ],
-        ),
-        StatefulShellBranch(
-          routes: [
-            GoRoute(
-              path: '/quick-book',
-              builder: (context, state) => const QuickBookScreen(),
             ),
           ],
         ),

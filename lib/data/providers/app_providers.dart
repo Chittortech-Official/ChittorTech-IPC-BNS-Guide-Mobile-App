@@ -7,14 +7,18 @@ import '../models/legal_section.dart';
 import '../models/section_correspondence.dart';
 import '../remote/supabase_sync_service.dart';
 import '../repositories/bookmark_repository.dart';
+import '../repositories/incident_search_repository.dart';
 import '../repositories/legal_repository.dart';
 import '../repositories/preferences_repository.dart';
 import '../repositories/situation_repository.dart';
 
-final themeModeProvider = StateProvider<ThemeMode>((ref) => ThemeMode.system);
+final themeModeProvider = StateProvider<ThemeMode>((ref) => ThemeMode.light);
 final converterActFilterProvider = StateProvider<String?>((ref) => null);
 
 final legalRepositoryProvider = Provider<LegalRepository>((ref) => LegalRepository());
+final incidentSearchRepositoryProvider = Provider<IncidentSearchRepository>(
+  (ref) => IncidentSearchRepository(ref.watch(legalRepositoryProvider)),
+);
 final bookmarkRepositoryProvider = Provider<BookmarkRepository>((ref) => BookmarkRepository());
 final situationRepositoryProvider = Provider<SituationRepository>((ref) => SituationRepository());
 final preferencesRepositoryProvider = Provider<PreferencesRepository>((ref) => PreferencesRepository());
@@ -50,9 +54,10 @@ final situationsListProvider = FutureProvider.family<List<IncidentCategory>, Str
 Future<void> loadPersistedPreferences(WidgetRef ref) async {
   final prefs = ref.read(preferencesRepositoryProvider);
   final savedLang = await prefs.getLanguage();
-  final savedTheme = await prefs.getThemeMode();
+  // Safely read legacy theme preference without applying dark mode (light-mode only release).
+  await prefs.getThemeMode();
   ref.read(languageProvider.notifier).state = savedLang;
-  ref.read(themeModeProvider.notifier).state = savedTheme;
+  ref.read(themeModeProvider.notifier).state = ThemeMode.light;
 }
 
 Future<void> setAppLanguage(WidgetRef ref, AppLanguage lang) async {

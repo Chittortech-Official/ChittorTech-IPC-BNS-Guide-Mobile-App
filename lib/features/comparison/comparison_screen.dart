@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/l10n/app_strings.dart';
-import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/theme/app_tokens.dart';
 import '../../core/utils/date_formatter.dart';
 import '../../data/models/section_correspondence.dart';
 import '../../data/providers/app_providers.dart';
@@ -10,8 +10,7 @@ import '../../shared/widgets/premium_ui_components.dart';
 import '../../shared/widgets/status_badges.dart';
 
 /// Feature 2: "What Actually Changed?" detailed comparison screen.
-/// Supports deep-linking via [correspondenceId] even when [correspondence] is null.
-/// Explicitly displays "Comparison pending verification." if unverified.
+/// Always vertically stacked per Claude `SCREEN_BY_SCREEN_FINDINGS.md`.
 class ComparisonScreen extends ConsumerStatefulWidget {
   const ComparisonScreen({
     super.key,
@@ -27,7 +26,6 @@ class ComparisonScreen extends ConsumerStatefulWidget {
 }
 
 class _ComparisonScreenState extends ConsumerState<ComparisonScreen> {
-  bool _sideBySide = false;
   SectionCorrespondence? _resolved;
   bool _loading = false;
 
@@ -42,7 +40,8 @@ class _ComparisonScreenState extends ConsumerState<ComparisonScreen> {
 
   Future<void> _loadById(String id) async {
     setState(() => _loading = true);
-    final loaded = await ref.read(legalRepositoryProvider).getCorrespondenceById(id);
+    final loaded =
+        await ref.read(legalRepositoryProvider).getCorrespondenceById(id);
     if (mounted) {
       setState(() {
         _resolved = loaded;
@@ -54,8 +53,8 @@ class _ComparisonScreenState extends ConsumerState<ComparisonScreen> {
   @override
   Widget build(BuildContext context) {
     final lang = ref.watch(languageProvider);
+    final tokens = context.tokens;
     final theme = Theme.of(context);
-    final isWide = MediaQuery.sizeOf(context).width >= 640;
 
     if (_loading) {
       return Scaffold(
@@ -81,20 +80,6 @@ class _ComparisonScreenState extends ConsumerState<ComparisonScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(AppStrings.get(lang, 'featureChangedTitle')),
-        actions: [
-          if (!isWide)
-            Semantics(
-              button: true,
-              label: AppStrings.get(lang, _sideBySide ? 'stackedView' : 'sideBySideView'),
-              child: IconButton(
-                tooltip: AppStrings.get(lang, _sideBySide ? 'stackedView' : 'sideBySideView'),
-                onPressed: () => setState(() => _sideBySide = !_sideBySide),
-                icon: Icon(
-                  _sideBySide ? Icons.view_agenda_outlined : Icons.view_column_outlined,
-                ),
-              ),
-            ),
-        ],
       ),
       body: Center(
         child: ConstrainedBox(
@@ -113,95 +98,80 @@ class _ComparisonScreenState extends ConsumerState<ComparisonScreen> {
                   ),
                 ],
               ),
-              const SizedBox(height: AppSpacing.md),
-
-              if (isWide || _sideBySide)
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: _ProvisionCard(
-                        header: AppStrings.get(lang, 'originalProvision'),
-                        code: corr.sourceSection?.displayCode ?? '—',
-                        title: corr.sourceSection?.localizedTitle(lang) ??
-                            'No direct IPC equivalent',
-                        summary: comp?.previousSummary(lang) ??
-                            corr.sourceSection?.localizedExplanation(lang) ??
-                            '',
-                        isNew: false,
-                      ),
-                    ),
-                    const SizedBox(width: AppSpacing.sm),
-                    Expanded(
-                      child: _ProvisionCard(
-                        header: AppStrings.get(lang, 'newProvision'),
-                        code: corr.targetSection?.displayCode ?? '—',
-                        title: corr.targetSection?.localizedTitle(lang) ??
-                            'Omitted / No direct BNS equivalent',
-                        summary: comp?.newSummary(lang) ??
-                            corr.targetSection?.localizedExplanation(lang) ??
-                            '',
-                        isNew: true,
-                      ),
-                    ),
-                  ],
-                )
-              else ...[
-                _ProvisionCard(
-                  header: AppStrings.get(lang, 'originalProvision'),
-                  code: corr.sourceSection?.displayCode ?? '—',
-                  title: corr.sourceSection?.localizedTitle(lang) ??
-                      'No direct IPC equivalent',
-                  summary: comp?.previousSummary(lang) ??
-                      corr.sourceSection?.localizedExplanation(lang) ??
-                      '',
-                  isNew: false,
-                ),
-                const ComparisonConnector(label: 'IPC 1860 → BNS 2023'),
-                _ProvisionCard(
-                  header: AppStrings.get(lang, 'newProvision'),
-                  code: corr.targetSection?.displayCode ?? '—',
-                  title: corr.targetSection?.localizedTitle(lang) ??
-                      'Omitted / No direct BNS equivalent',
-                  summary: comp?.newSummary(lang) ??
-                      corr.targetSection?.localizedExplanation(lang) ??
-                      '',
-                  isNew: true,
+              if (lang == AppLanguage.hi) ...[
+                const SizedBox(height: AppSpacing.sm),
+                NoticeBanner(
+                  tone: NoticeTone.green,
+                  message: AppStrings.get(lang, 'hindiTextUnavailableNotice'),
                 ),
               ],
+              const SizedBox(height: AppSpacing.md),
 
-              const SizedBox(height: AppSpacing.lg),
+              _ProvisionCard(
+                header: AppStrings.get(lang, 'originalProvision'),
+                code: corr.sourceSection?.localizedCode(lang) ?? '—',
+                title: corr.sourceSection?.localizedTitle(lang) ??
+                    AppStrings.get(lang, 'noDirectIpcEquivalent'),
+                summary: comp?.previousSummary(lang) ??
+                    corr.sourceSection?.localizedExplanation(lang) ??
+                    '',
+                accent: tokens.ipc,
+                badgeBg: tokens.ipcBg,
+              ),
+              ComparisonConnector(
+                label: AppStrings.get(lang, 'ipcToBnsComparisonLabel'),
+              ),
+              _ProvisionCard(
+                header: AppStrings.get(lang, 'newProvision'),
+                code: corr.targetSection?.localizedCode(lang) ?? '—',
+                title: corr.targetSection?.localizedTitle(lang) ??
+                    AppStrings.get(lang, 'omittedNoEquivalent'),
+                summary: comp?.newSummary(lang) ??
+                    corr.targetSection?.localizedExplanation(lang) ??
+                    '',
+                accent: tokens.bns,
+                badgeBg: tokens.bnsBg,
+              ),
+
+              const SizedBox(height: AppSpacing.md),
 
               if (comp == null || !comp.isVerified)
-                _PendingVerificationBox(lang: lang)
+                NoticeBanner(
+                  tone: NoticeTone.gold,
+                  icon: Icons.schedule_outlined,
+                  message: AppStrings.get(lang, 'comparisonPendingMessage'),
+                )
               else ...[
                 _ChangeBlock(
                   icon: Icons.edit_note_rounded,
                   title: AppStrings.get(lang, 'wordingChanges'),
-                  content: comp.wordingChanges(lang) ?? 'No material wording change noted.',
+                  content: comp.wordingChanges(lang) ??
+                      AppStrings.get(lang, 'noWordingChange'),
                 ),
-                const SizedBox(height: AppSpacing.sm),
+                const SizedBox(height: AppSpacing.xs),
                 _ChangeBlock(
                   icon: Icons.gavel_rounded,
                   title: AppStrings.get(lang, 'punishmentChanges'),
-                  content: comp.punishmentChanges(lang) ?? 'No change in prescribed punishment.',
+                  content: comp.punishmentChanges(lang) ??
+                      AppStrings.get(lang, 'noPunishmentChange'),
                 ),
-                const SizedBox(height: AppSpacing.sm),
+                const SizedBox(height: AppSpacing.xs),
                 _ChangeBlock(
                   icon: Icons.rule_rounded,
                   title: AppStrings.get(lang, 'importantExceptions'),
                   content: comp.importantExceptions(lang) ??
-                      'Refer to statutory text for general exceptions.',
+                      AppStrings.get(lang, 'referExceptions'),
                 ),
-                const SizedBox(height: AppSpacing.sm),
+                const SizedBox(height: AppSpacing.xs),
                 _ChangeBlock(
                   icon: Icons.open_with_rounded,
                   title: AppStrings.get(lang, 'scopeChanges'),
-                  content: comp.scopeChanges(lang) ?? 'Scope remains substantially aligned.',
+                  content: comp.scopeChanges(lang) ??
+                      AppStrings.get(lang, 'scopeAligned'),
                 ),
               ],
 
-              const SizedBox(height: AppSpacing.lg),
+              const SizedBox(height: AppSpacing.md),
               Card(
                 child: Padding(
                   padding: const EdgeInsets.all(AppSpacing.md),
@@ -239,37 +209,43 @@ class _ProvisionCard extends StatelessWidget {
     required this.code,
     required this.title,
     required this.summary,
-    required this.isNew,
+    required this.accent,
+    required this.badgeBg,
   });
 
   final String header;
   final String code;
   final String title;
   final String summary;
-  final bool isNew;
+  final Color accent;
+  final Color badgeBg;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    final accent = isNew
-        ? (isDark ? AppColors.verifiedFgDark : AppColors.verifiedFgLight)
-        : (isDark ? AppColors.infoFgDark : AppColors.infoFgLight);
-
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.md),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(header, style: theme.textTheme.labelSmall?.copyWith(color: accent)),
+            Text(
+              header,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: accent,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
             const SizedBox(height: 6),
-            Text(code, style: theme.textTheme.titleLarge?.copyWith(color: accent)),
-            const SizedBox(height: 4),
-            Text(title, style: theme.textTheme.titleMedium),
+            IdTag(label: code, color: accent, bg: badgeBg, fontSize: 15),
+            const SizedBox(height: 8),
+            Text(
+              title,
+              style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+            ),
             if (summary.isNotEmpty) ...[
-              const SizedBox(height: AppSpacing.xs),
-              Text(summary, style: theme.textTheme.bodyMedium),
+              const SizedBox(height: 4),
+              Text(summary, style: theme.textTheme.bodySmall),
             ],
           ],
         ),
@@ -291,6 +267,7 @@ class _ChangeBlock extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
     final theme = Theme.of(context);
     return Card(
       child: Padding(
@@ -300,37 +277,21 @@ class _ChangeBlock extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(icon, size: 18, color: theme.colorScheme.primary),
-                const SizedBox(width: AppSpacing.xs),
-                Text(title, style: theme.textTheme.titleMedium),
+                Icon(icon, size: 18, color: tokens.navy),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    title,
+                    style: theme.textTheme.titleMedium,
+                  ),
+                ),
               ],
             ),
-            const SizedBox(height: AppSpacing.xs),
-            Text(content, style: theme.textTheme.bodyLarge),
+            const SizedBox(height: 6),
+            Text(content, style: theme.textTheme.bodyMedium),
           ],
         ),
       ),
-    );
-  }
-}
-
-class _PendingVerificationBox extends StatelessWidget {
-  const _PendingVerificationBox({required this.lang});
-
-  final AppLanguage lang;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    final fg = isDark ? AppColors.pendingFgDark : AppColors.pendingFgLight;
-    final bg = isDark ? AppColors.pendingBgDark : AppColors.pendingBgLight;
-
-    return StatutoryNoticeBanner(
-      icon: Icons.schedule_outlined,
-      text: AppStrings.get(lang, 'comparisonPendingMessage'),
-      accentColor: fg,
-      backgroundColor: bg,
     );
   }
 }

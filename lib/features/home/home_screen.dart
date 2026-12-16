@@ -1,17 +1,22 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/l10n/app_strings.dart';
-import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/theme/app_tokens.dart';
 import '../../core/utils/debouncer.dart';
+import '../../data/models/incident_index.dart';
+import '../../data/models/legal_section.dart';
 import '../../data/providers/app_providers.dart';
 import '../../data/repositories/legal_repository.dart';
+import '../../shared/widgets/app_shell_scaffold.dart';
+import '../../shared/widgets/motion_kit.dart';
 import '../../shared/widgets/premium_ui_components.dart';
 import '../../shared/widgets/section_mapping_card.dart';
 import '../../shared/widgets/status_badges.dart';
+
+enum _HomeSearchMode { section, incident }
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -22,23 +27,65 @@ class HomeScreen extends ConsumerStatefulWidget {
 
 class _HomeScreenState extends ConsumerState<HomeScreen> {
   final _searchController = TextEditingController();
-  final _searchFocus = FocusNode();
-  final _debouncer = Debouncer(milliseconds: 220);
+  final _debouncer = Debouncer(milliseconds: 180);
+
+  _HomeSearchMode _mode = _HomeSearchMode.section;
+
+  // Section search state
   List<SectionWithMappings> _results = [];
   int _totalResults = 0;
   bool _hasMoreResults = false;
   bool _isSearching = false;
   bool _loadingMore = false;
 
+  // Incident search state
+  List<IncidentKeywordEntry> _suggestions = [];
+  List<IncidentSearchHit> _incidentHits = [];
+  bool _isIncidentSearching = false;
+  String? _incidentError;
+  int _incidentSeq = 0;
+
+  static const _popularIncidentKeys = [
+    ('popTheft', 'Theft'),
+    ('popMurder', 'Murder'),
+    ('popRape', 'Rape'),
+    ('popCheating', 'Cheating'),
+    ('popKidnapping', 'Kidnapping'),
+    ('popAssault', 'Assault'),
+    ('popRobbery', 'Robbery'),
+    ('popThreat', 'Criminal intimidation'),
+  ];
+
   @override
   void dispose() {
     _searchController.dispose();
-    _searchFocus.dispose();
     _debouncer.dispose();
     super.dispose();
   }
 
+  void _onModeChanged(_HomeSearchMode mode) {
+    if (_mode == mode) return;
+    setState(() {
+      _mode = mode;
+      _searchController.clear();
+      _results = [];
+      _totalResults = 0;
+      _hasMoreResults = false;
+      _isSearching = false;
+      _suggestions = [];
+      _incidentHits = [];
+      _isIncidentSearching = false;
+      _incidentError = null;
+      _incidentSeq++;
+    });
+  }
+
   void _onQueryChanged(String value) {
+    if (_mode == _HomeSearchMode.incident) {
+      _onIncidentQueryChanged(value);
+      return;
+    }
+
     final query = value.trim();
     if (query.isEmpty) {
       setState(() {
@@ -66,6 +113,77 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     });
   }
 
+  void _onIncidentQueryChanged(String value) {
+    final query = value.trim();
+    final seq = ++_incidentSeq;
+    if (query.isEmpty) {
+      setState(() {
+        _suggestions = [];
+        _incidentHits = [];
+        _isIncidentSearching = false;
+        _incidentError = null;
+      });
+      return;
+    }
+
+    setState(() {
+      _isIncidentSearching = true;
+      _incidentError = null;
+    });
+
+    _debouncer.run(() async {
+      try {
+        final repo = ref.read(incidentSearchRepositoryProvider);
+        final suggs = await repo.suggestKeywords(query, limit: 6);
+        final hits = await repo.searchIncidents(query, maxTopics: 6);
+        if (mounted && seq == _incidentSeq) {
+          setState(() {
+            _suggestions = suggs;
+            _incidentHits = hits;
+            _isIncidentSearching = false;
+          });
+        }
+      } catch (e) {
+        if (mounted && seq == _incidentSeq) {
+          setState(() {
+            _isIncidentSearching = false;
+            _incidentError = e.toString();
+          });
+        }
+      }
+    });
+  }
+
+  Future<void> _executeIncidentSearch(String term) async {
+    FocusScope.of(context).unfocus();
+    _searchController.text = term;
+    _searchController.selection = TextSelection.collapsed(offset: term.length);
+    final seq = ++_incidentSeq;
+    setState(() {
+      _suggestions = [];
+      _isIncidentSearching = true;
+      _incidentError = null;
+    });
+    try {
+      final hits = await ref
+          .read(incidentSearchRepositoryProvider)
+          .searchIncidents(term, maxTopics: 6);
+      if (mounted && seq == _incidentSeq) {
+        setState(() {
+          _incidentHits = hits;
+          _isIncidentSearching = false;
+        });
+      }
+    } catch (e) {
+      if (mounted && seq == _incidentSeq) {
+        setState(() {
+          _isIncidentSearching = false;
+          _incidentError = e.toString();
+        });
+      }
+    }
+  }
+
   Future<void> _loadMoreSearchResults() async {
     final query = _searchController.text.trim();
     if (query.isEmpty || _loadingMore || !_hasMoreResults) return;
@@ -83,416 +201,624 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     }
   }
 
-  void _applyQuickQuery(String query) {
-    _searchController.text = query;
-    _searchController.selection = TextSelection.collapsed(offset: query.length);
-    _onQueryChanged(query);
+  void _openCommencementDialog(AppLanguage lang) {
+    showClaudeDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(AppStrings.get(lang, 'effectiveDate')),
+        content: Text(AppStrings.get(lang, 'bnsCommencementDetail')),
+        actions: [
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: Text(AppStrings.get(lang, 'ok')),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final lang = ref.watch(languageProvider);
+    final tokens = context.tokens;
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    final recentsAsync = ref.watch(recentSectionsProvider);
     final changesAsync = ref.watch(notableChangesProvider);
+    final datasetInfo = ref.watch(datasetInfoProvider).valueOrNull;
     final queryActive = _searchController.text.trim().isNotEmpty;
 
-    final titleColor = isDark ? AppColors.textPrimaryDark : AppColors.primaryLight;
-    final headerSurface = isDark ? AppColors.surfaceDark : AppColors.surfaceLight;
-    final quickQueries = lang == AppLanguage.hi
-        ? const ['IPC 302', 'BNS 103(1)', 'IPC 420', 'चोरी']
-        : const ['IPC 302', 'BNS 103(1)', 'IPC 420', 'Theft'];
+    final ipcCountText = datasetInfo != null && datasetInfo.ipcCount > 0
+        ? '${datasetInfo.ipcCount}'
+        : '574';
+    final bnsCountText = datasetInfo != null && datasetInfo.bnsNumberedCount > 0
+        ? '${datasetInfo.bnsNumberedCount}'
+        : '358';
 
-    return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
-      child: Scaffold(
-        body: SafeArea(
-          bottom: false,
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: AppSpacing.maxContentWidth),
-              child: CustomScrollView(
-                slivers: [
-                  // Refined Clean Surface Header (Deep Navy Title, Gold Accent, No Bright Blue)
-                  SliverToBoxAdapter(
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: headerSurface,
-                        border: Border(
-                          bottom: BorderSide(color: theme.colorScheme.outline, width: 0.8),
-                        ),
-                      ),
-                      padding: const EdgeInsets.fromLTRB(
-                        AppSpacing.md,
-                        AppSpacing.sm,
-                        AppSpacing.xs,
-                        AppSpacing.sm,
-                      ),
-                      child: Row(
-                        children: [
-                          Image.asset(
-                            AppConstants.officialLogoAsset,
-                            width: 30,
-                            height: 30,
-                            semanticLabel: AppConstants.appName,
-                          ),
-                          const SizedBox(width: AppSpacing.xs),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  AppStrings.get(lang, 'appTitle'),
-                                  style: theme.textTheme.titleMedium?.copyWith(
-                                    color: titleColor,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                                Text(
-                                  AppStrings.get(lang, 'appSubtitle'),
-                                  style: theme.textTheme.bodySmall,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ],
-                            ),
-                          ),
-                          TextButton(
-                            onPressed: () {
-                              ref.read(languageProvider.notifier).state =
-                                  lang == AppLanguage.en ? AppLanguage.hi : AppLanguage.en;
-                            },
-                            style: TextButton.styleFrom(
-                              minimumSize: const Size(40, 36),
-                              padding: const EdgeInsets.symmetric(horizontal: 8),
-                            ),
-                            child: Text(lang == AppLanguage.en ? 'हिन्दी' : 'EN'),
-                          ),
-                          IconButton(
-                            tooltip: AppStrings.get(lang, 'settingsTitle'),
-                            onPressed: () => context.push('/settings'),
-                            icon: const Icon(Icons.settings_outlined),
-                          ),
-                        ],
-                      ),
+    return Scaffold(
+      appBar: AppBar(
+        leading: IconButton(
+          tooltip: 'Menu',
+          constraints: const BoxConstraints(
+            minWidth: AppSpacing.minTouchTarget,
+            minHeight: AppSpacing.minTouchTarget,
+          ),
+          onPressed: AppShellScaffold.openDrawer,
+          icon: const Icon(Icons.menu_rounded),
+        ),
+        title: BnsHeaderTitle(
+          logoAsset: AppConstants.officialLogoAsset,
+          subtitle: 'IPC BNS Guide',
+        ),
+        actions: [
+          Semantics(
+            button: true,
+            label: AppStrings.get(lang, 'settings'),
+            child: IconButton(
+              tooltip: AppStrings.get(lang, 'settings'),
+              constraints: const BoxConstraints(
+                minWidth: AppSpacing.minTouchTarget,
+                minHeight: AppSpacing.minTouchTarget,
+              ),
+              onPressed: () => context.push('/settings'),
+              icon: const Icon(Icons.settings_outlined),
+            ),
+          ),
+        ],
+      ),
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: AppSpacing.maxContentWidth),
+          child: ListView(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            children: [
+              // Search Mode Selector: Section Search vs Incident Search
+              SegmentedControlBar<_HomeSearchMode>(
+                options: [
+                  FilterOption(
+                    value: _HomeSearchMode.section,
+                    label: AppStrings.get(lang, 'sectionSearchTab'),
+                  ),
+                  FilterOption(
+                    value: _HomeSearchMode.incident,
+                    label: AppStrings.get(lang, 'incidentSearchTab'),
+                  ),
+                ],
+                selected: _mode,
+                onSelected: _onModeChanged,
+              ),
+              const SizedBox(height: AppSpacing.xs),
+
+              // Search Field
+              ElevatedSearchField(
+                controller: _searchController,
+                hintText: _mode == _HomeSearchMode.incident
+                    ? AppStrings.get(lang, 'incidentSearchPlaceholder')
+                    : AppStrings.get(lang, 'searchPlaceholder'),
+                clearTooltip: AppStrings.get(lang, 'clearSearch'),
+                onChanged: _onQueryChanged,
+                onSubmitted: _mode == _HomeSearchMode.incident
+                    ? (v) {
+                        if (v.trim().isNotEmpty) _executeIncidentSearch(v.trim());
+                      }
+                    : null,
+                onClear: () {
+                  _searchController.clear();
+                  _onQueryChanged('');
+                },
+              ),
+              const SizedBox(height: AppSpacing.sm),
+
+              if (_mode == _HomeSearchMode.incident)
+                ..._buildIncidentBody(context, lang, queryActive)
+              else if (queryActive) ...[
+                if (_isSearching)
+                  const Padding(
+                    padding: EdgeInsets.symmetric(vertical: AppSpacing.lg),
+                    child: Center(child: CircularProgressIndicator.adaptive()),
+                  )
+                else if (_results.isEmpty)
+                  EmptyStateView(
+                    icon: Icons.search_off_rounded,
+                    title: AppStrings.get(lang, 'noResultsTitle'),
+                    subtitle: AppStrings.get(lang, 'noResultsBody'),
+                  )
+                else ...[
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+                    child: Text(
+                      AppStrings.showingOf(lang, _results.length, _totalResults),
+                      style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600),
                     ),
                   ),
-
-                  // Search Bar
-                  SliverToBoxAdapter(
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(
-                        AppSpacing.md,
-                        AppSpacing.sm,
-                        AppSpacing.md,
-                        AppSpacing.xs,
+                  ..._results.map((item) {
+                    final corr = item.primaryCorrespondence;
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+                      child: SectionMappingCard(
+                        item: item,
+                        lang: lang,
+                        expandable: true,
+                        onTap: () => context.push('/section/${item.section.id}'),
+                        onCompare: corr != null
+                            ? () => context.push('/comparison/${corr.id}', extra: corr)
+                            : null,
                       ),
-                      child: TextField(
-                        controller: _searchController,
-                        focusNode: _searchFocus,
-                        onChanged: _onQueryChanged,
-                        textInputAction: TextInputAction.search,
-                        decoration: InputDecoration(
-                          hintText: AppStrings.get(lang, 'searchHint'),
-                          prefixIcon: const Icon(Icons.search_rounded),
-                          suffixIcon: queryActive
-                              ? IconButton(
-                                  icon: const Icon(Icons.close_rounded),
-                                  onPressed: () {
-                                    _searchController.clear();
-                                    _onQueryChanged('');
-                                  },
-                                )
-                              : null,
-                        ),
-                      ),
-                    ),
-                  ),
-
-                  if (queryActive) ...[
-                    if (_isSearching)
-                      const SliverFillRemaining(
-                        hasScrollBody: false,
-                        child: Center(child: CircularProgressIndicator.adaptive()),
-                      )
-                    else if (_results.isEmpty)
-                      SliverFillRemaining(
-                        hasScrollBody: false,
-                        child: EmptyStateView(
-                          icon: Icons.search_off_rounded,
-                          title: AppStrings.get(lang, 'noResultsTitle'),
-                          subtitle: AppStrings.get(lang, 'noResultsBody'),
-                        ),
-                      )
-                    else ...[
-                      SliverToBoxAdapter(
-                        child: Padding(
-                          padding: const EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.md, 0),
-                          child: SectionHeaderLabel(
-                            title: 'Showing ${_results.length} of $_totalResults ${AppStrings.get(lang, 'provisionsLabel')}',
-                          ),
-                        ),
-                      ),
-                      SliverPadding(
-                        padding: const EdgeInsets.all(AppSpacing.md),
-                        sliver: SliverList.separated(
-                          itemCount: _results.length + (_hasMoreResults ? 1 : 0),
-                          separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.xs),
-                          itemBuilder: (context, index) {
-                            if (index == _results.length) {
-                              return Padding(
-                                padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-                                child: Center(
-                                  child: _loadingMore
-                                      ? const CircularProgressIndicator.adaptive()
-                                      : OutlinedButton(
-                                          onPressed: _loadMoreSearchResults,
-                                          child: Text('Load more (${_totalResults - _results.length} remaining)'),
-                                        ),
-                                ),
-                              );
-                            }
-                            final item = _results[index];
-                            return SectionMappingCard(
-                              item: item,
-                              lang: lang,
-                              onTap: () => context.push('/section/${item.section.id}'),
-                            );
-                          },
-                        ),
-                      ),
-                    ],
-                  ] else ...[
-                    // Development Dataset Preview Indicator (only when USE_STAGING_DB=true)
-                    if (AppConstants.useStagingDataset)
-                      SliverToBoxAdapter(
-                        child: Padding(
-                          padding: const EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.md, AppSpacing.xs),
-                          child: InkWell(
-                            borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
-                            onTap: () => _showDevDatasetDialog(context),
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                              decoration: BoxDecoration(
-                                color: theme.colorScheme.secondaryContainer.withValues(alpha: 0.45),
-                                borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
-                                border: Border.all(color: theme.colorScheme.secondary.withValues(alpha: 0.45)),
-                              ),
-                              child: Row(
-                                children: [
-                                  Icon(Icons.science_outlined, size: 15, color: theme.colorScheme.secondary),
-                                  const SizedBox(width: 6),
-                                  Expanded(
-                                    child: Text(
-                                      'LEGAL DATASET — DEVELOPMENT PREVIEW (Tap for DB stats)',
-                                      style: theme.textTheme.labelSmall?.copyWith(
-                                        color: theme.colorScheme.onSecondaryContainer,
-                                        fontWeight: FontWeight.w700,
-                                      ),
-                                    ),
-                                  ),
-                                  Icon(Icons.info_outline_rounded, size: 15, color: theme.colorScheme.secondary),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-
-                    // Quick-Query Chips
-                    SliverToBoxAdapter(
-                      child: SizedBox(
-                        height: 36,
-                        child: ListView.separated(
-                          scrollDirection: Axis.horizontal,
-                          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-                          itemCount: quickQueries.length,
-                          separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.xs),
-                          itemBuilder: (context, index) {
-                            final q = quickQueries[index];
-                            final chipAccent = isDark ? AppColors.tabHomeDark : AppColors.tabHomeLight;
-                            return ActionChip(
-                              label: Text(
-                                q,
-                                style: theme.textTheme.labelSmall?.copyWith(
-                                  color: chipAccent,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                              visualDensity: VisualDensity.compact,
-                              onPressed: () => _applyQuickQuery(q),
-                            );
-                          },
-                        ),
-                      ),
-                    ),
-
-                    // Direct Browse All IPC / BNS Entry Buttons
-                    SliverToBoxAdapter(
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.sm, AppSpacing.md, 0),
-                        child: Consumer(
-                          builder: (context, ref, _) {
-                            final info = ref.watch(datasetInfoProvider).valueOrNull;
-                            final ipcCount = info?.ipcCount ?? 574;
-                            final bnsCount = info?.bnsNumberedCount ?? 358;
-                            return Row(
-                              children: [
-                                Expanded(
-                                  child: OutlinedButton.icon(
-                                    onPressed: () {
-                                      ref.read(converterActFilterProvider.notifier).state = 'IPC_1860';
-                                      StatefulNavigationShell.of(context).goBranch(1);
-                                    },
-                                    icon: const Icon(Icons.gavel_rounded, size: 16),
-                                    label: Text('Browse IPC ($ipcCount)'),
-                                  ),
-                                ),
-                                const SizedBox(width: AppSpacing.xs),
-                                Expanded(
-                                  child: OutlinedButton.icon(
-                                    onPressed: () {
-                                      ref.read(converterActFilterProvider.notifier).state = 'BNS_2023';
-                                      StatefulNavigationShell.of(context).goBranch(1);
-                                    },
-                                    icon: const Icon(Icons.menu_book_rounded, size: 16),
-                                    label: Text('Browse BNS ($bnsCount)'),
-                                  ),
-                                ),
-                              ],
-                            );
-                          },
-                        ),
-                      ),
-                    ),
-
-                    // Legal Transition Notice
-                    SliverToBoxAdapter(
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.sm, AppSpacing.md, 0),
-                        child: Container(
-                          padding: const EdgeInsets.all(AppSpacing.sm),
-                          decoration: BoxDecoration(
-                            color: theme.colorScheme.surfaceContainerHighest,
-                            borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-                            border: Border.all(color: theme.colorScheme.outline, width: 0.8),
-                          ),
-                          child: Row(
-                            children: [
-                              Icon(Icons.info_outline_rounded, size: 18, color: theme.colorScheme.primary),
-                              const SizedBox(width: AppSpacing.xs),
-                              Expanded(
+                    );
+                  }),
+                  if (_hasMoreResults)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+                      child: Center(
+                        child: _loadingMore
+                            ? const CircularProgressIndicator.adaptive()
+                            : OutlinedButton(
+                                onPressed: _loadMoreSearchResults,
                                 child: Text(
-                                  AppStrings.get(lang, 'bnsEffectiveBanner'),
-                                  style: theme.textTheme.bodySmall,
+                                  AppStrings.loadMoreRemaining(
+                                    lang,
+                                    _totalResults - _results.length,
+                                  ),
+                                ),
+                              ),
+                      ),
+                    ),
+                ],
+              ] else ...[
+                // 2. Compact Tappable Commencement Notice
+                NoticeBanner(
+                  tone: NoticeTone.gold,
+                  icon: Icons.info_outline_rounded,
+                  message: AppStrings.get(lang, 'bnsEffectiveBanner'),
+                  trailing: Icon(Icons.chevron_right_rounded, color: tokens.caution, size: 20),
+                  onTap: () => _openCommencementDialog(lang),
+                ),
+                const SizedBox(height: AppSpacing.md),
+
+                // 3. Quick Reference Tiles (2-col compact, 4-col >= 560dp)
+                Text(
+                  AppStrings.get(lang, 'quickAccessTitle'),
+                  style: theme.textTheme.titleMedium,
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                LayoutBuilder(
+                  builder: (context, constraints) {
+                    final cols = constraints.maxWidth >= 560 ? 4 : 2;
+                    final tiles = [
+                      _HomeTile(
+                        label: AppStrings.get(lang, 'tileIpcSections'),
+                        count: ipcCountText,
+                        onTap: () {
+                          ref.read(converterActFilterProvider.notifier).state = 'IPC_1860';
+                          context.go('/converter');
+                        },
+                      ),
+                      _HomeTile(
+                        label: AppStrings.get(lang, 'tileBnsSections'),
+                        count: bnsCountText,
+                        onTap: () {
+                          ref.read(converterActFilterProvider.notifier).state = 'BNS_2023';
+                          context.go('/converter');
+                        },
+                      ),
+                      _HomeTile(
+                        label: AppStrings.get(lang, 'tileConverter'),
+                        icon: Icons.swap_horiz_rounded,
+                        onTap: () {
+                          ref.read(converterActFilterProvider.notifier).state = null;
+                          context.go('/converter');
+                        },
+                      ),
+                      _HomeTile(
+                        label: AppStrings.get(lang, 'tileSituations'),
+                        icon: Icons.explore_outlined,
+                        onTap: () => context.go('/situations'),
+                      ),
+                    ];
+
+                    if (cols == 4) {
+                      return Row(
+                        children: List.generate(tiles.length, (i) {
+                          return Expanded(
+                            child: Padding(
+                              padding: EdgeInsets.only(right: i < tiles.length - 1 ? 10 : 0),
+                              child: tiles[i],
+                            ),
+                          );
+                        }),
+                      );
+                    }
+
+                    return Column(
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(child: tiles[0]),
+                            const SizedBox(width: 10),
+                            Expanded(child: tiles[1]),
+                          ],
+                        ),
+                        const SizedBox(height: 10),
+                        Row(
+                          children: [
+                            Expanded(child: tiles[2]),
+                            const SizedBox(width: 10),
+                            Expanded(child: tiles[3]),
+                          ],
+                        ),
+                      ],
+                    );
+                  },
+                ),
+                const SizedBox(height: AppSpacing.lg),
+
+                // 4. What Actually Changed? Preview Rows
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        AppStrings.get(lang, 'featureChangedTitle'),
+                        style: theme.textTheme.titleMedium,
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () => context.go('/notable-changes'),
+                      child: Text(AppStrings.get(lang, 'viewAll')),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                changesAsync.when(
+                  loading: () => const Padding(
+                    padding: EdgeInsets.all(AppSpacing.md),
+                    child: Center(child: CircularProgressIndicator.adaptive()),
+                  ),
+                  error: (_, _) => const SizedBox.shrink(),
+                  data: (changes) {
+                    final preview = changes.take(3).toList();
+                    return Column(
+                      children: List.generate(preview.length, (idx) {
+                        final c = preview[idx];
+                        final src = c.sourceSection;
+                        final tgt = c.targetSection;
+                        return Padding(
+                          padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+                          child: StaggeredEntrance(
+                            index: idx,
+                            child: Card(
+                              child: InkWell(
+                                borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                                onTap: () => context.push('/comparison/${c.id}', extra: c),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(14),
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Wrap(
+                                        spacing: 6,
+                                        runSpacing: 6,
+                                        crossAxisAlignment: WrapCrossAlignment.center,
+                                        children: [
+                                          IdTag(
+                                            label: src?.localizedCode(lang) ?? AppStrings.get(lang, 'newInBns'),
+                                            color: tokens.ipc,
+                                            bg: tokens.ipcBg,
+                                          ),
+                                          Icon(Icons.chevron_right_rounded, size: 18, color: tokens.textMuted),
+                                          IdTag(
+                                            label: tgt?.localizedCode(lang) ?? AppStrings.get(lang, 'omittedLabel'),
+                                            color: tokens.bns,
+                                            bg: tokens.bnsBg,
+                                          ),
+                                          MappingBadge(type: c.mappingType, lang: lang),
+                                        ],
+                                      ),
+                                      const SizedBox(height: 6),
+                                      Text(
+                                        tgt?.localizedTitle(lang) ??
+                                            src?.localizedTitle(lang) ??
+                                            c.localizedExplanation(lang),
+                                        style: theme.textTheme.titleMedium?.copyWith(
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 3),
+                                      Text(
+                                        c.localizedExplanation(lang),
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: theme.textTheme.bodySmall,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        );
+                      }),
+                    );
+                  },
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  List<Widget> _buildIncidentBody(
+    BuildContext context,
+    AppLanguage lang,
+    bool queryActive,
+  ) {
+    final tokens = context.tokens;
+    final theme = Theme.of(context);
+
+    if (!queryActive) {
+      return [
+        NoticeBanner(
+          tone: NoticeTone.green,
+          icon: Icons.shield_outlined,
+          message: AppStrings.get(lang, 'incidentLegalNotice'),
+        ),
+        const SizedBox(height: AppSpacing.md),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Expanded(
+              child: Text(
+                AppStrings.get(lang, 'popularIncidents'),
+                style: theme.textTheme.titleMedium,
+              ),
+            ),
+            TextButton(
+              onPressed: () => context.go('/situations'),
+              child: Text(AppStrings.get(lang, 'allCategories')),
+            ),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.xs),
+        Wrap(
+          spacing: AppSpacing.xs,
+          runSpacing: AppSpacing.xs,
+          children: _popularIncidentKeys.map((entry) {
+            final label = AppStrings.get(lang, entry.$1);
+            return ActionChip(
+              label: Text(label),
+              onPressed: () => _executeIncidentSearch(label),
+            );
+          }).toList(),
+        ),
+      ];
+    }
+
+    return [
+      if (_suggestions.isNotEmpty) ...[
+        Wrap(
+          spacing: 6,
+          runSpacing: 6,
+          children: _suggestions.map((s) {
+            return ActionChip(
+              avatar: Icon(Icons.search_rounded, size: 15, color: tokens.navy),
+              label: Text(s.keyword),
+              onPressed: () => _executeIncidentSearch(s.keyword),
+            );
+          }).toList(),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+      ],
+      if (_isIncidentSearching)
+        const Padding(
+          padding: EdgeInsets.symmetric(vertical: AppSpacing.lg),
+          child: Center(child: CircularProgressIndicator.adaptive()),
+        )
+      else if (_incidentError != null)
+        EmptyStateView(
+          icon: Icons.error_outline_rounded,
+          title: AppStrings.get(lang, 'noResultsTitle'),
+          subtitle: _incidentError!,
+        )
+      else if (_incidentHits.isEmpty)
+        EmptyStateView(
+          icon: Icons.search_off_rounded,
+          title: AppStrings.get(lang, 'noMatchingIncident'),
+          subtitle: AppStrings.get(lang, 'noResultsBody'),
+        )
+      else ...[
+        NoticeBanner(
+          tone: NoticeTone.green,
+          icon: Icons.shield_outlined,
+          message: AppStrings.get(lang, 'incidentLegalNotice'),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        ..._incidentHits.map((hit) {
+          final specialLim = hit.topic.localizedSpecialLawLimitation(lang);
+          return Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.md),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  hit.topic.localizedCategory(lang),
+                  style: theme.textTheme.labelSmall?.copyWith(color: tokens.navy),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  hit.topic.localizedTitle(lang),
+                  style: theme.textTheme.titleMedium,
+                ),
+                if (specialLim != null) ...[
+                  const SizedBox(height: AppSpacing.xs),
+                  NoticeBanner(
+                    tone: NoticeTone.red,
+                    icon: Icons.info_outline_rounded,
+                    message: specialLim,
+                  ),
+                ],
+                const SizedBox(height: AppSpacing.xs),
+                ...hit.provisions.map((prov) {
+                  final sec = prov.section;
+                  final isBns = sec.actCode == 'BNS_2023';
+                  final corr = prov.primaryCorrespondence;
+                  final status = switch (prov.spec.verificationStatus) {
+                    'verified' => VerificationStatus.verified,
+                    'needs_review' => VerificationStatus.needsReview,
+                    _ => VerificationStatus.pendingVerification,
+                  };
+
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+                    child: Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(14),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Wrap(
+                              spacing: 6,
+                              runSpacing: 6,
+                              crossAxisAlignment: WrapCrossAlignment.center,
+                              children: [
+                                IdTag(
+                                  label: sec.localizedCode(lang),
+                                  color: isBns ? tokens.bns : tokens.ipc,
+                                  bg: isBns ? tokens.bnsBg : tokens.ipcBg,
+                                ),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                  decoration: BoxDecoration(
+                                    color: const Color(0xFFE6E9F1),
+                                    borderRadius: BorderRadius.circular(AppSpacing.radiusId),
+                                  ),
+                                  child: Text(
+                                    prov.spec.localizedRole(lang),
+                                    style: theme.textTheme.labelSmall?.copyWith(color: tokens.text),
+                                  ),
+                                ),
+                                if (corr != null)
+                                  MappingBadge(type: corr.mappingType, lang: lang),
+                              ],
+                            ),
+                            const SizedBox(height: AppSpacing.xs),
+                            Text(
+                              sec.localizedTitle(lang),
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              prov.spec.localizedNote(lang),
+                              style: theme.textTheme.bodySmall,
+                            ),
+                            if (sec.punishmentSummary != null &&
+                                sec.punishmentSummary!.trim().isNotEmpty) ...[
+                              const SizedBox(height: 4),
+                              Text(
+                                '${AppStrings.get(lang, 'punishmentBnssLabel')}: ${sec.punishmentSummary}',
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  fontWeight: FontWeight.w500,
                                 ),
                               ),
                             ],
-                          ),
+                            const SizedBox(height: 6),
+                            VerificationBadge(
+                              status: status,
+                              lang: lang,
+                              compact: true,
+                            ),
+                            const SizedBox(height: AppSpacing.sm),
+                            Wrap(
+                              spacing: AppSpacing.xs,
+                              runSpacing: AppSpacing.xs,
+                              children: [
+                                PressScale(
+                                  child: FilledButton(
+                                    onPressed: () => context.push('/section/${sec.id}'),
+                                    child: Text(AppStrings.get(lang, 'openSection')),
+                                  ),
+                                ),
+                                if (corr != null)
+                                  PressScale(
+                                    child: OutlinedButton(
+                                      onPressed: () => context.push(
+                                        '/comparison/${corr.id}',
+                                        extra: corr,
+                                      ),
+                                      child: Text(AppStrings.get(lang, 'compareBtn')),
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ],
                         ),
                       ),
                     ),
+                  );
+                }),
+              ],
+            ),
+          );
+        }),
+      ],
+    ];
+  }
+}
 
-                    // Notable Changes Preview
-                    SliverToBoxAdapter(
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, AppSpacing.xs),
-                        child: SectionHeaderLabel(title: AppStrings.get(lang, 'featureChangedTitle')),
+class _HomeTile extends StatelessWidget {
+  const _HomeTile({
+    required this.label,
+    required this.onTap,
+    this.count,
+    this.icon,
+  });
+
+  final String label;
+  final VoidCallback onTap;
+  final String? count;
+  final IconData? icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final theme = Theme.of(context);
+
+    return PressScale(
+      child: Card(
+        child: InkWell(
+          borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 84),
+            child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  if (count != null) ...[
+                    Text(
+                      label,
+                      style: theme.textTheme.bodySmall,
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      count!,
+                      style: theme.textTheme.headlineLarge?.copyWith(
+                        color: tokens.navy,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
-                    changesAsync.when(
-                      data: (items) {
-                        final preview = items.take(3).toList();
-                        if (preview.isEmpty) {
-                          return const SliverToBoxAdapter(child: SizedBox.shrink());
-                        }
-                        return SliverPadding(
-                          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-                          sliver: SliverList.separated(
-                            itemCount: preview.length,
-                            separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.xs),
-                            itemBuilder: (context, index) {
-                              final c = preview[index];
-                              return Card(
-                                child: ListTile(
-                                  dense: true,
-                                  title: Text(
-                                    '${c.sourceSection?.displayCode ?? 'IPC'} → ${c.targetSection?.displayCode ?? 'BNS'}',
-                                    style: theme.textTheme.titleSmall,
-                                  ),
-                                  subtitle: Text(
-                                    c.localizedExplanation(lang),
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                  trailing: const Icon(Icons.chevron_right_rounded),
-                                  onTap: () => context.push('/comparison/${c.id}', extra: c),
-                                ),
-                              );
-                            },
-                          ),
-                        );
-                      },
-                      loading: () => const SliverToBoxAdapter(child: SizedBox.shrink()),
-                      error: (_, _) => const SliverToBoxAdapter(child: SizedBox.shrink()),
-                    ),
-
-                    // Recently Viewed
-                    SliverToBoxAdapter(
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, AppSpacing.xs),
-                        child: SectionHeaderLabel(title: AppStrings.get(lang, 'recentlyViewed')),
+                  ] else ...[
+                    Icon(icon, size: 24, color: tokens.navy),
+                    const SizedBox(height: 6),
+                    Text(
+                      label,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w600,
+                        color: tokens.text,
                       ),
-                    ),
-                    recentsAsync.when(
-                      data: (items) {
-                        if (items.isEmpty) {
-                          return SliverToBoxAdapter(
-                            child: Padding(
-                              padding: const EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.md, AppSpacing.lg),
-                              child: Text(
-                                AppStrings.get(lang, 'noRecents'),
-                                style: theme.textTheme.bodySmall,
-                              ),
-                            ),
-                          );
-                        }
-                        return SliverPadding(
-                          padding: const EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.md, AppSpacing.lg),
-                          sliver: SliverList.separated(
-                            itemCount: items.length,
-                            separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.xs),
-                            itemBuilder: (context, index) {
-                              final s = items[index];
-                              return Card(
-                                child: ListTile(
-                                  dense: true,
-                                  leading: CircleAvatar(
-                                    radius: 16,
-                                    child: Text(
-                                      s.shortActLabel,
-                                      style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w700),
-                                    ),
-                                  ),
-                                  title: Text(s.displayCode, style: theme.textTheme.titleSmall),
-                                  subtitle: Text(
-                                    s.localizedTitle(lang),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                  trailing: const Icon(Icons.chevron_right_rounded),
-                                  onTap: () => context.push('/section/${s.id}'),
-                                ),
-                              );
-                            },
-                          ),
-                        );
-                      },
-                      loading: () => const SliverToBoxAdapter(child: SizedBox.shrink()),
-                      error: (_, _) => const SliverToBoxAdapter(child: SizedBox.shrink()),
                     ),
                   ],
                 ],
@@ -500,38 +826,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             ),
           ),
         ),
-      ),
-    );
-  }
-
-  Future<void> _showDevDatasetDialog(BuildContext context) async {
-    final info = await ref.read(legalRepositoryProvider).getDatasetInfo();
-    if (!context.mounted) return;
-    showDialog<void>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Legal Dataset — Development Preview'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('Dataset Version: ${info.version}'),
-            const SizedBox(height: 6),
-            Text('Total Legal Records: ${info.totalSections}'),
-            Text('IPC Records: ${info.ipcCount} (Repealed: ${info.repealedCount}, Source Unavailable: ${info.unresolvedIpcCount})'),
-            Text('BNS Records: ${info.bnsCount} (${info.bnsNumberedCount} numbered + ${info.bnsCompatCount} compat IDs)'),
-            Text('BNS Subsections: ${info.subsectionsCount}'),
-            Text('IPC–BNS Correspondences: ${info.correspondencesCount}'),
-            const SizedBox(height: 8),
-            const Text(
-              'Offline SQLite (FTS5 enabled). Note: Some IPC/Hindi statutory texts and mappings remain under verification and are NOT officially certified.',
-              style: TextStyle(fontSize: 12),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.of(ctx).pop(), child: const Text('Close')),
-        ],
       ),
     );
   }

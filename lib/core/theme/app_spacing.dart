@@ -1,4 +1,4 @@
-/// Spacing and sizing constants on an 8px baseline grid.
+/// Spacing and sizing constants aligned with Claude handover `design-tokens.json`.
 class AppSpacing {
   AppSpacing._();
 
@@ -10,14 +10,16 @@ class AppSpacing {
   static const double xl = 32;
   static const double xxl = 48;
 
+  static const double radiusId = 4;
+  static const double radiusChip = 6;
   static const double radiusSm = 8;
-  static const double radiusMd = 14;
+  static const double radiusMd = 8;
   static const double radiusLg = 16;
   static const double radiusPill = 28;
 
-  /// Minimum touch target size for field use.
+  /// Minimum touch target size for field use (48x48dp).
   static const double minTouchTarget = 48;
 
-  /// Maximum readable content width for tablets/large phones.
-  static const double maxContentWidth = 760;
+  /// Maximum readable content width for medium/expanded viewports.
+  static const double maxContentWidth = 640;
 }

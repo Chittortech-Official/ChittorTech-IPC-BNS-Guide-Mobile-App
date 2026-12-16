@@ -2,7 +2,8 @@ import 'dart:io';
 import 'package:chittortech_police_legal_assistant/app.dart';
 import 'package:chittortech_police_legal_assistant/core/l10n/app_strings.dart';
 import 'package:chittortech_police_legal_assistant/data/local/database_helper.dart';
-import 'package:chittortech_police_legal_assistant/data/providers/app_providers.dart';
+import 'package:chittortech_police_legal_assistant/features/home/home_screen.dart';
+import 'package:chittortech_police_legal_assistant/features/settings/settings_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -41,17 +42,20 @@ void main() {
   });
 
   final viewports = <Size>[
+    const Size(280, 560),
     const Size(320, 568),
     const Size(360, 640),
-    const Size(360, 800),
+    const Size(375, 667),
     const Size(393, 873),
     const Size(412, 915),
     const Size(480, 960),
+    const Size(600, 960),
+    const Size(800, 1280),
   ];
 
   for (final size in viewports) {
     testWidgets(
-      'Renders 5-tab shell without overflow at ${size.width.toInt()}x${size.height.toInt()} (EN Light)',
+      'Renders 4-tab shell without overflow at ${size.width.toInt()}x${size.height.toInt()} (EN Light)',
       (tester) async {
         tester.view.physicalSize = size;
         tester.view.devicePixelRatio = 1.0;
@@ -63,15 +67,17 @@ void main() {
           await tester.pump(const Duration(milliseconds: 100));
           await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
           await tester.pump();
-          if (find.text('ChittorTech IPC BNS Guide').evaluate().isNotEmpty) break;
+          if (find.byIcon(Icons.settings_outlined).evaluate().isNotEmpty) break;
         }
 
-        expect(find.text('ChittorTech IPC BNS Guide'), findsOneWidget);
+        expect(
+          find.descendant(of: find.byType(HomeScreen), matching: find.text('IPC BNS Guide')),
+          findsOneWidget,
+        );
         expect(find.text('Home'), findsOneWidget);
-        expect(find.text('Converter'), findsOneWidget);
+        expect(find.text('Converter'), findsAtLeastNWidgets(1));
         expect(find.text('Changes'), findsOneWidget);
-        expect(find.text('Quick Book'), findsOneWidget);
-        expect(find.text('Situations'), findsOneWidget);
+        expect(find.text('Situations'), findsAtLeastNWidgets(1));
         await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 150)));
         await tester.pump();
         expect(tester.takeException(), isNull);
@@ -79,40 +85,72 @@ void main() {
     );
   }
 
-  testWidgets('Hindi Dark Mode with 1.3x text scale renders 5 tabs cleanly at 320x568',
-      (tester) async {
-    tester.view.physicalSize = const Size(320, 568);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.resetPhysicalSize);
+  for (final scale in [1.15, 1.3, 1.5, 2.0]) {
+    testWidgets('Hindi Mode with ${scale}x text scale renders cleanly at 320x568',
+        (tester) async {
+      tester.view.physicalSize = const Size(320, 568);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
 
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            languageProvider.overrideWith((ref) => AppLanguage.hi),
+          ],
+          child: MediaQuery(
+            data: MediaQueryData(textScaler: TextScaler.linear(scale)),
+            child: const ChittorTechLegalApp(),
+          ),
+        ),
+      );
+      await tester.pump();
+      for (var i = 0; i < 20; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+        await tester.pump();
+        if (find.byIcon(Icons.settings_outlined).evaluate().isNotEmpty) break;
+      }
+
+      expect(find.text('आईपीसी बीएनएस गाइड'), findsOneWidget);
+      expect(find.text('त्वरित संदर्भ'), findsOneWidget);
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 150)));
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('Light-mode-only enforcement & clean Settings (no Dark Mode or Supabase clutter)',
+      (tester) async {
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [
-          languageProvider.overrideWith((ref) => AppLanguage.hi),
-          themeModeProvider.overrideWith((ref) => ThemeMode.dark),
-        ],
         child: MediaQuery(
-          data: const MediaQueryData(textScaler: TextScaler.linear(1.3)),
+          data: const MediaQueryData(platformBrightness: Brightness.dark),
           child: const ChittorTechLegalApp(),
         ),
       ),
     );
     await tester.pump();
-    for (var i = 0; i < 20; i++) {
-      await tester.pump(const Duration(milliseconds: 100));
-      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
-      await tester.pump();
-      if (find.text('चित्तौड़टेक आईपीसी बीएनएस गाइड').evaluate().isNotEmpty) break;
-    }
-
-    expect(find.text('चित्तौड़टेक आईपीसी बीएनएस गाइड'), findsOneWidget);
-    expect(find.text('होम'), findsOneWidget);
-    expect(find.text('परिवर्तक'), findsOneWidget);
-    expect(find.text('बदलाव'), findsOneWidget);
-    expect(find.text('क्विक बुक'), findsOneWidget);
-    expect(find.text('स्थितियाँ'), findsOneWidget);
+    final matApp = tester.widget<MaterialApp>(find.byType(MaterialApp));
+    expect(matApp.themeMode, ThemeMode.light);
+    expect(matApp.darkTheme, isNull);
     await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 150)));
     await tester.pump();
+
+    await tester.pumpWidget(
+      const ProviderScope(
+        child: MaterialApp(home: SettingsScreen()),
+      ),
+    );
+    await tester.pump();
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 80)));
+    await tester.pump();
+
+    expect(find.text('Dark'), findsNothing);
+    expect(find.text('System'), findsNothing);
+    expect(find.textContaining('Supabase'), findsNothing);
+    expect(find.text('Check for Dataset Updates'), findsNothing);
+    expect(find.text('English'), findsOneWidget);
+    expect(find.text('हिन्दी (Hindi)'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }
