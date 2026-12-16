@@ -1,7 +1,7 @@
 name: chittortech_police_legal_assistant
 description: "ChittorTech IPC BNS Guide — Offline-first criminal law reference (IPC <-> BNS) for Indian law enforcement and legal reference."
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.1.0+2
 
 environment:
   sdk: ^3.14.0

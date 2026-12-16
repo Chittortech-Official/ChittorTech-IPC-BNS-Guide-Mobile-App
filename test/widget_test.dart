@@ -49,7 +49,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
       await tester.pump();
-      if (find.byIcon(Icons.settings_outlined).evaluate().isNotEmpty) {
+      if (find.byIcon(Icons.menu_rounded).evaluate().isNotEmpty) {
         await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 220)));
         await tester.pump();
         return;
@@ -62,12 +62,17 @@ void main() {
     await pumpUntilHome(tester);
 
     expect(
-      find.descendant(of: find.byType(HomeScreen), matching: find.text('IPC BNS Guide')),
+      find.descendant(
+        of: find.byType(HomeScreen),
+        matching: find.textContaining('IPC BNS Guide'),
+      ),
       findsOneWidget,
     );
     expect(find.text('हिन्दी'), findsNothing);
     expect(find.text('EN'), findsNothing);
-    expect(find.byIcon(Icons.settings_outlined), findsOneWidget);
+    expect(find.byIcon(Icons.menu_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.balance_outlined), findsAtLeastNWidgets(1));
+    expect(find.byIcon(Icons.settings_outlined), findsNothing);
     expect(find.text('Home'), findsOneWidget);
     expect(find.text('Converter'), findsAtLeastNWidgets(1));
     expect(find.text('Changes'), findsOneWidget);
