@@ -235,31 +235,68 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          tooltip: 'Menu',
-          constraints: const BoxConstraints(
-            minWidth: AppSpacing.minTouchTarget,
-            minHeight: AppSpacing.minTouchTarget,
-          ),
-          onPressed: AppShellScaffold.openDrawer,
-          icon: const Icon(Icons.menu_rounded),
-        ),
-        title: BnsHeaderTitle(
-          logoAsset: AppConstants.officialLogoAsset,
-          subtitle: 'IPC BNS Guide',
-        ),
-        actions: [
-          Semantics(
-            button: true,
-            label: AppStrings.get(lang, 'settings'),
+        centerTitle: true,
+        leadingWidth: 56,
+        titleSpacing: 0,
+        leading: SizedBox(
+          width: 56,
+          child: Center(
             child: IconButton(
-              tooltip: AppStrings.get(lang, 'settings'),
+              tooltip: 'Menu',
               constraints: const BoxConstraints(
                 minWidth: AppSpacing.minTouchTarget,
                 minHeight: AppSpacing.minTouchTarget,
               ),
-              onPressed: () => context.push('/settings'),
-              icon: const Icon(Icons.settings_outlined),
+              onPressed: AppShellScaffold.openDrawer,
+              icon: const Icon(Icons.menu_rounded),
+            ),
+          ),
+        ),
+        title: LayoutBuilder(
+          builder: (context, constraints) {
+            final scale = MediaQuery.textScalerOf(context).scale(1.0);
+            final useTwoLines = constraints.maxWidth < 245 || scale > 1.15;
+            return Text.rich(
+              TextSpan(
+                children: [
+                  const TextSpan(
+                    text: 'Chittor',
+                    style: TextStyle(color: Colors.white),
+                  ),
+                  TextSpan(
+                    text: 'Tech',
+                    style: TextStyle(color: tokens.gold),
+                  ),
+                  TextSpan(
+                    text: useTwoLines ? '\nIPC BNS Guide' : ' IPC BNS Guide',
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
+              ),
+              textAlign: TextAlign.center,
+              maxLines: 2,
+              style: theme.textTheme.titleLarge?.copyWith(
+                fontSize: useTwoLines ? 15.5 : 16.5,
+                fontWeight: FontWeight.w700,
+                height: 1.18,
+              ),
+            );
+          },
+        ),
+        actions: [
+          SizedBox(
+            width: 56,
+            child: Center(
+              child: ExcludeSemantics(
+                child: Icon(
+                  Icons.balance_outlined,
+                  color: tokens.gold,
+                  size: 22,
+                ),
+              ),
             ),
           ),
         ],

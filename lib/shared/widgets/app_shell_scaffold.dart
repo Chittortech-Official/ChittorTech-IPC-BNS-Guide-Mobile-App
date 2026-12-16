@@ -73,6 +73,10 @@ class AppShellScaffold extends ConsumerWidget {
           Navigator.of(context).pop();
           context.push('/settings');
         },
+        onOpenRoute: (route) {
+          Navigator.of(context).pop();
+          context.push(route);
+        },
       ),
       body: navigationShell,
       bottomNavigationBar: Container(
@@ -170,12 +174,14 @@ class _ChittorTechDrawer extends ConsumerWidget {
     required this.lang,
     required this.onSelectBranch,
     required this.onOpenSettings,
+    required this.onOpenRoute,
   });
 
   final int currentIndex;
   final AppLanguage lang;
   final void Function(int index, {String? actFilter}) onSelectBranch;
   final VoidCallback onOpenSettings;
+  final ValueChanged<String> onOpenRoute;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -228,6 +234,23 @@ class _ChittorTechDrawer extends ConsumerWidget {
         label: AppStrings.get(lang, 'featureSituationTitle'),
         selected: currentIndex == 3,
         onTap: () => onSelectBranch(3),
+      ),
+    ];
+
+    final supportItems = [
+      _DrawerMenuItem(
+        icon: Icons.business_outlined,
+        label: AppStrings.get(lang, 'aboutDeveloperTitle'),
+        subtitle: AppStrings.get(lang, 'aboutDeveloperSubtitle'),
+        selected: false,
+        onTap: () => onOpenRoute('/about-developer'),
+      ),
+      _DrawerMenuItem(
+        icon: Icons.feedback_outlined,
+        label: AppStrings.get(lang, 'feedbackTitle'),
+        subtitle: AppStrings.get(lang, 'feedbackSubtitle'),
+        selected: false,
+        onTap: () => onOpenRoute('/feedback'),
       ),
       _DrawerMenuItem(
         icon: Icons.settings_outlined,
@@ -283,72 +306,91 @@ class _ChittorTechDrawer extends ConsumerWidget {
             ),
             Divider(color: tokens.border, height: 1),
             Expanded(
-              child: ListView.separated(
+              child: ListView(
                 padding: EdgeInsets.zero,
-                itemCount: items.length,
-                separatorBuilder: (_, _) => Divider(color: tokens.border, height: 1),
-                itemBuilder: (context, index) {
-                  final item = items[index];
-                  return Material(
-                    color: item.selected
-                        ? tokens.navy.withValues(alpha: 0.06)
-                        : Colors.transparent,
-                    child: InkWell(
-                      onTap: item.onTap,
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(
-                          minHeight: AppSpacing.minTouchTarget + 6,
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 18,
-                            vertical: 14,
-                          ),
-                          child: Row(
-                            children: [
-                              Icon(
-                                item.icon,
-                                size: 22,
-                                color: tokens.navy,
-                              ),
-                              const SizedBox(width: 16),
-                              Expanded(
-                                child: Text(
-                                  item.label,
-                                  style: theme.textTheme.bodyMedium?.copyWith(
-                                    color: item.selected ? tokens.navy : tokens.text,
-                                    fontWeight: item.selected
-                                        ? FontWeight.w700
-                                        : FontWeight.w500,
-                                  ),
-                                ),
-                              ),
-                              Icon(
-                                Icons.chevron_right_rounded,
-                                size: 20,
-                                color: tokens.textMuted,
-                              ),
-                            ],
-                          ),
-                        ),
+                children: [
+                  ...items.expand(
+                    (item) => [
+                      _DrawerTile(item: item),
+                      Divider(color: tokens.border, height: 1),
+                    ],
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(18, 14, 18, 6),
+                    child: Text(
+                      AppStrings.get(lang, 'aboutAndSupport'),
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: tokens.gold,
+                        letterSpacing: 0.7,
                       ),
                     ),
-                  );
-                },
-              ),
-            ),
-            Divider(color: tokens.border, height: 1),
-            Container(
-              width: double.infinity,
-              color: tokens.bg,
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              child: Text(
-                'ChittorTech • v${AppConstants.appVersion} • ${AppStrings.get(lang, 'offlineReady')} ($totalCount ${AppStrings.get(lang, 'provisionsLabel')})',
-                textAlign: TextAlign.center,
-                style: theme.textTheme.bodySmall?.copyWith(fontSize: 12),
+                  ),
+                  Divider(color: tokens.border, height: 1),
+                  ...supportItems.expand(
+                    (item) => [
+                      _DrawerTile(item: item),
+                      Divider(color: tokens.border, height: 1),
+                    ],
+                  ),
+                ],
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _DrawerTile extends StatelessWidget {
+  const _DrawerTile({required this.item});
+
+  final _DrawerMenuItem item;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final theme = Theme.of(context);
+    return Material(
+      color: item.selected ? tokens.navy.withValues(alpha: 0.06) : Colors.transparent,
+      child: InkWell(
+        onTap: item.onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(
+            minHeight: AppSpacing.minTouchTarget + 6,
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 13),
+            child: Row(
+              children: [
+                Icon(item.icon, size: 22, color: tokens.navy),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        item.label,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: item.selected ? tokens.navy : tokens.text,
+                          fontWeight: item.selected ? FontWeight.w700 : FontWeight.w500,
+                        ),
+                      ),
+                      if (item.subtitle != null) ...[
+                        const SizedBox(height: 2),
+                        Text(
+                          item.subtitle!,
+                          style: theme.textTheme.bodySmall?.copyWith(fontSize: 12),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+                Icon(Icons.chevron_right_rounded, size: 20, color: tokens.textMuted),
+              ],
+            ),
+          ),
         ),
       ),
     );
@@ -359,12 +401,14 @@ class _DrawerMenuItem {
   const _DrawerMenuItem({
     required this.icon,
     required this.label,
+    this.subtitle,
     required this.selected,
     required this.onTap,
   });
 
   final IconData icon;
   final String label;
+  final String? subtitle;
   final bool selected;
   final VoidCallback onTap;
 }

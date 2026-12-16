@@ -124,8 +124,9 @@ class AppTheme {
         backgroundColor: AppColors.surfaceLight,
         selectedColor: AppColors.midnightNavy,
         secondarySelectedColor: AppColors.midnightNavy,
-        checkmarkColor: Colors.white,
-        labelStyle: textTheme.labelLarge,
+        checkmarkColor: AppColors.goldAccentLight,
+        labelStyle: textTheme.labelLarge?.copyWith(color: AppColors.midnightNavy),
+        secondaryLabelStyle: textTheme.labelLarge?.copyWith(color: Colors.white),
         side: const BorderSide(color: AppColors.borderLight),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radiusChip),

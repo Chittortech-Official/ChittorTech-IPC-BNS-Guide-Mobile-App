@@ -1,9 +1,11 @@
 import 'package:go_router/go_router.dart';
 import '../../data/models/section_correspondence.dart';
+import '../../features/about/about_developer_screen.dart';
 import '../../features/comparison/comparison_screen.dart';
 import '../../features/comparison/notable_changes_screen.dart';
 import '../../features/converter/converter_screen.dart';
 import '../../features/converter/section_detail_screen.dart';
+import '../../features/feedback/feedback_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/settings/settings_screen.dart';
 import '../../features/situation_finder/situation_detail_screen.dart';
@@ -74,6 +76,14 @@ final appRouter = GoRouter(
     GoRoute(
       path: '/settings',
       builder: (context, state) => const SettingsScreen(),
+    ),
+    GoRoute(
+      path: '/about-developer',
+      builder: (context, state) => const AboutDeveloperScreen(),
+    ),
+    GoRoute(
+      path: '/feedback',
+      builder: (context, state) => const FeedbackScreen(),
     ),
   ],
 );
