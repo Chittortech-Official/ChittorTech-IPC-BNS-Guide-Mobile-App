@@ -1,3 +1,4 @@
+import '../../core/constants/legal_domain.dart';
 import '../../core/l10n/app_strings.dart';
 import 'legal_section.dart';
 
@@ -74,6 +75,34 @@ class SectionCorrespondence {
   final String? clauseComparisonStatus;
   final String? proceduralVerificationStatus;
   final String? humanApprovalStatus;
+
+  /// Returns the new-law section (BNS 2023 / BNSS 2023 / BSA 2023), if present.
+  LegalSection? get currentLawSection {
+    if (targetSection != null && LegalDomain.isNewActCode(targetSection!.actCode)) {
+      return targetSection;
+    }
+    if (sourceSection != null && LegalDomain.isNewActCode(sourceSection!.actCode)) {
+      return sourceSection;
+    }
+    return LegalDomain.isNewActCode(targetActCode) ? targetSection : sourceSection;
+  }
+
+  /// Returns the previous-law section (IPC 1860 / CrPC 1973 / IEA 1872), if present.
+  LegalSection? get previousLawSection {
+    if (sourceSection != null && LegalDomain.isOldActCode(sourceSection!.actCode)) {
+      return sourceSection;
+    }
+    if (targetSection != null && LegalDomain.isOldActCode(targetSection!.actCode)) {
+      return targetSection;
+    }
+    return LegalDomain.isOldActCode(sourceActCode) ? sourceSection : targetSection;
+  }
+
+  /// Backward-compatible alias for [currentLawSection].
+  LegalSection? get bnsSection => currentLawSection;
+
+  /// Backward-compatible alias for [previousLawSection].
+  LegalSection? get ipcSection => previousLawSection;
 
   String localizedExplanation(AppLanguage lang) {
     if (lang == AppLanguage.hi &&

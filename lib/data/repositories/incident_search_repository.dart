@@ -194,6 +194,11 @@ class IncidentSearchRepository {
         );
       }
       if (hydrated.isNotEmpty) {
+        hydrated.sort((a, b) {
+          final aBns = a.section.actCode == 'BNS_2023' ? 0 : 1;
+          final bBns = b.section.actCode == 'BNS_2023' ? 0 : 1;
+          return aBns.compareTo(bBns);
+        });
         hits.add(
           IncidentSearchHit(
             topic: topic,

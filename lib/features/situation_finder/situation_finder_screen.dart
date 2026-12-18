@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../core/constants/legal_domain.dart';
 import '../../core/l10n/app_strings.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_tokens.dart';
@@ -30,12 +31,16 @@ class _SituationFinderScreenState extends ConsumerState<SituationFinderScreen> {
   @override
   Widget build(BuildContext context) {
     final lang = ref.watch(languageProvider);
+    final domain = ref.watch(lawDomainProvider);
     final tokens = context.tokens;
     final theme = Theme.of(context);
     final situationsAsync = ref.watch(situationsListProvider(_query));
 
     return Scaffold(
       appBar: AppBar(
+        leadingWidth: 48,
+        titleSpacing: 4,
+        centerTitle: false,
         leading: IconButton(
           tooltip: 'Menu',
           constraints: const BoxConstraints(
@@ -45,7 +50,12 @@ class _SituationFinderScreenState extends ConsumerState<SituationFinderScreen> {
           onPressed: AppShellScaffold.openDrawer,
           icon: const Icon(Icons.menu_rounded),
         ),
-        title: Text(AppStrings.get(lang, 'featureSituationTitle')),
+        title: Text(
+          domain.situationsTitle(lang),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
+        ),
       ),
       body: Center(
         child: ConstrainedBox(
@@ -70,25 +80,15 @@ class _SituationFinderScreenState extends ConsumerState<SituationFinderScreen> {
                         bottom: BorderSide(color: tokens.border, width: 1.0),
                       ),
                     ),
-                    child: Column(
-                      children: [
-                        ElevatedSearchField(
-                          controller: _controller,
-                          hintText: AppStrings.get(lang, 'searchIncidentHint'),
-                          clearTooltip: AppStrings.get(lang, 'clearSearch'),
-                          onChanged: (val) => setState(() => _query = val),
-                          onClear: () {
-                            _controller.clear();
-                            setState(() => _query = '');
-                          },
-                        ),
-                        const SizedBox(height: AppSpacing.xs),
-                        NoticeBanner(
-                          tone: NoticeTone.green,
-                          icon: Icons.shield_outlined,
-                          message: AppStrings.get(lang, 'situationDisclaimer'),
-                        ),
-                      ],
+                    child: ElevatedSearchField(
+                      controller: _controller,
+                      hintText: AppStrings.get(lang, 'searchIncidentHint'),
+                      clearTooltip: AppStrings.get(lang, 'clearSearch'),
+                      onChanged: (val) => setState(() => _query = val),
+                      onClear: () {
+                        _controller.clear();
+                        setState(() => _query = '');
+                      },
                     ),
                   ),
                 ),
@@ -105,18 +105,32 @@ class _SituationFinderScreenState extends ConsumerState<SituationFinderScreen> {
                     data: (items) {
                       if (items.isEmpty) {
                         return EmptyStateView(
-                          key: const ValueKey('sit_empty'),
-                          icon: Icons.search_off_rounded,
-                          title: AppStrings.get(lang, 'noResultsTitle'),
-                          subtitle: AppStrings.get(lang, 'noResultsBody'),
+                          key: ValueKey('sit_empty_${domain.name}'),
+                          icon: Icons.explore_rounded,
+                          title: domain == LegalDomain.offences
+                              ? AppStrings.get(lang, 'noResultsTitle')
+                              : AppStrings.get(lang, 'domainDatasetPendingTitle'),
+                          subtitle: domain == LegalDomain.offences
+                              ? AppStrings.get(lang, 'noResultsBody')
+                              : AppStrings.get(lang, 'domainDatasetPendingBody'),
                         );
                       }
                       return ListView.separated(
                         key: ValueKey('sit_list_${_query}_${items.length}'),
                         padding: const EdgeInsets.all(AppSpacing.md),
-                        itemCount: items.length,
+                        itemCount: items.length + 1,
                         separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.xs),
                         itemBuilder: (context, index) {
+                          if (index == items.length) {
+                            return Padding(
+                              padding: const EdgeInsets.only(top: AppSpacing.xs),
+                              child: NoticeBanner(
+                                tone: NoticeTone.green,
+                                icon: Icons.shield_outlined,
+                                message: AppStrings.get(lang, 'situationDisclaimer'),
+                              ),
+                            );
+                          }
                           final item = items[index];
                           return StaggeredEntrance(
                             index: index < 8 ? index : 0,
@@ -136,12 +150,6 @@ class _SituationFinderScreenState extends ConsumerState<SituationFinderScreen> {
                                     Text(
                                       item.localizedDescription(lang),
                                       style: theme.textTheme.bodySmall,
-                                    ),
-                                    const SizedBox(height: AppSpacing.xs),
-                                    VerificationBadge(
-                                      status: item.verificationStatus,
-                                      lang: lang,
-                                      compact: true,
                                     ),
                                     const SizedBox(height: AppSpacing.sm),
                                     PressScale(

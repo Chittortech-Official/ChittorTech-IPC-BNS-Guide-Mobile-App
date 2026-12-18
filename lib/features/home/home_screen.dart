@@ -440,8 +440,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         label: AppStrings.get(lang, 'tileConverter'),
                         icon: Icons.swap_horiz_rounded,
                         onTap: () {
-                          ref.read(converterActFilterProvider.notifier).state = null;
-                          context.go('/converter');
+                          ref.read(converterActFilterProvider.notifier).state = 'IPC_1860';
+                          context.go('/');
                         },
                       ),
                       _HomeTile(

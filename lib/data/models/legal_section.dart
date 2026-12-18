@@ -108,6 +108,10 @@ class LegalSection {
       return switch (actCode) {
         'IPC_1860' => 'भारतीय दंड संहिता (IPC)',
         'BNS_2023' => 'भारतीय न्याय संहिता (BNS)',
+        'CRPC_1973' => 'दंड प्रक्रिया संहिता (CrPC)',
+        'BNSS_2023' => 'भारतीय नागरिक सुरक्षा संहिता (BNSS)',
+        'IEA_1872' => 'भारतीय साक्ष्य अधिनियम (IEA)',
+        'BSA_2023' => 'भारतीय साक्ष्य अधिनियम (BSA)',
         _ => shortActLabel,
       };
     }
@@ -167,6 +171,37 @@ class LegalSection {
       return chapterTitleHi;
     }
     return chapterTitleEn;
+  }
+
+  String? localizedCognizable(AppLanguage lang) {
+    final raw = cognizable?.trim();
+    if (raw == null || raw.isEmpty || lang != AppLanguage.hi) return raw;
+    final lower = raw.toLowerCase();
+    if (lower == 'cognizable') return 'संज्ञेय';
+    if (lower == 'non-cognizable') return 'असंज्ञेय';
+    if (lower.contains('non-cognizable')) return raw.replaceAll(RegExp('Non-cognizable', caseSensitive: false), 'असंज्ञेय');
+    if (lower.contains('cognizable')) return raw.replaceAll(RegExp('Cognizable', caseSensitive: false), 'संज्ञेय');
+    return raw;
+  }
+
+  String? localizedBailable(AppLanguage lang) {
+    final raw = bailable?.trim();
+    if (raw == null || raw.isEmpty || lang != AppLanguage.hi) return raw;
+    final lower = raw.toLowerCase();
+    if (lower == 'bailable') return 'जमानती';
+    if (lower == 'non-bailable') return 'गैर-जमानती';
+    if (lower.contains('non-bailable')) return raw.replaceAll(RegExp('Non-bailable', caseSensitive: false), 'गैर-जमानती');
+    if (lower.contains('bailable')) return raw.replaceAll(RegExp('Bailable', caseSensitive: false), 'जमानती');
+    return raw;
+  }
+
+  String? localizedTriableBy(AppLanguage lang) {
+    final raw = triableBy?.trim();
+    if (raw == null || raw.isEmpty || lang != AppLanguage.hi) return raw;
+    return raw
+        .replaceAll(RegExp('Court of Session', caseSensitive: false), 'सत्र न्यायालय')
+        .replaceAll(RegExp('Magistrate of the first class', caseSensitive: false), 'प्रथम श्रेणी मजिस्ट्रेट')
+        .replaceAll(RegExp('Any Magistrate', caseSensitive: false), 'कोई भी मजिस्ट्रेट');
   }
 
   factory LegalSection.fromMap(Map<String, Object?> map) {

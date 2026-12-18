@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../core/constants/legal_domain.dart';
 import '../../core/l10n/app_strings.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_tokens.dart';
@@ -26,12 +27,16 @@ class _NotableChangesScreenState extends ConsumerState<NotableChangesScreen> {
   @override
   Widget build(BuildContext context) {
     final lang = ref.watch(languageProvider);
+    final domain = ref.watch(lawDomainProvider);
     final tokens = context.tokens;
     final theme = Theme.of(context);
     final changesAsync = ref.watch(notableChangesProvider);
 
     return Scaffold(
       appBar: AppBar(
+        leadingWidth: 48,
+        titleSpacing: 4,
+        centerTitle: false,
         leading: IconButton(
           tooltip: 'Menu',
           constraints: const BoxConstraints(
@@ -41,7 +46,12 @@ class _NotableChangesScreenState extends ConsumerState<NotableChangesScreen> {
           onPressed: AppShellScaffold.openDrawer,
           icon: const Icon(Icons.menu_rounded),
         ),
-        title: Text(AppStrings.get(lang, 'featureChangedTitle')),
+        title: Text(
+          domain.changesTitle(lang),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
+        ),
       ),
       body: Center(
         child: ConstrainedBox(
@@ -61,34 +71,24 @@ class _NotableChangesScreenState extends ConsumerState<NotableChangesScreen> {
                     bottom: BorderSide(color: tokens.border, width: 1.0),
                   ),
                 ),
-                child: Column(
-                  children: [
-                    NoticeBanner(
-                      tone: NoticeTone.gold,
-                      icon: Icons.verified_user_outlined,
-                      message: AppStrings.get(lang, 'noNotableChangesYet'),
+                child: SingleRowFilterBar<MappingType?>(
+                  options: [
+                    FilterOption(value: null, label: AppStrings.get(lang, 'filterAll')),
+                    FilterOption(
+                      value: MappingType.oneToMany,
+                      label: MappingType.oneToMany.label(lang),
                     ),
-                    const SizedBox(height: AppSpacing.xs),
-                    SingleRowFilterBar<MappingType?>(
-                      options: [
-                        FilterOption(value: null, label: AppStrings.get(lang, 'filterAll')),
-                        FilterOption(
-                          value: MappingType.oneToMany,
-                          label: MappingType.oneToMany.label(lang),
-                        ),
-                        FilterOption(
-                          value: MappingType.partial,
-                          label: MappingType.partial.label(lang),
-                        ),
-                        FilterOption(
-                          value: MappingType.newProvision,
-                          label: MappingType.newProvision.label(lang),
-                        ),
-                      ],
-                      selected: _filterType,
-                      onSelected: (val) => setState(() => _filterType = val),
+                    FilterOption(
+                      value: MappingType.partial,
+                      label: MappingType.partial.label(lang),
+                    ),
+                    FilterOption(
+                      value: MappingType.newProvision,
+                      label: MappingType.newProvision.label(lang),
                     ),
                   ],
+                  selected: _filterType,
+                  onSelected: (val) => setState(() => _filterType = val),
                 ),
               ),
               Expanded(
@@ -107,23 +107,40 @@ class _NotableChangesScreenState extends ConsumerState<NotableChangesScreen> {
                         : items.where((c) => c.mappingType == _filterType).toList();
                     if (filtered.isEmpty) {
                       return EmptyStateView(
+                        key: ValueKey('chg_empty_${domain.name}'),
                         icon: Icons.balance_rounded,
-                        title: AppStrings.get(lang, 'noResultsTitle'),
-                        subtitle: AppStrings.get(lang, 'noNotableChangesYet'),
+                        title: domain == LegalDomain.offences
+                            ? AppStrings.get(lang, 'noResultsTitle')
+                            : AppStrings.get(lang, 'domainDatasetPendingTitle'),
+                        subtitle: domain == LegalDomain.offences
+                            ? AppStrings.get(lang, 'noNotableChangesYet')
+                            : AppStrings.get(lang, 'domainDatasetPendingBody'),
                       );
                     }
 
                     return ListView.separated(
                       key: ValueKey('chg_${_filterType?.name ?? 'all'}_${filtered.length}'),
                       padding: const EdgeInsets.all(AppSpacing.md),
-                      itemCount: filtered.length,
+                      itemCount: filtered.length + 1,
                       separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.xs),
                       itemBuilder: (context, index) {
+                        if (index == filtered.length) {
+                          return Padding(
+                            padding: const EdgeInsets.only(top: AppSpacing.xs),
+                            child: NoticeBanner(
+                              tone: NoticeTone.gold,
+                              icon: Icons.verified_user_outlined,
+                              message: AppStrings.get(lang, 'noNotableChangesYet'),
+                            ),
+                          );
+                        }
                         final corr = filtered[index];
-                        final srcLabel = corr.sourceSection?.localizedCode(lang) ??
-                            AppStrings.get(lang, 'newInBns');
-                        final tgtLabel = corr.targetSection?.localizedCode(lang) ??
+                        final bnsSec = corr.bnsSection;
+                        final ipcSec = corr.ipcSection;
+                        final bnsLabel = bnsSec?.localizedCode(lang) ??
                             AppStrings.get(lang, 'omittedLabel');
+                        final ipcLabel = ipcSec?.localizedCode(lang) ??
+                            AppStrings.get(lang, 'newInBns');
 
                         final barColor = switch (corr.mappingType) {
                           MappingType.newProvision => tokens.bns,
@@ -155,9 +172,9 @@ class _NotableChangesScreenState extends ConsumerState<NotableChangesScreen> {
                                     crossAxisAlignment: WrapCrossAlignment.center,
                                     children: [
                                       IdTag(
-                                        label: srcLabel,
-                                        color: tokens.ipc,
-                                        bg: tokens.ipcBg,
+                                        label: bnsLabel,
+                                        color: tokens.bns,
+                                        bg: tokens.bnsBg,
                                       ),
                                       Icon(
                                         Icons.chevron_right_rounded,
@@ -165,27 +182,21 @@ class _NotableChangesScreenState extends ConsumerState<NotableChangesScreen> {
                                         color: tokens.textMuted,
                                       ),
                                       IdTag(
-                                        label: tgtLabel,
-                                        color: tokens.bns,
-                                        bg: tokens.bnsBg,
+                                        label: ipcLabel,
+                                        color: tokens.ipc,
+                                        bg: tokens.ipcBg,
                                       ),
                                       MappingBadge(type: corr.mappingType, lang: lang),
                                     ],
                                   ),
                                   const SizedBox(height: AppSpacing.xs),
                                   Text(
-                                    corr.targetSection?.localizedTitle(lang) ??
-                                        corr.sourceSection?.localizedTitle(lang) ??
+                                    bnsSec?.localizedTitle(lang) ??
+                                        ipcSec?.localizedTitle(lang) ??
                                         corr.localizedExplanation(lang),
                                     style: theme.textTheme.titleMedium?.copyWith(
                                       fontWeight: FontWeight.w600,
                                     ),
-                                  ),
-                                  const SizedBox(height: 6),
-                                  VerificationBadge(
-                                    status: corr.reviewStatus,
-                                    lang: lang,
-                                    compact: true,
                                   ),
                                 ],
                               ),

@@ -8,7 +8,7 @@ import '../../core/theme/app_tokens.dart';
 import '../../data/providers/app_providers.dart';
 import 'motion_kit.dart';
 
-/// Persistent 4-tab shell with RPP-inspired pill-indicator bottom navigation bar
+/// Persistent 3-tab shell with RPP-inspired pill-indicator bottom navigation bar
 /// and top-left hamburger navigation drawer adapted to ChittorTech's navy & gold theme.
 class AppShellScaffold extends ConsumerWidget {
   const AppShellScaffold({
@@ -32,26 +32,25 @@ class AppShellScaffold extends ConsumerWidget {
     final navDuration = MotionKit.dur(context, const Duration(milliseconds: 240));
     final clampedScaler = MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3);
 
+    final isDark = theme.brightness == Brightness.dark;
     final tabs = [
-      _NavTabSpec(
-        label: AppStrings.get(lang, 'navHome'),
-        icon: Icons.home_outlined,
-        selectedIcon: Icons.home_rounded,
-      ),
       _NavTabSpec(
         label: AppStrings.get(lang, 'navConverter'),
         icon: Icons.swap_horiz_rounded,
         selectedIcon: Icons.swap_horiz_rounded,
+        accent: isDark ? const Color(0xFF4ADE80) : const Color(0xFF15803D),
       ),
       _NavTabSpec(
         label: AppStrings.get(lang, 'navChanges'),
         icon: Icons.balance_outlined,
         selectedIcon: Icons.balance_rounded,
+        accent: isDark ? const Color(0xFFF87171) : const Color(0xFFDC2626),
       ),
       _NavTabSpec(
         label: AppStrings.get(lang, 'navSituations'),
         icon: Icons.explore_outlined,
         selectedIcon: Icons.explore_rounded,
+        accent: isDark ? const Color(0xFF60A5FA) : const Color(0xFF2563EB),
       ),
     ];
 
@@ -60,15 +59,7 @@ class AppShellScaffold extends ConsumerWidget {
     return Scaffold(
       key: scaffoldKey,
       drawer: _ChittorTechDrawer(
-        currentIndex: currentIdx,
         lang: lang,
-        onSelectBranch: (idx, {String? actFilter}) {
-          Navigator.of(context).pop();
-          if (idx == 1) {
-            ref.read(converterActFilterProvider.notifier).state = actFilter;
-          }
-          navigationShell.goBranch(idx, initialLocation: currentIdx == idx);
-        },
         onOpenSettings: () {
           Navigator.of(context).pop();
           context.push('/settings');
@@ -101,7 +92,9 @@ class AppShellScaffold extends ConsumerWidget {
                 children: List.generate(tabs.length, (index) {
                   final tab = tabs[index];
                   final isSelected = currentIdx == index;
-                  final fg = isSelected ? tokens.navy : tokens.textMuted;
+                  final fg = isSelected
+                      ? tab.accent
+                      : tab.accent.withValues(alpha: isDark ? 0.75 : 0.72);
 
                   return Expanded(
                     child: Semantics(
@@ -128,7 +121,7 @@ class AppShellScaffold extends ConsumerWidget {
                                 height: 32,
                                 decoration: BoxDecoration(
                                   color: isSelected
-                                      ? tokens.navy.withValues(alpha: 0.12)
+                                      ? tab.accent.withValues(alpha: isDark ? 0.22 : 0.12)
                                       : Colors.transparent,
                                   borderRadius: BorderRadius.circular(16),
                                 ),
@@ -168,74 +161,21 @@ class AppShellScaffold extends ConsumerWidget {
   }
 }
 
-class _ChittorTechDrawer extends ConsumerWidget {
+class _ChittorTechDrawer extends StatelessWidget {
   const _ChittorTechDrawer({
-    required this.currentIndex,
     required this.lang,
-    required this.onSelectBranch,
     required this.onOpenSettings,
     required this.onOpenRoute,
   });
 
-  final int currentIndex;
   final AppLanguage lang;
-  final void Function(int index, {String? actFilter}) onSelectBranch;
   final VoidCallback onOpenSettings;
   final ValueChanged<String> onOpenRoute;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final tokens = context.tokens;
     final theme = Theme.of(context);
-    final actFilter = ref.watch(converterActFilterProvider);
-    final datasetInfo = ref.watch(datasetInfoProvider).valueOrNull;
-
-    final ipcCount = datasetInfo != null && datasetInfo.ipcCount > 0
-        ? '${datasetInfo.ipcCount}'
-        : '574';
-    final bnsCount = datasetInfo != null && datasetInfo.bnsNumberedCount > 0
-        ? '${datasetInfo.bnsNumberedCount}'
-        : '358';
-    final totalCount = datasetInfo?.totalSections ?? 942;
-
-    final items = [
-      _DrawerMenuItem(
-        icon: Icons.home_outlined,
-        label: AppStrings.get(lang, 'navHome'),
-        selected: currentIndex == 0,
-        onTap: () => onSelectBranch(0),
-      ),
-      _DrawerMenuItem(
-        icon: Icons.menu_book_outlined,
-        label: '${AppStrings.get(lang, 'tileIpcSections')} ($ipcCount)',
-        selected: currentIndex == 1 && actFilter == 'IPC_1860',
-        onTap: () => onSelectBranch(1, actFilter: 'IPC_1860'),
-      ),
-      _DrawerMenuItem(
-        icon: Icons.auto_stories_outlined,
-        label: '${AppStrings.get(lang, 'tileBnsSections')} ($bnsCount)',
-        selected: currentIndex == 1 && actFilter == 'BNS_2023',
-        onTap: () => onSelectBranch(1, actFilter: 'BNS_2023'),
-      ),
-      _DrawerMenuItem(
-        icon: Icons.swap_horiz_rounded,
-        label: AppStrings.get(lang, 'featureConverterTitle'),
-        selected: currentIndex == 1 && actFilter == null,
-        onTap: () => onSelectBranch(1, actFilter: null),
-      ),
-      _DrawerMenuItem(
-        icon: Icons.balance_outlined,
-        label: AppStrings.get(lang, 'featureChangedTitle'),
-        selected: currentIndex == 2,
-        onTap: () => onSelectBranch(2),
-      ),
-      _DrawerMenuItem(
-        icon: Icons.explore_outlined,
-        label: AppStrings.get(lang, 'featureSituationTitle'),
-        selected: currentIndex == 3,
-        onTap: () => onSelectBranch(3),
-      ),
-    ];
 
     final supportItems = [
       _DrawerMenuItem(
@@ -251,6 +191,13 @@ class _ChittorTechDrawer extends ConsumerWidget {
         subtitle: AppStrings.get(lang, 'feedbackSubtitle'),
         selected: false,
         onTap: () => onOpenRoute('/feedback'),
+      ),
+      _DrawerMenuItem(
+        icon: Icons.menu_book_outlined,
+        label: AppStrings.get(lang, 'howToUseTitle'),
+        subtitle: AppStrings.get(lang, 'howToUseSubtitle'),
+        selected: false,
+        onTap: () => onOpenRoute('/user-guide'),
       ),
       _DrawerMenuItem(
         icon: Icons.settings_outlined,
@@ -309,12 +256,6 @@ class _ChittorTechDrawer extends ConsumerWidget {
               child: ListView(
                 padding: EdgeInsets.zero,
                 children: [
-                  ...items.expand(
-                    (item) => [
-                      _DrawerTile(item: item),
-                      Divider(color: tokens.border, height: 1),
-                    ],
-                  ),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(18, 14, 18, 6),
                     child: Text(
@@ -418,9 +359,11 @@ class _NavTabSpec {
     required this.label,
     required this.icon,
     required this.selectedIcon,
+    required this.accent,
   });
 
   final String label;
   final IconData icon;
   final IconData selectedIcon;
+  final Color accent;
 }

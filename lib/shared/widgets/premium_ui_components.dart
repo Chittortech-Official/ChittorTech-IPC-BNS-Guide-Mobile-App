@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../core/constants/legal_domain.dart';
+import '../../core/l10n/app_strings.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_tokens.dart';
+import '../../data/providers/app_providers.dart';
 import 'motion_kit.dart';
 
 /// Compact act+section identification pill (`IPC 302` blue / `BNS 103(1)` green).
@@ -506,6 +510,85 @@ class BnsHeaderTitle extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Global compact 3-domain selector (`Offences | Procedure | Evidence`)
+/// that persists selection via [lawDomainProvider] and updates all 3 tabs.
+class LegalDomainSelector extends ConsumerWidget {
+  const LegalDomainSelector({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final domain = ref.watch(lawDomainProvider);
+    final lang = ref.watch(languageProvider);
+    final tokens = context.tokens;
+    final theme = Theme.of(context);
+    final dur = MotionKit.dur(context, const Duration(milliseconds: 220));
+
+    return Container(
+      padding: const EdgeInsets.all(3),
+      decoration: BoxDecoration(
+        color: tokens.bg,
+        borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+        border: Border.all(color: tokens.border),
+      ),
+      child: Row(
+        children: LegalDomain.values.map((item) {
+          final selected = item == domain;
+          return Expanded(
+            child: Semantics(
+              button: true,
+              selected: selected,
+              label: '${item.shortLabel(lang)} (${item.pairLabel})',
+              child: InkWell(
+                borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
+                onTap: () {
+                  if (!selected) {
+                    setLawDomain(ref, item);
+                  }
+                },
+                child: AnimatedContainer(
+                  duration: dur,
+                  curve: MotionKit.easeOutCubic,
+                  constraints: const BoxConstraints(minHeight: 40),
+                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 5),
+                  decoration: BoxDecoration(
+                    color: selected ? tokens.navy : Colors.transparent,
+                    borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
+                  ),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          item.shortLabel(lang),
+                          maxLines: 1,
+                          style: theme.textTheme.labelMedium?.copyWith(
+                            fontWeight: FontWeight.w700,
+                            color: selected ? Colors.white : tokens.text,
+                          ),
+                        ),
+                        Text(
+                          item.pairLabel,
+                          maxLines: 1,
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            fontSize: 10,
+                            fontWeight: FontWeight.w600,
+                            color: selected ? const Color(0xFFDDE6FF) : tokens.textMuted,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          );
+        }).toList(),
+      ),
     );
   }
 }

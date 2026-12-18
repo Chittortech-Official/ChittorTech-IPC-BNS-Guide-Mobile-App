@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../core/constants/legal_domain.dart';
 import '../../core/l10n/app_strings.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_tokens.dart';
@@ -69,11 +70,7 @@ class _ConverterScreenState extends ConsumerState<ConverterScreen> {
     }
   }
 
-  Future<void> _loadChapters(String? actFilter) async {
-    if (actFilter == null) {
-      if (mounted) setState(() => _chapters = []);
-      return;
-    }
+  Future<void> _loadChapters(String actFilter) async {
     final chaps = await ref.read(legalRepositoryProvider).getChaptersForAct(actFilter);
     if (mounted) {
       setState(() => _chapters = chaps);
@@ -82,7 +79,7 @@ class _ConverterScreenState extends ConsumerState<ConverterScreen> {
 
   Future<void> _loadSections(
     String query, {
-    String? actFilter,
+    required String actFilter,
     bool reset = true,
   }) async {
     if (reset) {
@@ -111,36 +108,55 @@ class _ConverterScreenState extends ConsumerState<ConverterScreen> {
     });
   }
 
-  Future<void> _openFilterSheet(AppLanguage lang, String? actFilter) async {
+  Future<void> _openFilterSheet(AppLanguage lang, String actFilter) async {
     String? tempChapter = _selectedChapter;
     MappingType? tempMapping = _selectedMappingType;
 
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
+      useSafeArea: true,
       builder: (ctx) {
         final theme = Theme.of(ctx);
         return StatefulBuilder(
           builder: (ctx, setSheetState) {
             return SafeArea(
-              top: false,
+              top: true,
+              bottom: true,
               child: Padding(
                 padding: EdgeInsets.fromLTRB(
                   AppSpacing.md,
-                  AppSpacing.md,
+                  AppSpacing.sm,
                   AppSpacing.md,
                   AppSpacing.md + MediaQuery.viewInsetsOf(ctx).bottom,
                 ),
-                child: SingleChildScrollView(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        AppStrings.get(lang, 'filtersBtn'),
-                        style: theme.textTheme.titleLarge,
-                      ),
-                      const SizedBox(height: AppSpacing.md),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        IconButton(
+                          icon: const Icon(Icons.arrow_back_rounded),
+                          tooltip: MaterialLocalizations.of(ctx).backButtonTooltip,
+                          onPressed: () => Navigator.of(ctx).pop(),
+                        ),
+                        const SizedBox(width: AppSpacing.xs),
+                        Expanded(
+                          child: Text(
+                            AppStrings.get(lang, 'filtersBtn'),
+                            style: theme.textTheme.titleLarge,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                    Flexible(
+                      child: SingleChildScrollView(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
                       if (_chapters.isNotEmpty) ...[
                         Text(
                           AppStrings.get(lang, 'chapterLabel'),
@@ -195,40 +211,43 @@ class _ConverterScreenState extends ConsumerState<ConverterScreen> {
                               )),
                         ],
                       ),
-                      const SizedBox(height: AppSpacing.lg),
-                      Row(
-                        children: [
-                          OutlinedButton(
-                            onPressed: () {
-                              setSheetState(() {
-                                tempChapter = null;
-                                tempMapping = null;
-                              });
-                            },
-                            child: Text(AppStrings.get(lang, 'resetFilters')),
-                          ),
-                          const SizedBox(width: AppSpacing.sm),
-                          Expanded(
-                            child: FilledButton(
-                              onPressed: () {
-                                Navigator.of(ctx).pop();
-                                setState(() {
-                                  _selectedChapter = tempChapter;
-                                  _selectedMappingType = tempMapping;
-                                });
-                                _loadSections(
-                                  _controller.text,
-                                  actFilter: actFilter,
-                                  reset: true,
-                                );
-                              },
-                              child: Text(AppStrings.get(lang, 'applyFilters')),
-                            ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                    ],
-                  ),
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                    Row(
+                      children: [
+                        OutlinedButton(
+                          onPressed: () {
+                            setSheetState(() {
+                              tempChapter = null;
+                              tempMapping = null;
+                            });
+                          },
+                          child: Text(AppStrings.get(lang, 'resetFilters')),
+                        ),
+                        const SizedBox(width: AppSpacing.sm),
+                        Expanded(
+                          child: FilledButton(
+                            onPressed: () {
+                              Navigator.of(ctx).pop();
+                              setState(() {
+                                _selectedChapter = tempChapter;
+                                _selectedMappingType = tempMapping;
+                              });
+                              _loadSections(
+                                _controller.text,
+                                actFilter: actFilter,
+                                reset: true,
+                              );
+                            },
+                            child: Text(AppStrings.get(lang, 'applyFilters')),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
               ),
             );
@@ -241,12 +260,13 @@ class _ConverterScreenState extends ConsumerState<ConverterScreen> {
   @override
   Widget build(BuildContext context) {
     final lang = ref.watch(languageProvider);
+    final domain = ref.watch(lawDomainProvider);
     final tokens = context.tokens;
     final theme = Theme.of(context);
     final actFilter = ref.watch(converterActFilterProvider);
     final datasetInfo = ref.watch(datasetInfoProvider).valueOrNull;
 
-    ref.listen<String?>(converterActFilterProvider, (prev, next) {
+    ref.listen<String>(converterActFilterProvider, (prev, next) {
       if (prev != next) {
         _selectedChapter = null;
         _loadChapters(next);
@@ -254,22 +274,23 @@ class _ConverterScreenState extends ConsumerState<ConverterScreen> {
       }
     });
 
-    final ipcLabel = datasetInfo != null && datasetInfo.ipcCount > 0
-        ? 'IPC → BNS (${datasetInfo.ipcCount})'
-        : 'IPC → BNS';
-    final bnsLabel = datasetInfo != null && datasetInfo.bnsNumberedCount > 0
-        ? 'BNS → IPC (${datasetInfo.bnsNumberedCount})'
-        : 'BNS → IPC';
+    final oldLabel = domain == LegalDomain.offences && datasetInfo != null && datasetInfo.ipcCount > 0
+        ? '${domain.oldShort} → ${domain.newShort} (${datasetInfo.ipcCount})'
+        : '${domain.oldShort} → ${domain.newShort}';
+    final newLabel = domain == LegalDomain.offences && datasetInfo != null && datasetInfo.bnsNumberedCount > 0
+        ? '${domain.newShort} → ${domain.oldShort} (${datasetInfo.bnsNumberedCount})'
+        : '${domain.newShort} → ${domain.oldShort}';
 
-    final visibleItems = _selectedMappingType == null
-        ? _items
-        : _items
-            .where((e) => e.primaryCorrespondence?.mappingType == _selectedMappingType)
-            .toList();
-    final hasActiveFilters = _selectedChapter != null || _selectedMappingType != null;
+    // Ensure no hidden filters restrict search results when Filters UI is hidden.
+    _selectedChapter = null;
+    _selectedMappingType = null;
+    final visibleItems = _items;
 
     return Scaffold(
       appBar: AppBar(
+        leadingWidth: 48,
+        titleSpacing: 4,
+        centerTitle: false,
         leading: IconButton(
           tooltip: 'Menu',
           constraints: const BoxConstraints(
@@ -279,7 +300,12 @@ class _ConverterScreenState extends ConsumerState<ConverterScreen> {
           onPressed: AppShellScaffold.openDrawer,
           icon: const Icon(Icons.menu_rounded),
         ),
-        title: Text(AppStrings.get(lang, 'featureConverterTitle')),
+        title: Text(
+          domain.converterTitle(lang),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
+        ),
       ),
       body: Center(
         child: ConstrainedBox(
@@ -296,7 +322,7 @@ class _ConverterScreenState extends ConsumerState<ConverterScreen> {
                       AppSpacing.md,
                       AppSpacing.sm,
                       AppSpacing.md,
-                      AppSpacing.xs,
+                      AppSpacing.sm,
                     ),
                     decoration: BoxDecoration(
                       color: tokens.surface,
@@ -307,9 +333,11 @@ class _ConverterScreenState extends ConsumerState<ConverterScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        const LegalDomainSelector(),
+                        const SizedBox(height: AppSpacing.xs),
                         ElevatedSearchField(
                           controller: _controller,
-                          hintText: AppStrings.get(lang, 'searchPlaceholder'),
+                          hintText: domain.searchHint(lang),
                           clearTooltip: AppStrings.get(lang, 'clearSearch'),
                           onChanged: (val) => _debouncer.run(
                             () => _loadSections(val, actFilter: actFilter, reset: true),
@@ -320,47 +348,16 @@ class _ConverterScreenState extends ConsumerState<ConverterScreen> {
                           },
                         ),
                         const SizedBox(height: AppSpacing.xs),
-                        SegmentedControlBar<String?>(
+                        SegmentedControlBar<String>(
                           options: [
-                            FilterOption(value: null, label: AppStrings.get(lang, 'filterAll')),
-                            FilterOption(value: 'IPC_1860', label: ipcLabel),
-                            FilterOption(value: 'BNS_2023', label: bnsLabel),
+                            FilterOption(value: domain.oldActCode, label: oldLabel),
+                            FilterOption(value: domain.newActCode, label: newLabel),
                           ],
                           selected: actFilter,
                           onSelected: (val) {
                             ref.read(converterActFilterProvider.notifier).state = val;
                           },
                         ),
-                        const SizedBox(height: AppSpacing.xs),
-                        Row(
-                          children: [
-                            OutlinedButton.icon(
-                              onPressed: () => _openFilterSheet(lang, actFilter),
-                              icon: const Icon(Icons.tune_rounded, size: 18),
-                              label: Text(
-                                '${AppStrings.get(lang, 'filtersBtn')}${hasActiveFilters ? ' ●' : ''}',
-                              ),
-                            ),
-                            const SizedBox(width: AppSpacing.sm),
-                            if (!_loading && visibleItems.isNotEmpty)
-                              Expanded(
-                                child: Text(
-                                  AppStrings.showingOf(lang, visibleItems.length, _totalCount),
-                                  textAlign: TextAlign.end,
-                                  style: theme.textTheme.bodySmall?.copyWith(
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ),
-                          ],
-                        ),
-                        if (lang == AppLanguage.hi) ...[
-                          const SizedBox(height: AppSpacing.xs),
-                          NoticeBanner(
-                            tone: NoticeTone.gold,
-                            message: AppStrings.get(lang, 'hindiTextUnavailableNotice'),
-                          ),
-                        ],
                       ],
                     ),
                   ),
@@ -376,19 +373,38 @@ class _ConverterScreenState extends ConsumerState<ConverterScreen> {
                         )
                       : visibleItems.isEmpty
                           ? EmptyStateView(
-                              key: const ValueKey('conv_empty'),
-                              icon: Icons.search_off_rounded,
-                              title: AppStrings.get(lang, 'noResultsTitle'),
-                              subtitle: AppStrings.get(lang, 'noResultsBody'),
+                              key: ValueKey('conv_empty_${domain.name}'),
+                              icon: domain == LegalDomain.offences
+                                  ? Icons.search_off_rounded
+                                  : Icons.gavel_rounded,
+                              title: domain == LegalDomain.offences
+                                  ? AppStrings.get(lang, 'noResultsTitle')
+                                  : AppStrings.get(lang, 'domainDatasetPendingTitle'),
+                              subtitle: domain == LegalDomain.offences
+                                  ? AppStrings.get(lang, 'noResultsBody')
+                                  : AppStrings.get(lang, 'domainDatasetPendingBody'),
                             )
                           : ListView.separated(
-                              key: ValueKey('conv_${actFilter ?? 'all'}_${_selectedChapter ?? 'all'}_${_selectedMappingType?.name ?? 'all'}_${_controller.text.trim()}'),
+                              key: ValueKey('conv_${actFilter}_${_selectedChapter ?? 'all'}_${_selectedMappingType?.name ?? 'all'}_${_controller.text.trim()}'),
                               controller: _scrollController,
                               padding: const EdgeInsets.all(AppSpacing.md),
-                              itemCount: visibleItems.length + (_hasMore ? 1 : 0),
+                              itemCount: visibleItems.length +
+                                  (_hasMore ? 1 : 0) +
+                                  (lang == AppLanguage.hi ? 1 : 0),
                               separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.xs),
                               itemBuilder: (context, index) {
-                                if (index == visibleItems.length) {
+                                final loadMoreIndex = visibleItems.length;
+                                final noticeIndex = visibleItems.length + (_hasMore ? 1 : 0);
+                                if (lang == AppLanguage.hi && index == noticeIndex) {
+                                  return Padding(
+                                    padding: const EdgeInsets.only(top: AppSpacing.xs),
+                                    child: NoticeBanner(
+                                      tone: NoticeTone.gold,
+                                      message: AppStrings.get(lang, 'hindiTextUnavailableNotice'),
+                                    ),
+                                  );
+                                }
+                                if (_hasMore && index == loadMoreIndex) {
                                   return Padding(
                                     padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
                                     child: Center(
@@ -415,7 +431,8 @@ class _ConverterScreenState extends ConsumerState<ConverterScreen> {
                                 final card = SectionMappingCard(
                                   item: item,
                                   lang: lang,
-                                  reversePair: actFilter == 'BNS_2023',
+                                  followDirection: true,
+                                  reversePair: LegalDomain.isNewActCode(actFilter),
                                   onTap: () => context.push('/section/${item.section.id}'),
                                   onCompare: primaryCorr != null
                                       ? () => context.push('/comparison/${primaryCorr.id}', extra: primaryCorr)

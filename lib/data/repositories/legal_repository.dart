@@ -1,4 +1,5 @@
 import 'package:sqflite/sqflite.dart';
+import '../../core/constants/legal_domain.dart';
 import '../../core/utils/search_query_parser.dart';
 import '../local/database_helper.dart';
 import '../models/legal_section.dart';
@@ -486,15 +487,30 @@ class LegalRepository {
     }
   }
 
-  /// Returns all correspondences paired with comparison records for Notable Changes.
-  Future<List<SectionCorrespondence>> getAllCorrespondencesWithComparisons({int limit = 1000}) async {
-    final secRows = await _db.query('legal_sections');
+  /// Returns all correspondences paired with comparison records for Notable Changes,
+  /// scoped strictly to [domain]'s Act pair.
+  Future<List<SectionCorrespondence>> getAllCorrespondencesWithComparisons({
+    LegalDomain domain = LegalDomain.offences,
+    int limit = 1000,
+  }) async {
+    final oldAct = domain.oldActCode;
+    final newAct = domain.newActCode;
+    final secRows = await _db.query(
+      'legal_sections',
+      where: 'act_code IN (?, ?)',
+      whereArgs: [oldAct, newAct],
+    );
     final secById = {for (final r in secRows) r['id'] as String: LegalSection.fromMap(r)};
     final compRows = await _db.query('legal_comparisons');
     final compByCorrId = {
       for (final r in compRows) r['correspondence_id'] as String: LegalComparison.fromMap(r),
     };
-    final rows = await _db.query('section_correspondences', limit: limit);
+    final rows = await _db.query(
+      'section_correspondences',
+      where: 'source_act_code IN (?, ?) OR target_act_code IN (?, ?)',
+      whereArgs: [oldAct, newAct, oldAct, newAct],
+      limit: limit,
+    );
     return rows.map((row) {
       final srcId = row['source_section_id'] as String?;
       final tgtId = row['target_section_id'] as String?;

@@ -52,8 +52,6 @@ class SituationDetailScreen extends ConsumerWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          VerificationBadge(status: cat.verificationStatus, lang: lang),
-                          const SizedBox(height: AppSpacing.sm),
                           Text(
                             cat.localizedTitle(lang),
                             style: theme.textTheme.headlineMedium,

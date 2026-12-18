@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/constants/legal_domain.dart';
 import '../../core/l10n/app_strings.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_tokens.dart';
@@ -19,6 +20,7 @@ class SectionMappingCard extends StatefulWidget {
     this.onCompare,
     this.expandable = true,
     this.reversePair = false,
+    this.followDirection = false,
   });
 
   final SectionWithMappings item;
@@ -27,6 +29,7 @@ class SectionMappingCard extends StatefulWidget {
   final VoidCallback? onCompare;
   final bool expandable;
   final bool reversePair;
+  final bool followDirection;
 
   @override
   State<SectionMappingCard> createState() => _SectionMappingCardState();
@@ -50,19 +53,66 @@ class _SectionMappingCardState extends State<SectionMappingCard> {
     }
 
     (String, Color, Color) tagFor(LegalSection s) {
-      final isBns = s.actCode == 'BNS_2023';
+      final isNew = LegalDomain.isNewActCode(s.actCode);
       return (
         s.localizedCode(widget.lang),
-        isBns ? tokens.bns : tokens.ipc,
-        isBns ? tokens.bnsBg : tokens.ipcBg,
+        isNew ? tokens.bns : tokens.ipc,
+        isNew ? tokens.bnsBg : tokens.ipcBg,
       );
     }
 
+    final secIsNew = LegalDomain.isNewActCode(sec.actCode);
+    final cpIsNew = counterpart != null && LegalDomain.isNewActCode(counterpart.actCode);
     final firstTag = tagFor(sec);
     final secondTag = counterpart != null ? tagFor(counterpart) : null;
-    final pair = widget.reversePair && secondTag != null
-        ? [secondTag, firstTag]
-        : [firstTag, ?secondTag];
+
+    // Collect distinct counterparts for 1:N / N:1 awareness when followDirection is enabled.
+    final counterparts = <LegalSection>[];
+    final seenCpIds = <String>{};
+    for (final c in widget.item.correspondences) {
+      final cp = c.sourceSectionId == sec.id ? c.targetSection : c.sourceSection;
+      if (cp != null && seenCpIds.add(cp.id)) {
+        counterparts.add(cp);
+      }
+    }
+
+    final List<(String, Color, Color)> pair;
+    final String semanticCodes;
+    int extraCounterparts = 0;
+
+    if (widget.followDirection) {
+      // Converter directional ordering: Source Act (left) -> Destination Act (right).
+      if (counterparts.isNotEmpty) {
+        final primaryTarget = counterparts.first;
+        final targetTags = counterparts.take(2).map(tagFor).toList();
+        extraCounterparts = counterparts.length > 2 ? counterparts.length - 2 : 0;
+        pair = [firstTag, ...targetTags];
+        semanticCodes =
+            '${sec.localizedCode(widget.lang)} → ${primaryTarget.localizedCode(widget.lang)}';
+      } else {
+        pair = [
+          firstTag,
+          (
+            AppStrings.get(widget.lang, 'noCounterpart'),
+            tokens.textMuted,
+            tokens.bg,
+          ),
+        ];
+        semanticCodes = sec.localizedCode(widget.lang);
+      }
+    } else if (secondTag == null) {
+      pair = [firstTag];
+      semanticCodes = sec.localizedCode(widget.lang);
+    } else if (!secIsNew && cpIsNew) {
+      // Universal new-law-first presentation rule outside directional Converter cards.
+      pair = [secondTag, firstTag];
+      semanticCodes =
+          '${counterpart.localizedCode(widget.lang)} → ${sec.localizedCode(widget.lang)}';
+    } else {
+      pair = [firstTag, secondTag];
+      semanticCodes =
+          '${sec.localizedCode(widget.lang)} → ${counterpart!.localizedCode(widget.lang)}';
+    }
 
     final explanation = sec.localizedExplanation(widget.lang) ??
         primaryCorr?.localizedExplanation(widget.lang) ??
@@ -71,7 +121,7 @@ class _SectionMappingCardState extends State<SectionMappingCard> {
     return Semantics(
       button: true,
       toggled: widget.expandable ? _expanded : null,
-      label: '${sec.localizedCode(widget.lang)}${counterpart != null ? " → ${counterpart.localizedCode(widget.lang)}" : ""}, ${sec.localizedTitle(widget.lang)}',
+      label: '$semanticCodes, ${sec.localizedTitle(widget.lang)}',
       child: Card(
         child: InkWell(
           borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
@@ -91,7 +141,14 @@ class _SectionMappingCardState extends State<SectionMappingCard> {
                     IdTag(label: pair[0].$1, color: pair[0].$2, bg: pair[0].$3),
                     if (pair.length > 1) ...[
                       Icon(Icons.chevron_right_rounded, size: 18, color: tokens.textMuted),
-                      IdTag(label: pair[1].$1, color: pair[1].$2, bg: pair[1].$3),
+                      for (var i = 1; i < pair.length; i++)
+                        IdTag(label: pair[i].$1, color: pair[i].$2, bg: pair[i].$3),
+                      if (extraCounterparts > 0)
+                        IdTag(
+                          label: '+$extraCounterparts',
+                          color: tokens.textMuted,
+                          bg: tokens.bg,
+                        ),
                     ],
                     if (primaryCorr != null)
                       MappingBadge(type: primaryCorr.mappingType, lang: widget.lang),
@@ -105,25 +162,6 @@ class _SectionMappingCardState extends State<SectionMappingCard> {
                     color: tokens.text,
                   ),
                 ),
-                if (sec.verificationStatus != VerificationStatus.verified ||
-                    (primaryCorr != null && primaryCorr.reviewStatus != VerificationStatus.verified)) ...[
-                  const SizedBox(height: 6),
-                  Row(
-                    children: [
-                      Icon(Icons.rate_review_outlined, size: 15, color: tokens.danger),
-                      const SizedBox(width: 5),
-                      Expanded(
-                        child: Text(
-                          AppStrings.get(widget.lang, 'needsReviewBadge'),
-                          style: theme.textTheme.labelSmall?.copyWith(
-                            color: tokens.danger,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
                 if (widget.expandable)
                   AnimatedSize(
                     duration: MotionKit.dur(

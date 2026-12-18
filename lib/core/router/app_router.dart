@@ -6,10 +6,10 @@ import '../../features/comparison/notable_changes_screen.dart';
 import '../../features/converter/converter_screen.dart';
 import '../../features/converter/section_detail_screen.dart';
 import '../../features/feedback/feedback_screen.dart';
-import '../../features/home/home_screen.dart';
 import '../../features/settings/settings_screen.dart';
 import '../../features/situation_finder/situation_detail_screen.dart';
 import '../../features/situation_finder/situation_finder_screen.dart';
+import '../../features/user_guide/user_guide_screen.dart';
 import '../../shared/widgets/app_shell_scaffold.dart';
 
 final appRouter = GoRouter(
@@ -24,14 +24,6 @@ final appRouter = GoRouter(
           routes: [
             GoRoute(
               path: '/',
-              builder: (context, state) => const HomeScreen(),
-            ),
-          ],
-        ),
-        StatefulShellBranch(
-          routes: [
-            GoRoute(
-              path: '/converter',
               builder: (context, state) => const ConverterScreen(),
             ),
           ],
@@ -84,6 +76,10 @@ final appRouter = GoRouter(
     GoRoute(
       path: '/feedback',
       builder: (context, state) => const FeedbackScreen(),
+    ),
+    GoRoute(
+      path: '/user-guide',
+      builder: (context, state) => const UserGuideScreen(),
     ),
   ],
 );

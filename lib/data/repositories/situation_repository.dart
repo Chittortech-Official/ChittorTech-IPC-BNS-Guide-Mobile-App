@@ -1,4 +1,5 @@
 import 'package:sqflite/sqflite.dart';
+import '../../core/constants/legal_domain.dart';
 import '../local/database_helper.dart';
 import '../models/incident_category.dart';
 import '../models/legal_section.dart';
@@ -20,22 +21,47 @@ class SituationRepository {
 
   Database get _db => _overrideDb ?? DatabaseHelper.instance.legalDb;
 
-  Future<List<IncidentCategory>> searchSituations(String query) async {
+  Future<bool> _hasLawDomainColumn() async {
+    try {
+      final info = await _db.rawQuery('PRAGMA table_info(incident_categories)');
+      return info.any((r) => r['name'] == 'law_domain');
+    } catch (_) {
+      return false;
+    }
+  }
+
+  Future<List<IncidentCategory>> searchSituations(
+    String query, {
+    LegalDomain domain = LegalDomain.offences,
+  }) async {
+    final hasDomainCol = await _hasLawDomainColumn();
+    if (!hasDomainCol && domain != LegalDomain.offences) {
+      return const [];
+    }
+
     final trimmed = query.trim();
     if (trimmed.isEmpty) {
       final rows = await _db.query(
         'incident_categories',
+        where: hasDomainCol ? 'law_domain = ?' : null,
+        whereArgs: hasDomainCol ? [domain.storageKey] : null,
         orderBy: 'display_order ASC',
       );
       return rows.map(IncidentCategory.fromMap).toList();
     }
 
     final like = '%$trimmed%';
+    final whereClause = hasDomainCol
+        ? 'law_domain = ? AND (title_en LIKE ? OR title_hi LIKE ? OR plain_description_en LIKE ? OR plain_description_hi LIKE ?)'
+        : 'title_en LIKE ? OR title_hi LIKE ? OR plain_description_en LIKE ? OR plain_description_hi LIKE ?';
+    final whereArgs = hasDomainCol
+        ? [domain.storageKey, like, like, like, like]
+        : [like, like, like, like];
+
     final rows = await _db.query(
       'incident_categories',
-      where:
-          'title_en LIKE ? OR title_hi LIKE ? OR plain_description_en LIKE ? OR plain_description_hi LIKE ?',
-      whereArgs: [like, like, like, like],
+      where: whereClause,
+      whereArgs: whereArgs,
       orderBy: 'display_order ASC',
     );
     return rows.map(IncidentCategory.fromMap).toList();
@@ -70,6 +96,12 @@ class SituationRepository {
       final section = secRows.isNotEmpty ? LegalSection.fromMap(secRows.first) : null;
       refs.add(IncidentSectionRef.fromMap(row, section: section));
     }
+
+    refs.sort((a, b) {
+      final aBns = a.section?.actCode == 'BNS_2023' ? 0 : 1;
+      final bBns = b.section?.actCode == 'BNS_2023' ? 0 : 1;
+      return aBns.compareTo(bBns);
+    });
 
     return SituationDetail(category: category, references: refs);
   }

@@ -88,37 +88,37 @@ class _SectionDetailScreenState extends ConsumerState<SectionDetailScreen> {
                             style: theme.textTheme.bodySmall,
                           ),
                         ],
-                        const SizedBox(height: AppSpacing.sm),
-                        Wrap(
-                          spacing: AppSpacing.xs,
-                          runSpacing: AppSpacing.xs,
-                          children: [
-                            VerificationBadge(
-                              status: _section!.verificationStatus,
-                              lang: lang,
-                            ),
-                            if (_section!.isRepealed)
-                              _MetaChip(
-                                label:
-                                    '${AppStrings.get(lang, 'repealedLabel')} (${_section!.effectiveTo ?? AppStrings.get(lang, 'historicalLabel')})',
-                                bg: tokens.dangerBg,
-                                fg: tokens.danger,
-                              ),
-                            if (_section!.englishVerificationStatus == 'source_unavailable')
-                              _MetaChip(
-                                label: AppStrings.get(lang, 'sourceTextUnavailable'),
-                                bg: const Color(0xFFE6E9F1),
-                                fg: tokens.text,
-                              ),
-                            if (_section!.effectiveDate != null)
-                              _MetaChip(
-                                label:
-                                    '${AppStrings.get(lang, 'effectiveDate')}: ${DateFormatter.formatDisplayDate(_section!.effectiveDate)}',
-                                bg: const Color(0xFFE6E9F1),
-                                fg: tokens.text,
-                              ),
-                          ],
-                        ),
+                        if (_section!.isRepealed ||
+                            _section!.englishVerificationStatus == 'source_unavailable' ||
+                            _section!.effectiveDate != null) ...[
+                          const SizedBox(height: AppSpacing.sm),
+                          Wrap(
+                            spacing: AppSpacing.xs,
+                            runSpacing: AppSpacing.xs,
+                            children: [
+                              if (_section!.isRepealed)
+                                _MetaChip(
+                                  label:
+                                      '${AppStrings.get(lang, 'repealedLabel')} (${_section!.effectiveTo ?? AppStrings.get(lang, 'historicalLabel')})',
+                                  bg: tokens.dangerBg,
+                                  fg: tokens.danger,
+                                ),
+                              if (_section!.englishVerificationStatus == 'source_unavailable')
+                                _MetaChip(
+                                  label: AppStrings.get(lang, 'sourceTextUnavailable'),
+                                  bg: const Color(0xFFE6E9F1),
+                                  fg: tokens.text,
+                                ),
+                              if (_section!.effectiveDate != null)
+                                _MetaChip(
+                                  label:
+                                      '${AppStrings.get(lang, 'effectiveDate')}: ${DateFormatter.formatDisplayDate(_section!.effectiveDate)}',
+                                  bg: const Color(0xFFE6E9F1),
+                                  fg: tokens.text,
+                                ),
+                            ],
+                          ),
+                        ],
                         const SizedBox(height: AppSpacing.lg),
 
                         // 2. IPC / BNS Mapping
@@ -152,17 +152,7 @@ class _SectionDetailScreenState extends ConsumerState<SectionDetailScreen> {
                                   child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
-                                      Wrap(
-                                        spacing: AppSpacing.xs,
-                                        runSpacing: AppSpacing.xs,
-                                        children: [
-                                          MappingBadge(type: corr.mappingType, lang: lang),
-                                          VerificationBadge(
-                                            status: corr.reviewStatus,
-                                            lang: lang,
-                                          ),
-                                        ],
-                                      ),
+                                      MappingBadge(type: corr.mappingType, lang: lang),
                                       if (counterpart != null) ...[
                                         const SizedBox(height: AppSpacing.sm),
                                         InkWell(
@@ -327,7 +317,7 @@ class _SectionDetailScreenState extends ConsumerState<SectionDetailScreen> {
                                     _LabeledRow(
                                       label: AppStrings.get(lang, 'classificationLabel'),
                                       value:
-                                          '${_section!.cognizable ?? '-'} · ${_section!.bailable ?? '-'} · ${_section!.triableBy ?? '-'}',
+                                          '${_section!.localizedCognizable(lang) ?? '-'} · ${_section!.localizedBailable(lang) ?? '-'} · ${_section!.localizedTriableBy(lang) ?? '-'}',
                                     ),
                                   if (_section!.amendmentAct != null)
                                     _LabeledRow(

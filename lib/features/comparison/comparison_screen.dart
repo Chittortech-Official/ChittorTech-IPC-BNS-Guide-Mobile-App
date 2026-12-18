@@ -92,10 +92,6 @@ class _ComparisonScreenState extends ConsumerState<ComparisonScreen> {
                 runSpacing: AppSpacing.xs,
                 children: [
                   MappingBadge(type: corr.mappingType, lang: lang),
-                  VerificationBadge(
-                    status: comp?.verificationStatus ?? corr.reviewStatus,
-                    lang: lang,
-                  ),
                 ],
               ),
               if (lang == AppLanguage.hi) ...[
@@ -108,29 +104,29 @@ class _ComparisonScreenState extends ConsumerState<ComparisonScreen> {
               const SizedBox(height: AppSpacing.md),
 
               _ProvisionCard(
-                header: AppStrings.get(lang, 'originalProvision'),
-                code: corr.sourceSection?.localizedCode(lang) ?? '—',
-                title: corr.sourceSection?.localizedTitle(lang) ??
-                    AppStrings.get(lang, 'noDirectIpcEquivalent'),
-                summary: comp?.previousSummary(lang) ??
-                    corr.sourceSection?.localizedExplanation(lang) ??
-                    '',
-                accent: tokens.ipc,
-                badgeBg: tokens.ipcBg,
-              ),
-              ComparisonConnector(
-                label: AppStrings.get(lang, 'ipcToBnsComparisonLabel'),
-              ),
-              _ProvisionCard(
                 header: AppStrings.get(lang, 'newProvision'),
-                code: corr.targetSection?.localizedCode(lang) ?? '—',
-                title: corr.targetSection?.localizedTitle(lang) ??
+                code: corr.currentLawSection?.localizedCode(lang) ?? '—',
+                title: corr.currentLawSection?.localizedTitle(lang) ??
                     AppStrings.get(lang, 'omittedNoEquivalent'),
                 summary: comp?.newSummary(lang) ??
-                    corr.targetSection?.localizedExplanation(lang) ??
+                    corr.currentLawSection?.localizedExplanation(lang) ??
                     '',
                 accent: tokens.bns,
                 badgeBg: tokens.bnsBg,
+              ),
+              ComparisonConnector(
+                label: AppStrings.get(lang, 'ipcBnsMappingTitle'),
+              ),
+              _ProvisionCard(
+                header: AppStrings.get(lang, 'originalProvision'),
+                code: corr.previousLawSection?.localizedCode(lang) ?? '—',
+                title: corr.previousLawSection?.localizedTitle(lang) ??
+                    AppStrings.get(lang, 'noDirectIpcEquivalent'),
+                summary: comp?.previousSummary(lang) ??
+                    corr.previousLawSection?.localizedExplanation(lang) ??
+                    '',
+                accent: tokens.ipc,
+                badgeBg: tokens.ipcBg,
               ),
 
               const SizedBox(height: AppSpacing.md),
