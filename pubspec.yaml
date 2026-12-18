@@ -30,6 +30,5 @@ flutter:
   uses-material-design: true
   assets:
     - assets/db/chittortech_legal.db
-    - assets/db/chittortech_legal_staging_preview.db
     - assets/branding/chittortech_ipc_bns_guide_logo.png
     - assets/data/incident_keyword_index.json
