@@ -277,8 +277,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           onPressed: AppShellScaffold.openDrawer,
           icon: const Icon(Icons.menu_rounded),
         ),
-        title: const Text(
-          'Incident Search',
+        title: Text(
+          lang == AppLanguage.hi ? 'घटना खोज' : 'Incident Search',
           style: TextStyle(
             color: Colors.white,
             fontSize: 17,
@@ -309,7 +309,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               // Manual Incident Search Input
               ElevatedSearchField(
                 controller: _searchController,
-                hintText: 'Describe the incident',
+                hintText: lang == AppLanguage.hi
+                    ? 'घटना का विवरण लिखें'
+                    : 'Describe the incident',
                 clearTooltip: AppStrings.get(lang, 'clearSearch'),
                 onChanged: _onQueryChanged,
                 onSubmitted: (v) {
@@ -331,7 +333,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     if (q.isNotEmpty) _executeIncidentSearch(q);
                   },
                   icon: const Icon(Icons.search_rounded, size: 17),
-                  label: const Text('Search Legal Provisions'),
+                  label: Text(
+                    lang == AppLanguage.hi
+                        ? 'विधिक धाराएँ खोजें'
+                        : 'Search Legal Provisions',
+                  ),
                 ),
               ),
               const SizedBox(height: AppSpacing.sm),
@@ -513,7 +519,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Search Tips',
+                lang == AppLanguage.hi ? 'खोज सुझाव' : 'Search Tips',
                 style: theme.textTheme.titleSmall?.copyWith(
                   color: tokens.navy,
                   fontWeight: FontWeight.w700,
@@ -529,7 +535,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               ),
               const SizedBox(height: 6),
               Text(
-                'Example: A person received a fraudulent online payment request.',
+                lang == AppLanguage.hi
+                    ? 'उदाहरण: किसी व्यक्ति को धोखाधड़ी वाला ऑनलाइन भुगतान अनुरोध प्राप्त हुआ।'
+                    : 'Example: A person received a fraudulent online payment request.',
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: tokens.textMuted,
                   fontStyle: FontStyle.italic,

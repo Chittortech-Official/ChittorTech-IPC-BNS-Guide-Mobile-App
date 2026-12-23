@@ -208,7 +208,7 @@ class _SectionDetailScreenState extends ConsumerState<SectionDetailScreen> {
                         if (_correspondences.isNotEmpty) ...[
                           const SizedBox(height: AppSpacing.lg),
                           Text(
-                            _mappingTitleForAct(_section!.actCode),
+                            _mappingTitleForAct(_section!.actCode, lang),
                             style: theme.textTheme.titleMedium,
                           ),
                           const SizedBox(height: AppSpacing.xs),
@@ -386,7 +386,16 @@ class _MetaChip extends StatelessWidget {
   }
 }
 
-String _mappingTitleForAct(String actCode) {
+String _mappingTitleForAct(String actCode, AppLanguage lang) {
+  if (lang == AppLanguage.hi) {
+    if (actCode == 'CrPC_1973' || actCode == 'BNSS_2023') {
+      return 'CrPC–BNSS मिलान';
+    }
+    if (actCode == 'IEA_1872' || actCode == 'BSA_2023') {
+      return 'IEA–BSA मिलान';
+    }
+    return 'IPC–BNS मिलान';
+  }
   switch (actCode) {
     case 'CRPC_1973':
     case 'BNSS_2023':

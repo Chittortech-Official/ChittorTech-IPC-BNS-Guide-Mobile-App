@@ -36,7 +36,7 @@ class AppShellScaffold extends ConsumerWidget {
     final activeAccent = isDark ? const Color(0xFFFBBF24) : tokens.navy;
     final tabs = [
       _NavTabSpec(
-        label: 'Incident',
+        label: lang == AppLanguage.hi ? 'घटना खोज' : 'Incident',
         icon: Icons.manage_search_outlined,
         selectedIcon: Icons.manage_search_rounded,
         accent: activeAccent,
