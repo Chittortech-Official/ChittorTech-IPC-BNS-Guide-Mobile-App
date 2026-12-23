@@ -141,23 +141,6 @@ class _UserGuideScreenState extends ConsumerState<UserGuideScreen> {
                             size: 30,
                           ),
                         ),
-                        const SizedBox(height: 12),
-                        Text(
-                          'सादर समर्पित',
-                          style: theme.textTheme.labelLarge?.copyWith(
-                            color: const Color(0xFFFBBF24),
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          'आदरणीय श्री राधेशंकर जी को समर्पित',
-                          textAlign: TextAlign.center,
-                          style: theme.textTheme.titleMedium?.copyWith(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
                       ],
                     ),
                   ),
