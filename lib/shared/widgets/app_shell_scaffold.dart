@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/constants/app_constants.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_constants.dart';
@@ -202,7 +203,9 @@ class _ChittorTechDrawer extends StatelessWidget {
       ),
       _DrawerMenuItem(
         icon: Icons.workspace_premium_outlined,
-        label: 'समर्पण एवं आभार',
+        label: lang == AppLanguage.hi
+            ? 'समर्पण एवं आभार'
+            : 'Guidance & Acknowledgement',
         selected: false,
         onTap: () => onOpenRoute('/guidance-acknowledgements'),
       ),
@@ -373,4 +376,49 @@ class _NavTabSpec {
   final IconData icon;
   final IconData selectedIcon;
   final Color accent;
+}
+
+
+class LanguageSwitcherAction extends ConsumerWidget {
+  const LanguageSwitcherAction({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final lang = ref.watch(languageProvider);
+    final isHi = lang == AppLanguage.hi;
+    final tokens = context.tokens;
+
+    return Padding(
+      padding: const EdgeInsets.only(right: 12),
+      child: Semantics(
+        button: true,
+        label: isHi ? 'Switch language to English' : 'भाषा हिंदी में बदलें',
+        child: InkWell(
+          borderRadius: BorderRadius.circular(8),
+          onTap: () {
+            final next = isHi ? AppLanguage.en : AppLanguage.hi;
+            setAppLanguage(ref, next);
+          },
+          child: Container(
+            width: 34,
+            height: 34,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: tokens.gold.withValues(alpha: 0.16),
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: tokens.gold.withValues(alpha: 0.7)),
+            ),
+            child: Text(
+              isHi ? 'H' : 'E',
+              style: TextStyle(
+                color: tokens.gold,
+                fontWeight: FontWeight.w800,
+                fontSize: 15,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
