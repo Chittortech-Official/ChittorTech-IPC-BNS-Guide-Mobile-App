@@ -51,6 +51,7 @@ class AppTheme {
         scrolledUnderElevation: 0,
         surfaceTintColor: Colors.transparent,
         centerTitle: false,
+        titleSpacing: 4,
         toolbarHeight: 56,
         titleTextStyle: textTheme.titleLarge?.copyWith(
           color: Colors.white,

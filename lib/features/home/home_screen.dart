@@ -6,7 +6,9 @@ import '../../core/l10n/app_strings.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_tokens.dart';
 import '../../core/utils/debouncer.dart';
+import '../../core/utils/incident_contextual_ranker.dart';
 import '../../data/models/incident_index.dart';
+import '../../data/repositories/search_history_repository.dart';
 import '../../data/models/legal_section.dart';
 import '../../data/providers/app_providers.dart';
 import '../../data/repositories/legal_repository.dart';
@@ -29,7 +31,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   final _searchController = TextEditingController();
   final _debouncer = Debouncer(milliseconds: 180);
 
-  _HomeSearchMode _mode = _HomeSearchMode.section;
+  _HomeSearchMode _mode = _HomeSearchMode.incident;
 
   // Section search state
   List<SectionWithMappings> _results = [];
@@ -40,10 +42,34 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   // Incident search state
   List<IncidentKeywordEntry> _suggestions = [];
-  List<IncidentSearchHit> _incidentHits = [];
+  GroupedIncidentSearchResult? _groupedResult;
   bool _isIncidentSearching = false;
   String? _incidentError;
   int _incidentSeq = 0;
+
+  // Local search history state
+  final SearchHistoryRepository _historyRepo = SearchHistoryRepository();
+  List<String> _recentHistory = const [];
+  bool _historyEnabled = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadHistory();
+  }
+
+  Future<void> _loadHistory() async {
+    try {
+      final enabled = await _historyRepo.isEnabled();
+      final list = enabled ? await _historyRepo.getHistory() : const <String>[];
+      if (mounted) {
+        setState(() {
+          _historyEnabled = enabled;
+          _recentHistory = list;
+        });
+      }
+    } catch (_) {}
+  }
 
   static const _popularIncidentKeys = [
     ('popTheft', 'Theft'),
@@ -73,7 +99,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       _hasMoreResults = false;
       _isSearching = false;
       _suggestions = [];
-      _incidentHits = [];
+      _groupedResult = null;
       _isIncidentSearching = false;
       _incidentError = null;
       _incidentSeq++;
@@ -119,7 +145,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     if (query.isEmpty) {
       setState(() {
         _suggestions = [];
-        _incidentHits = [];
+        _groupedResult = null;
         _isIncidentSearching = false;
         _incidentError = null;
       });
@@ -135,11 +161,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       try {
         final repo = ref.read(incidentSearchRepositoryProvider);
         final suggs = await repo.suggestKeywords(query, limit: 6);
-        final hits = await repo.searchIncidents(query, maxTopics: 6);
+        final grouped = await repo.searchIncidentsGrouped(query);
         if (mounted && seq == _incidentSeq) {
           setState(() {
             _suggestions = suggs;
-            _incidentHits = hits;
+            _groupedResult = grouped;
             _isIncidentSearching = false;
           });
         }
@@ -147,7 +173,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         if (mounted && seq == _incidentSeq) {
           setState(() {
             _isIncidentSearching = false;
-            _incidentError = e.toString();
+            _incidentError = 'Unable to complete the search. Please try again.';
           });
         }
       }
@@ -165,20 +191,24 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       _incidentError = null;
     });
     try {
-      final hits = await ref
+      final grouped = await ref
           .read(incidentSearchRepositoryProvider)
-          .searchIncidents(term, maxTopics: 6);
+          .searchIncidentsGrouped(term);
       if (mounted && seq == _incidentSeq) {
         setState(() {
-          _incidentHits = hits;
+          _groupedResult = grouped;
           _isIncidentSearching = false;
         });
       }
+      try {
+        await _historyRepo.addQuery(term);
+        await _loadHistory();
+      } catch (_) {}
     } catch (e) {
       if (mounted && seq == _incidentSeq) {
         setState(() {
           _isIncidentSearching = false;
-          _incidentError = e.toString();
+          _incidentError = 'Unable to complete the search. Please try again.';
         });
       }
     }
@@ -235,56 +265,25 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        centerTitle: true,
-        leadingWidth: 56,
-        titleSpacing: 0,
-        leading: SizedBox(
-          width: 56,
-          child: Center(
-            child: IconButton(
-              tooltip: 'Menu',
-              constraints: const BoxConstraints(
-                minWidth: AppSpacing.minTouchTarget,
-                minHeight: AppSpacing.minTouchTarget,
-              ),
-              onPressed: AppShellScaffold.openDrawer,
-              icon: const Icon(Icons.menu_rounded),
-            ),
+        centerTitle: false,
+        leadingWidth: 48,
+        titleSpacing: 4,
+        leading: IconButton(
+          tooltip: 'Menu',
+          constraints: const BoxConstraints(
+            minWidth: AppSpacing.minTouchTarget,
+            minHeight: AppSpacing.minTouchTarget,
           ),
+          onPressed: AppShellScaffold.openDrawer,
+          icon: const Icon(Icons.menu_rounded),
         ),
-        title: LayoutBuilder(
-          builder: (context, constraints) {
-            final scale = MediaQuery.textScalerOf(context).scale(1.0);
-            final useTwoLines = constraints.maxWidth < 245 || scale > 1.15;
-            return Text.rich(
-              TextSpan(
-                children: [
-                  const TextSpan(
-                    text: 'Chittor',
-                    style: TextStyle(color: Colors.white),
-                  ),
-                  TextSpan(
-                    text: 'Tech',
-                    style: TextStyle(color: tokens.gold),
-                  ),
-                  TextSpan(
-                    text: useTwoLines ? '\nIPC BNS Guide' : ' IPC BNS Guide',
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ],
-              ),
-              textAlign: TextAlign.center,
-              maxLines: 2,
-              style: theme.textTheme.titleLarge?.copyWith(
-                fontSize: useTwoLines ? 15.5 : 16.5,
-                fontWeight: FontWeight.w700,
-                height: 1.18,
-              ),
-            );
-          },
+        title: const Text(
+          'Incident Search',
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: 17,
+            fontWeight: FontWeight.w700,
+          ),
         ),
         actions: [
           SizedBox(
@@ -307,40 +306,33 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           child: ListView(
             padding: const EdgeInsets.all(AppSpacing.md),
             children: [
-              // Search Mode Selector: Section Search vs Incident Search
-              SegmentedControlBar<_HomeSearchMode>(
-                options: [
-                  FilterOption(
-                    value: _HomeSearchMode.section,
-                    label: AppStrings.get(lang, 'sectionSearchTab'),
-                  ),
-                  FilterOption(
-                    value: _HomeSearchMode.incident,
-                    label: AppStrings.get(lang, 'incidentSearchTab'),
-                  ),
-                ],
-                selected: _mode,
-                onSelected: _onModeChanged,
-              ),
-              const SizedBox(height: AppSpacing.xs),
-
-              // Search Field
+              // Manual Incident Search Input
               ElevatedSearchField(
                 controller: _searchController,
-                hintText: _mode == _HomeSearchMode.incident
-                    ? AppStrings.get(lang, 'incidentSearchPlaceholder')
-                    : AppStrings.get(lang, 'searchPlaceholder'),
+                hintText: 'Describe the incident',
                 clearTooltip: AppStrings.get(lang, 'clearSearch'),
                 onChanged: _onQueryChanged,
-                onSubmitted: _mode == _HomeSearchMode.incident
-                    ? (v) {
-                        if (v.trim().isNotEmpty) _executeIncidentSearch(v.trim());
-                      }
-                    : null,
+                onSubmitted: (v) {
+                  if (v.trim().isNotEmpty) _executeIncidentSearch(v.trim());
+                },
                 onClear: () {
                   _searchController.clear();
                   _onQueryChanged('');
                 },
+              ),
+              const SizedBox(height: 6),
+              SizedBox(
+                width: double.infinity,
+                height: 40,
+                child: FilledButton.icon(
+                  onPressed: () {
+                    FocusScope.of(context).unfocus();
+                    final q = _searchController.text.trim();
+                    if (q.isNotEmpty) _executeIncidentSearch(q);
+                  },
+                  icon: const Icon(Icons.search_rounded, size: 17),
+                  label: const Text('Search Legal Provisions'),
+                ),
               ),
               const SizedBox(height: AppSpacing.sm),
 
@@ -400,17 +392,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ),
                 ],
               ] else ...[
-                // 2. Compact Tappable Commencement Notice
-                NoticeBanner(
-                  tone: NoticeTone.gold,
-                  icon: Icons.info_outline_rounded,
-                  message: AppStrings.get(lang, 'bnsEffectiveBanner'),
-                  trailing: Icon(Icons.chevron_right_rounded, color: tokens.caution, size: 20),
-                  onTap: () => _openCommencementDialog(lang),
-                ),
-                const SizedBox(height: AppSpacing.md),
-
-                // 3. Quick Reference Tiles (2-col compact, 4-col >= 560dp)
+                // Quick Reference Tiles (2-col compact, 4-col >= 560dp)
                 Text(
                   AppStrings.get(lang, 'quickAccessTitle'),
                   style: theme.textTheme.titleMedium,
@@ -485,97 +467,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     );
                   },
                 ),
-                const SizedBox(height: AppSpacing.lg),
-
-                // 4. What Actually Changed? Preview Rows
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      child: Text(
-                        AppStrings.get(lang, 'featureChangedTitle'),
-                        style: theme.textTheme.titleMedium,
-                      ),
-                    ),
-                    TextButton(
-                      onPressed: () => context.go('/notable-changes'),
-                      child: Text(AppStrings.get(lang, 'viewAll')),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: AppSpacing.xs),
-                changesAsync.when(
-                  loading: () => const Padding(
-                    padding: EdgeInsets.all(AppSpacing.md),
-                    child: Center(child: CircularProgressIndicator.adaptive()),
-                  ),
-                  error: (_, _) => const SizedBox.shrink(),
-                  data: (changes) {
-                    final preview = changes.take(3).toList();
-                    return Column(
-                      children: List.generate(preview.length, (idx) {
-                        final c = preview[idx];
-                        final src = c.sourceSection;
-                        final tgt = c.targetSection;
-                        return Padding(
-                          padding: const EdgeInsets.only(bottom: AppSpacing.xs),
-                          child: StaggeredEntrance(
-                            index: idx,
-                            child: Card(
-                              child: InkWell(
-                                borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-                                onTap: () => context.push('/comparison/${c.id}', extra: c),
-                                child: Padding(
-                                  padding: const EdgeInsets.all(14),
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Wrap(
-                                        spacing: 6,
-                                        runSpacing: 6,
-                                        crossAxisAlignment: WrapCrossAlignment.center,
-                                        children: [
-                                          IdTag(
-                                            label: src?.localizedCode(lang) ?? AppStrings.get(lang, 'newInBns'),
-                                            color: tokens.ipc,
-                                            bg: tokens.ipcBg,
-                                          ),
-                                          Icon(Icons.chevron_right_rounded, size: 18, color: tokens.textMuted),
-                                          IdTag(
-                                            label: tgt?.localizedCode(lang) ?? AppStrings.get(lang, 'omittedLabel'),
-                                            color: tokens.bns,
-                                            bg: tokens.bnsBg,
-                                          ),
-                                          MappingBadge(type: c.mappingType, lang: lang),
-                                        ],
-                                      ),
-                                      const SizedBox(height: 6),
-                                      Text(
-                                        tgt?.localizedTitle(lang) ??
-                                            src?.localizedTitle(lang) ??
-                                            c.localizedExplanation(lang),
-                                        style: theme.textTheme.titleMedium?.copyWith(
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                      ),
-                                      const SizedBox(height: 3),
-                                      Text(
-                                        c.localizedExplanation(lang),
-                                        maxLines: 2,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: theme.textTheme.bodySmall,
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        );
-                      }),
-                    );
-                  },
-                ),
               ],
             ],
           ),
@@ -594,26 +485,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
     if (!queryActive) {
       return [
-        NoticeBanner(
-          tone: NoticeTone.green,
-          icon: Icons.shield_outlined,
-          message: AppStrings.get(lang, 'incidentLegalNotice'),
-        ),
-        const SizedBox(height: AppSpacing.md),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Expanded(
-              child: Text(
-                AppStrings.get(lang, 'popularIncidents'),
-                style: theme.textTheme.titleMedium,
-              ),
-            ),
-            TextButton(
-              onPressed: () => context.go('/situations'),
-              child: Text(AppStrings.get(lang, 'allCategories')),
-            ),
-          ],
+        Text(
+          AppStrings.get(lang, 'popularIncidents'),
+          style: theme.textTheme.titleMedium,
         ),
         const SizedBox(height: AppSpacing.xs),
         Wrap(
@@ -627,6 +501,79 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             );
           }).toList(),
         ),
+        const SizedBox(height: AppSpacing.md),
+        Container(
+          padding: const EdgeInsets.all(AppSpacing.md),
+          decoration: BoxDecoration(
+            color: tokens.surface,
+            borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+            border: Border.all(color: tokens.border),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Search Tips',
+                style: theme.textTheme.titleSmall?.copyWith(
+                  color: tokens.navy,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                'Describe what happened in simple language or enter relevant keywords to find applicable legal provisions.',
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: tokens.text,
+                  height: 1.4,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                'Example: A person received a fraudulent online payment request.',
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: tokens.textMuted,
+                  fontStyle: FontStyle.italic,
+                ),
+              ),
+            ],
+          ),
+        ),
+        if (_historyEnabled && _recentHistory.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.md),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                'Recent Searches',
+                style: theme.textTheme.titleSmall?.copyWith(
+                  color: tokens.navy,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              TextButton(
+                onPressed: () async {
+                  await _historyRepo.clearHistory();
+                  await _loadHistory();
+                },
+                child: const Text('Clear'),
+              ),
+            ],
+          ),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: _recentHistory.map((h) {
+              return InputChip(
+                label: Text(h),
+                onPressed: () => _executeIncidentSearch(h),
+                onDeleted: () async {
+                  await _historyRepo.removeQuery(h);
+                  await _loadHistory();
+                },
+              );
+            }).toList(),
+          ),
+        ],
       ];
     }
 
@@ -656,20 +603,125 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           title: AppStrings.get(lang, 'noResultsTitle'),
           subtitle: _incidentError!,
         )
-      else if (_incidentHits.isEmpty)
-        EmptyStateView(
+      else if (_groupedResult == null || _groupedResult!.isEmpty)
+        const EmptyStateView(
           icon: Icons.search_off_rounded,
-          title: AppStrings.get(lang, 'noMatchingIncident'),
-          subtitle: AppStrings.get(lang, 'noResultsBody'),
+          title: 'No Relevant Legal Provisions Found',
+          subtitle: 'No relevant legal provisions found. Try different keywords or provide more details.',
         )
       else ...[
+        if (_groupedResult!.fuzzyCorrections.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+            child: Text(
+              'Showing results for: ${_groupedResult!.fuzzyCorrections.map((c) => '${c.original} → ${c.corrected}').join(', ')}',
+              style: theme.textTheme.bodySmall?.copyWith(color: tokens.navy),
+            ),
+          ),
+        ..._buildRankedGroup(context, lang, 'Most Relevant Provisions', _groupedResult!.mostRelevant, tokens.navy),
+        ..._buildRankedGroup(context, lang, 'Related Provisions', _groupedResult!.related, const Color(0xFF0F766E)),
+        ..._buildRankedGroup(context, lang, 'Procedural Provisions', _groupedResult!.procedural, const Color(0xFFB45309)),
+        ..._buildRankedGroup(context, lang, 'Evidence-Related Provisions', _groupedResult!.evidence, const Color(0xFF2563EB)),
+        if (_groupedResult!.clarifications.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.sm),
+          Text(
+            'Need more specific results? Refine context:',
+            style: theme.textTheme.labelMedium?.copyWith(color: tokens.navy, fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: _groupedResult!.clarifications.map((c) {
+              return ActionChip(
+                label: Text(c),
+                onPressed: () => _executeIncidentSearch('${_searchController.text.trim()} $c'),
+              );
+            }).toList(),
+          ),
+        ],
+        const SizedBox(height: AppSpacing.md),
         NoticeBanner(
           tone: NoticeTone.green,
           icon: Icons.shield_outlined,
           message: AppStrings.get(lang, 'incidentLegalNotice'),
         ),
-        const SizedBox(height: AppSpacing.sm),
-        ..._incidentHits.map((hit) {
+      ],
+    ];
+  }
+
+  List<Widget> _buildRankedGroup(
+    BuildContext context,
+    AppLanguage lang,
+    String title,
+    List<RankedIncidentProvision> items,
+    Color accent,
+  ) {
+    if (items.isEmpty) return const [];
+    final tokens = context.tokens;
+    final theme = Theme.of(context);
+    return [
+      Padding(
+        padding: const EdgeInsets.only(top: AppSpacing.sm, bottom: AppSpacing.xs),
+        child: Text(
+          '$title (${items.length})',
+          style: theme.textTheme.titleSmall?.copyWith(color: accent, fontWeight: FontWeight.w700),
+        ),
+      ),
+      ...items.map((item) {
+        final sec = item.section;
+        final corr = item.primaryCorrespondence;
+        final isNew = sec.actCode == 'BNS_2023' || sec.actCode == 'BNSS_2023' || sec.actCode == 'BSA_2023';
+        return Padding(
+          padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+          child: Card(
+            child: InkWell(
+              borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+              onTap: () => context.push('/section/${sec.id}'),
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 6,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        IdTag(
+                          label: sec.localizedCode(lang),
+                          color: isNew ? tokens.bns : tokens.ipc,
+                          bg: isNew ? tokens.bnsBg : tokens.ipcBg,
+                        ),
+                        if (corr != null) MappingBadge(type: corr.mappingType, lang: lang),
+                      ],
+                    ),
+                    const SizedBox(height: AppSpacing.xs),
+                    Text(
+                      sec.localizedTitle(lang),
+                      style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Why this matches: ${item.matchReasons.join(' • ')}',
+                      style: theme.textTheme.bodySmall?.copyWith(color: accent, fontWeight: FontWeight.w500),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+      }),
+    ];
+  }
+
+  List<Widget> _unusedOldHits(BuildContext context, AppLanguage lang) {
+    final tokens = context.tokens;
+    final theme = Theme.of(context);
+    return [
+      ...[
+        ...<dynamic>[].map((hit) {
           final specialLim = hit.topic.localizedSpecialLawLimitation(lang);
           return Padding(
             padding: const EdgeInsets.only(bottom: AppSpacing.md),

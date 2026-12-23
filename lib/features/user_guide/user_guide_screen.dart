@@ -9,7 +9,9 @@ import '../../shared/widgets/premium_ui_components.dart';
 import 'user_guide_data.dart';
 
 class UserGuideScreen extends ConsumerStatefulWidget {
-  const UserGuideScreen({super.key});
+  const UserGuideScreen({super.key, this.isAcknowledgements = false});
+
+  final bool isAcknowledgements;
 
   @override
   ConsumerState<UserGuideScreen> createState() => _UserGuideScreenState();
@@ -105,10 +107,164 @@ class _UserGuideScreenState extends ConsumerState<UserGuideScreen> {
       appBar: AppBar(
         backgroundColor: tokens.navy,
         foregroundColor: Colors.white,
-        title: Text(AppStrings.get(lang, 'howToUseTitle')),
-        centerTitle: true,
+        title: Text(
+          widget.isAcknowledgements
+              ? 'समर्पण एवं आभार'
+              : AppStrings.get(lang, 'howToUseTitle'),
+        ),
+        centerTitle: false,
       ),
-      body: SafeArea(
+      body: widget.isAcknowledgements
+          ? SafeArea(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(18),
+                    decoration: BoxDecoration(
+                      color: tokens.navy,
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(color: const Color(0xFFFBBF24).withValues(alpha: 0.55)),
+                    ),
+                    child: Column(
+                      children: [
+                        Container(
+                          width: 56,
+                          height: 56,
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: 0.14),
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          child: const Icon(
+                            Icons.balance_rounded,
+                            color: Color(0xFFFBBF24),
+                            size: 30,
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        Text(
+                          'सादर समर्पित',
+                          style: theme.textTheme.labelLarge?.copyWith(
+                            color: const Color(0xFFFBBF24),
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          'आदरणीय श्री राधेशंकर जी को समर्पित',
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'राजस्थान पुलिस के अनुसंधान अधिकारियों हेतु विशेष रूप से विकसित',
+                            style: theme.textTheme.titleSmall?.copyWith(
+                              color: tokens.navy,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            'यह मोबाइल एप्लिकेशन राजस्थान पुलिस के अनुसंधान अधिकारियों (Investigating Officers) एवं पुलिसकर्मियों की दैनिक कार्यप्रणाली और आवश्यकताओं को ध्यान में रखते हुए विकसित किया गया है।\n\nइसका उद्देश्य अनुसंधान एवं क्षेत्रीय कार्यों के दौरान संबंधित कानूनी प्रावधानों तक सरल, त्वरित एवं सुविधाजनक पहुँच प्रदान करना है।',
+                            style: theme.textTheme.bodyMedium?.copyWith(height: 1.5),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'एप्लिकेशन की प्रमुख विशेषताएँ',
+                            style: theme.textTheme.titleSmall?.copyWith(
+                              color: tokens.navy,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          ...[
+                            'इंटरनेट के बिना कानूनी जानकारी की उपलब्धता।',
+                            'स्थानीय डेटाबेस के माध्यम से त्वरित कानूनी खोज।',
+                            'घटनाओं के आधार पर संभावित रूप से संबंधित कानूनी धाराओं की खोज।',
+                            'पुराने एवं नए आपराधिक कानूनों का तुलनात्मक अध्ययन।',
+                            'अनुसंधान प्रक्रिया एवं साक्ष्य संबंधी उपलब्ध कानूनी जानकारी।',
+                            'हिंदी, अंग्रेजी एवं हिंग्लिश में खोज की सुविधा।',
+                            'सीमित इंटरनेट कनेक्टिविटी वाले क्षेत्रों में उपयोग की सुविधा।',
+                            'पुलिसकर्मियों के समय एवं श्रम की बचत।',
+                          ].map((item) => Padding(
+                                padding: const EdgeInsets.only(bottom: 6),
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Icon(Icons.check_circle_outline_rounded, size: 17, color: tokens.navy),
+                                    const SizedBox(width: 8),
+                                    Expanded(
+                                      child: Text(item, style: theme.textTheme.bodyMedium?.copyWith(height: 1.4)),
+                                    ),
+                                  ],
+                                ),
+                              )),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'हमारा उद्देश्य',
+                            style: theme.textTheme.titleSmall?.copyWith(
+                              color: tokens.navy,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            'राजस्थान पुलिस के अधिकारियों एवं पुलिसकर्मियों के दैनिक कार्यों को तकनीकी सुविधाओं के माध्यम से अधिक सरल, सुलभ एवं प्रभावी बनाने की दिशा में ChittorTech का एक विनम्र प्रयास।\n\nसादर समर्पण एवं सम्मान सहित।\nविकासकर्ता — ChittorTech',
+                            style: theme.textTheme.bodyMedium?.copyWith(height: 1.5),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Container(
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      color: tokens.surface,
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: tokens.border),
+                    ),
+                    child: Text(
+                      'आवश्यक सूचना: यह ChittorTech द्वारा स्वतंत्र रूप से विकसित कानूनी संदर्भ एवं सहायता एप्लिकेशन है। औपचारिक अनुमति के अभाव में इसे राजस्थान पुलिस का आधिकारिक एप्लिकेशन न माना जाए।',
+                      style: theme.textTheme.bodySmall?.copyWith(color: tokens.textMuted, height: 1.45),
+                    ),
+                  ),
+                ],
+              ),
+            )
+          : SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
           children: [

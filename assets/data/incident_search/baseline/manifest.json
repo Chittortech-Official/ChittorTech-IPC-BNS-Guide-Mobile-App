@@ -1,0 +1,10 @@
+{
+  "baseline_file": "assets/data/incident_keyword_index.json",
+  "sha256": "43a51bdb2d54dc8d704772e2787e3a6a99b7148ad5962c978c7f60baca703a61",
+  "unique_expressions": 1126,
+  "keyword_to_section_relationships": 4952,
+  "incident_concepts": 44,
+  "incident_categories": 14,
+  "status": "immutable_baseline_preserved"
+}
+

@@ -451,6 +451,25 @@ class LegalRepository {
     return LegalSection.fromMap(rows.first);
   }
 
+  Future<List<LegalSection>> searchSectionsByFts5(
+    String ftsQuery, {
+    int limit = 12,
+  }) async {
+    if (ftsQuery.trim().isEmpty) return const [];
+    try {
+      final rows = await _db.rawQuery(
+        'SELECT s.* FROM legal_sections_fts f '
+        'JOIN legal_sections s ON s.rowid = f.rowid '
+        'WHERE legal_sections_fts MATCH ? '
+        'ORDER BY bm25(legal_sections_fts) LIMIT ?',
+        [ftsQuery, limit],
+      );
+      return rows.map(LegalSection.fromMap).toList();
+    } catch (_) {
+      return const [];
+    }
+  }
+
   Future<List<LegalSection>> getSectionsByIds(List<String> ids) async {
     if (ids.isEmpty) return [];
     final placeholders = List.filled(ids.length, '?').join(',');
@@ -489,6 +508,47 @@ class LegalRepository {
 
   /// Returns all correspondences paired with comparison records for Notable Changes,
   /// scoped strictly to [domain]'s Act pair.
+  Future<List<SectionCorrespondence>> getCorrespondencesWithComparisonsPaged({
+    LegalDomain domain = LegalDomain.offences,
+    MappingType? mappingType,
+    int limit = 20,
+    int offset = 0,
+  }) async {
+    final oldAct = domain.oldActCode;
+    final newAct = domain.newActCode;
+    final whereParts = <String>[
+      '(source_act_code IN (?, ?) OR target_act_code IN (?, ?))',
+    ];
+    final whereArgs = <Object?>[oldAct, newAct, oldAct, newAct];
+
+    if (mappingType != null) {
+      whereParts.add('mapping_type = ?');
+      whereArgs.add(switch (mappingType) {
+        MappingType.oneToOne => 'one_to_one',
+        MappingType.oneToMany => 'one_to_many',
+        MappingType.manyToOne => 'many_to_one',
+        MappingType.partial => 'partial',
+        MappingType.noDirectEquivalent => 'no_direct_equivalent',
+        MappingType.newProvision => 'new_provision',
+      });
+    }
+
+    final rows = await _db.query(
+      'section_correspondences',
+      where: whereParts.join(' AND '),
+      whereArgs: whereArgs,
+      orderBy: 'id ASC',
+      limit: limit,
+      offset: offset,
+    );
+
+    final results = <SectionCorrespondence>[];
+    for (final row in rows) {
+      results.add(await _hydrateCorrespondence(row));
+    }
+    return results;
+  }
+
   Future<List<SectionCorrespondence>> getAllCorrespondencesWithComparisons({
     LegalDomain domain = LegalDomain.offences,
     int limit = 1000,

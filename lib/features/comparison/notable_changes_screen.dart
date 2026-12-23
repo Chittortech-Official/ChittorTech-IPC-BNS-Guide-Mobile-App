@@ -22,7 +22,86 @@ class NotableChangesScreen extends ConsumerStatefulWidget {
 }
 
 class _NotableChangesScreenState extends ConsumerState<NotableChangesScreen> {
+  static const int _pageSize = 20;
+
+  final ScrollController _scrollController = ScrollController();
   MappingType? _filterType;
+  List<SectionCorrespondence> _items = [];
+  bool _loading = true;
+  bool _loadingMore = false;
+  bool _hasMore = true;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController.addListener(_onScroll);
+    _loadChanges(reset: true);
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  void _onScroll() {
+    if (_scrollController.position.pixels >=
+        _scrollController.position.maxScrollExtent - 250) {
+      if (_hasMore && !_loading && !_loadingMore) {
+        _loadChanges(reset: false);
+      }
+    }
+  }
+
+  Future<void> _loadChanges({required bool reset}) async {
+    if (reset) {
+      setState(() {
+        _loading = true;
+        _error = null;
+        _hasMore = true;
+      });
+    } else {
+      if (_loadingMore || !_hasMore) return;
+      setState(() => _loadingMore = true);
+    }
+
+    try {
+      final domain = ref.read(lawDomainProvider);
+      final offset = reset ? 0 : _items.length;
+      final batch = await ref
+          .read(legalRepositoryProvider)
+          .getCorrespondencesWithComparisonsPaged(
+            domain: domain,
+            mappingType: _filterType,
+            limit: _pageSize,
+            offset: offset,
+          );
+      if (!mounted) return;
+      setState(() {
+        if (reset) {
+          _items = batch;
+        } else {
+          final existingIds = _items.map((e) => e.id).toSet();
+          for (final item in batch) {
+            if (existingIds.add(item.id)) {
+              _items.add(item);
+            }
+          }
+        }
+        _hasMore = batch.length >= _pageSize;
+        _loading = false;
+        _loadingMore = false;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _error = e.toString();
+        _loading = false;
+        _loadingMore = false;
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +109,12 @@ class _NotableChangesScreenState extends ConsumerState<NotableChangesScreen> {
     final domain = ref.watch(lawDomainProvider);
     final tokens = context.tokens;
     final theme = Theme.of(context);
-    final changesAsync = ref.watch(notableChangesProvider);
+
+    ref.listen<LegalDomain>(lawDomainProvider, (prev, next) {
+      if (prev != next) {
+        _loadChanges(reset: true);
+      }
+    });
 
     return Scaffold(
       appBar: AppBar(
@@ -88,52 +172,85 @@ class _NotableChangesScreenState extends ConsumerState<NotableChangesScreen> {
                     ),
                   ],
                   selected: _filterType,
-                  onSelected: (val) => setState(() => _filterType = val),
+                  onSelected: (val) {
+                    if (_filterType == val) return;
+                    setState(() => _filterType = val);
+                    _loadChanges(reset: true);
+                  },
                 ),
               ),
               Expanded(
-                child: changesAsync.when(
-                  loading: () => const Center(
-                    child: CircularProgressIndicator.adaptive(),
-                  ),
-                  error: (e, _) => EmptyStateView(
-                    icon: Icons.error_outline_rounded,
-                    title: AppStrings.get(lang, 'noResultsTitle'),
-                    subtitle: e.toString(),
-                  ),
-                  data: (items) {
-                    final filtered = _filterType == null
-                        ? items
-                        : items.where((c) => c.mappingType == _filterType).toList();
-                    if (filtered.isEmpty) {
-                      return EmptyStateView(
-                        key: ValueKey('chg_empty_${domain.name}'),
-                        icon: Icons.balance_rounded,
-                        title: domain == LegalDomain.offences
-                            ? AppStrings.get(lang, 'noResultsTitle')
-                            : AppStrings.get(lang, 'domainDatasetPendingTitle'),
-                        subtitle: domain == LegalDomain.offences
-                            ? AppStrings.get(lang, 'noNotableChangesYet')
-                            : AppStrings.get(lang, 'domainDatasetPendingBody'),
-                      );
-                    }
-
-                    return ListView.separated(
-                      key: ValueKey('chg_${_filterType?.name ?? 'all'}_${filtered.length}'),
-                      padding: const EdgeInsets.all(AppSpacing.md),
-                      itemCount: filtered.length + 1,
-                      separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.xs),
-                      itemBuilder: (context, index) {
-                        if (index == filtered.length) {
-                          return Padding(
-                            padding: const EdgeInsets.only(top: AppSpacing.xs),
-                            child: NoticeBanner(
-                              tone: NoticeTone.gold,
-                              icon: Icons.verified_user_outlined,
-                              message: AppStrings.get(lang, 'noNotableChangesYet'),
-                            ),
-                          );
-                        }
+                child: _loading
+                    ? const Center(
+                        child: CircularProgressIndicator.adaptive(),
+                      )
+                    : _error != null && _items.isEmpty
+                        ? EmptyStateView(
+                            icon: Icons.error_outline_rounded,
+                            title: AppStrings.get(lang, 'noResultsTitle'),
+                            subtitle: _error!,
+                          )
+                        : _items.isEmpty
+                            ? EmptyStateView(
+                                key: ValueKey('chg_empty_${domain.name}'),
+                                icon: Icons.balance_rounded,
+                                title: domain == LegalDomain.offences
+                                    ? AppStrings.get(lang, 'noResultsTitle')
+                                    : AppStrings.get(lang, 'domainDatasetPendingTitle'),
+                                subtitle: domain == LegalDomain.offences
+                                    ? AppStrings.get(lang, 'noNotableChangesYet')
+                                    : AppStrings.get(lang, 'domainDatasetPendingBody'),
+                              )
+                            : Builder(
+                                builder: (context) {
+                                  final filtered = _items;
+                                  final extraRows = (_loadingMore || !_hasMore) ? 1 : 0;
+                                  return ListView.separated(
+                                    controller: _scrollController,
+                                    key: ValueKey('chg_${domain.name}_${_filterType?.name ?? 'all'}'),
+                                    padding: const EdgeInsets.all(AppSpacing.md),
+                                    itemCount: filtered.length + extraRows,
+                                    separatorBuilder: (_, _) =>
+                                        const SizedBox(height: AppSpacing.xs),
+                                    itemBuilder: (context, index) {
+                                      if (index == filtered.length) {
+                                        if (_loadingMore) {
+                                          return const Padding(
+                                            padding: EdgeInsets.symmetric(vertical: AppSpacing.md),
+                                            child: Column(
+                                              children: [
+                                                CircularProgressIndicator.adaptive(),
+                                                SizedBox(height: 8),
+                                                Text('Loading more records...'),
+                                              ],
+                                            ),
+                                          );
+                                        }
+                                        if (_hasMore) {
+                                          return Padding(
+                                            padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+                                            child: Center(
+                                              child: Text(
+                                                'Scroll to load more',
+                                                style: theme.textTheme.bodySmall?.copyWith(
+                                                  color: tokens.textMuted,
+                                                ),
+                                              ),
+                                            ),
+                                          );
+                                        }
+                                        return Padding(
+                                          padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+                                          child: Center(
+                                            child: Text(
+                                              'All records loaded',
+                                              style: theme.textTheme.bodySmall?.copyWith(
+                                                color: tokens.textMuted,
+                                              ),
+                                            ),
+                                          ),
+                                        );
+                                      }
                         final corr = filtered[index];
                         final bnsSec = corr.bnsSection;
                         final ipcSec = corr.ipcSection;

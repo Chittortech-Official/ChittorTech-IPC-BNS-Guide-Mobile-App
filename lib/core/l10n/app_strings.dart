@@ -39,6 +39,7 @@ class AppStrings {
 
   static const Map<String, String> _en = {
     'navHome': 'Home',
+    'navSearch': 'Search',
     'navConverter': 'Converter',
     'navChanges': 'Changes',
     'navQuickBook': 'Quick Book',
@@ -270,6 +271,7 @@ class AppStrings {
 
   static const Map<String, String> _hi = {
     'navHome': 'होम',
+    'navSearch': 'खोजें',
     'navConverter': 'परिवर्तक',
     'navChanges': 'बदलाव',
     'navQuickBook': 'क्विक बुक',

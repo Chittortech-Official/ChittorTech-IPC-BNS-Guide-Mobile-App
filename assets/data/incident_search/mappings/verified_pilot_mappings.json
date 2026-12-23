@@ -1,0 +1,25 @@
+{
+  "version": "2026.12.22-phase2c-verified-pilot",
+  "concepts": {
+    "proc_fir_registration": {"acts": [{"act": "BNSS_2023", "sec": "173"}, {"act": "CRPC_1973", "sec": "154"}]},
+    "proc_zero_fir": {"acts": [{"act": "BNSS_2023", "sec": "173"}, {"act": "CRPC_1973", "sec": "154"}]},
+    "proc_arrest_procedure": {"acts": [{"act": "BNSS_2023", "sec": "35"}, {"act": "CRPC_1973", "sec": "41"}]},
+    "proc_notice_appearance": {"acts": [{"act": "BNSS_2023", "sec": "35"}, {"act": "CRPC_1973", "sec": "41A"}]},
+    "proc_bail_regular": {"acts": [{"act": "BNSS_2023", "sec": "480"}, {"act": "BNSS_2023", "sec": "482"}, {"act": "CRPC_1973", "sec": "437"}, {"act": "CRPC_1973", "sec": "438"}]},
+    "proc_remand_custody": {"acts": [{"act": "BNSS_2023", "sec": "187"}, {"act": "CRPC_1973", "sec": "167"}]},
+    "proc_search_seizure": {"acts": [{"act": "BNSS_2023", "sec": "105"}, {"act": "CRPC_1973", "sec": "100"}]},
+    "proc_summons_warrant": {"acts": [{"act": "BNSS_2023", "sec": "63"}, {"act": "BNSS_2023", "sec": "72"}, {"act": "CRPC_1973", "sec": "61"}, {"act": "CRPC_1973", "sec": "70"}]},
+    "proc_chargesheet": {"acts": [{"act": "BNSS_2023", "sec": "193"}, {"act": "CRPC_1973", "sec": "173"}]},
+    "proc_witness_exam": {"acts": [{"act": "BNSS_2023", "sec": "180"}, {"act": "BNSS_2023", "sec": "183"}, {"act": "CRPC_1973", "sec": "161"}, {"act": "CRPC_1973", "sec": "164"}]},
+    "proc_missing_person": {"acts": [{"act": "BNSS_2023", "sec": "173"}, {"act": "BNS_2023", "sec": "137"}]},
+    "proc_victim_assistance": {"acts": [{"act": "BNSS_2023", "sec": "396"}, {"act": "CRPC_1973", "sec": "357A"}]},
+    "evid_cctv_footage": {"acts": [{"act": "BSA_2023", "sec": "63"}, {"act": "IEA_1872", "sec": "65B"}]},
+    "evid_electronic_record": {"acts": [{"act": "BSA_2023", "sec": "63"}, {"act": "IEA_1872", "sec": "65B"}]},
+    "evid_digital_comms": {"acts": [{"act": "BSA_2023", "sec": "63"}, {"act": "IEA_1872", "sec": "65B"}]},
+    "evid_dying_declaration": {"acts": [{"act": "BSA_2023", "sec": "26"}, {"act": "IEA_1872", "sec": "32"}]},
+    "evid_confession_admission": {"acts": [{"act": "BSA_2023", "sec": "23"}, {"act": "IEA_1872", "sec": "25"}, {"act": "IEA_1872", "sec": "27"}]},
+    "evid_forensic_expert": {"acts": [{"act": "BSA_2023", "sec": "39"}, {"act": "IEA_1872", "sec": "45"}]},
+    "evid_documentary": {"acts": [{"act": "BSA_2023", "sec": "57"}, {"act": "IEA_1872", "sec": "62"}]},
+    "evid_chain_of_custody": {"acts": [{"act": "BSA_2023", "sec": "63"}, {"act": "BNSS_2023", "sec": "105"}]}
+  }
+}

@@ -158,6 +158,9 @@ class ElevatedSearchField extends StatefulWidget {
     this.onSubmitted,
     this.onClear,
     this.onTap,
+    this.onVoicePressed,
+    this.isListening = false,
+    this.voiceTooltip = 'Voice search',
     this.readOnly = false,
     this.autofocus = false,
   });
@@ -169,6 +172,9 @@ class ElevatedSearchField extends StatefulWidget {
   final ValueChanged<String>? onSubmitted;
   final VoidCallback? onClear;
   final VoidCallback? onTap;
+  final VoidCallback? onVoicePressed;
+  final bool isListening;
+  final String voiceTooltip;
   final bool readOnly;
   final bool autofocus;
 
@@ -224,13 +230,27 @@ class _ElevatedSearchFieldState extends State<ElevatedSearchField> {
           hintText: widget.hintText,
           hintStyle: theme.textTheme.bodyMedium?.copyWith(color: tokens.textMuted),
           prefixIcon: Icon(Icons.search_rounded, color: tokens.textMuted, size: 22),
-          suffixIcon: widget.controller.text.isNotEmpty && !widget.readOnly
-              ? IconButton(
+          suffixIcon: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (widget.controller.text.isNotEmpty && !widget.readOnly)
+                IconButton(
                   tooltip: widget.clearTooltip,
                   onPressed: widget.onClear,
                   icon: Icon(Icons.close_rounded, size: 20, color: tokens.textMuted),
-                )
-              : null,
+                ),
+              if (widget.onVoicePressed != null && !widget.readOnly)
+                IconButton(
+                  tooltip: widget.voiceTooltip,
+                  onPressed: widget.onVoicePressed,
+                  icon: Icon(
+                    widget.isListening ? Icons.mic_rounded : Icons.mic_none_rounded,
+                    size: 22,
+                    color: widget.isListening ? const Color(0xFFDC2626) : tokens.navy,
+                  ),
+                ),
+            ],
+          ),
           border: InputBorder.none,
           enabledBorder: InputBorder.none,
           focusedBorder: InputBorder.none,
@@ -527,6 +547,10 @@ class LegalDomainSelector extends ConsumerWidget {
     final theme = Theme.of(context);
     final dur = MotionKit.dur(context, const Duration(milliseconds: 220));
 
+    final visibleDomains = lang == AppLanguage.hi
+        ? const [LegalDomain.offences]
+        : LegalDomain.values;
+
     return Container(
       padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
@@ -535,7 +559,7 @@ class LegalDomainSelector extends ConsumerWidget {
         border: Border.all(color: tokens.border),
       ),
       child: Row(
-        children: LegalDomain.values.map((item) {
+        children: visibleDomains.map((item) {
           final selected = item == domain;
           return Expanded(
             child: Semantics(

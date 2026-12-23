@@ -121,23 +121,97 @@ class _SectionDetailScreenState extends ConsumerState<SectionDetailScreen> {
                         ],
                         const SizedBox(height: AppSpacing.lg),
 
-                        // 2. IPC / BNS Mapping
-                        Text(
-                          AppStrings.get(lang, 'ipcBnsMappingTitle'),
-                          style: theme.textTheme.titleMedium,
-                        ),
-                        const SizedBox(height: AppSpacing.xs),
-                        if (_correspondences.isEmpty)
+                        // 1. Field Summary
+                        if (_section!.localizedExplanation(lang) != null) ...[
                           Card(
                             child: Padding(
                               padding: const EdgeInsets.all(AppSpacing.md),
-                              child: Text(
-                                AppStrings.get(lang, 'comparisonPendingMessage'),
-                                style: theme.textTheme.bodyMedium,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    AppStrings.get(lang, 'shortExplanation'),
+                                    style: theme.textTheme.labelLarge?.copyWith(
+                                      color: tokens.navy,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 6),
+                                  Text(
+                                    _section!.localizedExplanation(lang)!,
+                                    style: theme.textTheme.bodyMedium,
+                                  ),
+                                ],
                               ),
                             ),
-                          )
-                        else
+                          ),
+                          const SizedBox(height: AppSpacing.lg),
+                        ],
+
+                        // 2. Statutory Text (serif, 4px navy bar, never shortened)
+                        Text(
+                          AppStrings.get(lang, 'legalText'),
+                          style: theme.textTheme.titleMedium,
+                        ),
+                        const SizedBox(height: AppSpacing.xs),
+                        if (lang == AppLanguage.hi &&
+                            (_section!.hindiVerificationStatus == 'source_unavailable' ||
+                                _section!.legalTextHi == null ||
+                                _section!.legalTextHi!.trim().isEmpty)) ...[
+                          NoticeBanner(
+                            tone: NoticeTone.green,
+                            message: AppStrings.get(lang, 'hindiTextUnavailableNotice'),
+                          ),
+                          const SizedBox(height: AppSpacing.xs),
+                        ],
+                        Container(
+                          decoration: BoxDecoration(
+                            color: tokens.surface,
+                            borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                            border: Border.all(color: tokens.border),
+                          ),
+                          clipBehavior: Clip.antiAlias,
+                          child: Container(
+                            decoration: BoxDecoration(
+                              border: Border(left: BorderSide(color: tokens.navy, width: 4)),
+                            ),
+                            padding: const EdgeInsets.all(AppSpacing.md),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                SelectableText(
+                                  _section!.localizedText(lang),
+                                  style: theme.textTheme.bodyLarge,
+                                ),
+                                if (_subsections.isNotEmpty) ...[
+                                  const SizedBox(height: AppSpacing.md),
+                                  Text(
+                                    AppStrings.subsectionsTitle(lang, _subsections.length),
+                                    style: theme.textTheme.labelLarge?.copyWith(
+                                      color: tokens.navy,
+                                    ),
+                                  ),
+                                  const SizedBox(height: AppSpacing.xs),
+                                  ..._subsections.map((sub) => Padding(
+                                        padding: const EdgeInsets.only(bottom: 6),
+                                        child: Text(
+                                          '${sub.subsectionLabel} ${sub.subsectionTextEn}',
+                                          style: theme.textTheme.bodyLarge?.copyWith(fontSize: 15),
+                                        ),
+                                      )),
+                                ],
+                              ],
+                            ),
+                          ),
+                        ),
+
+                        // 3. Dynamic Act Mapping (IPC–BNS / CrPC–BNSS / IEA–BSA)
+                        if (_correspondences.isNotEmpty) ...[
+                          const SizedBox(height: AppSpacing.lg),
+                          Text(
+                            _mappingTitleForAct(_section!.actCode),
+                            style: theme.textTheme.titleMedium,
+                          ),
+                          const SizedBox(height: AppSpacing.xs),
                           ..._correspondences.map((corr) {
                             final isSource = corr.sourceSectionId == _section!.id;
                             final counterpart =
@@ -206,90 +280,7 @@ class _SectionDetailScreenState extends ConsumerState<SectionDetailScreen> {
                               ),
                             );
                           }),
-
-                        if (_section!.localizedExplanation(lang) != null) ...[
-                          const SizedBox(height: AppSpacing.md),
-                          Card(
-                            child: Padding(
-                              padding: const EdgeInsets.all(AppSpacing.md),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    AppStrings.get(lang, 'shortExplanation'),
-                                    style: theme.textTheme.labelLarge?.copyWith(
-                                      color: tokens.navy,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 6),
-                                  Text(
-                                    _section!.localizedExplanation(lang)!,
-                                    style: theme.textTheme.bodyMedium,
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
                         ],
-
-                        const SizedBox(height: AppSpacing.lg),
-
-                        // 3. Statutory Text (serif, 4px navy bar, never shortened)
-                        Text(
-                          AppStrings.get(lang, 'legalText'),
-                          style: theme.textTheme.titleMedium,
-                        ),
-                        const SizedBox(height: AppSpacing.xs),
-                        if (lang == AppLanguage.hi &&
-                            (_section!.hindiVerificationStatus == 'source_unavailable' ||
-                                _section!.legalTextHi == null ||
-                                _section!.legalTextHi!.trim().isEmpty)) ...[
-                          NoticeBanner(
-                            tone: NoticeTone.green,
-                            message: AppStrings.get(lang, 'hindiTextUnavailableNotice'),
-                          ),
-                          const SizedBox(height: AppSpacing.xs),
-                        ],
-                        Container(
-                          decoration: BoxDecoration(
-                            color: tokens.surface,
-                            borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-                            border: Border.all(color: tokens.border),
-                          ),
-                          clipBehavior: Clip.antiAlias,
-                          child: Container(
-                            decoration: BoxDecoration(
-                              border: Border(left: BorderSide(color: tokens.navy, width: 4)),
-                            ),
-                            padding: const EdgeInsets.all(AppSpacing.md),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              SelectableText(
-                                _section!.localizedText(lang),
-                                style: theme.textTheme.bodyLarge,
-                              ),
-                              if (_subsections.isNotEmpty) ...[
-                                const SizedBox(height: AppSpacing.md),
-                                Text(
-                                  AppStrings.subsectionsTitle(lang, _subsections.length),
-                                  style: theme.textTheme.labelLarge?.copyWith(
-                                    color: tokens.navy,
-                                  ),
-                                ),
-                                const SizedBox(height: AppSpacing.xs),
-                                ..._subsections.map((sub) => Padding(
-                                      padding: const EdgeInsets.only(bottom: 6),
-                                      child: Text(
-                                        '${sub.subsectionLabel} ${sub.subsectionTextEn}',
-                                        style: theme.textTheme.bodyLarge?.copyWith(fontSize: 15),
-                                      ),
-                                    )),
-                              ],
-                            ],
-                          ),
-                          ),
-                        ),
 
                         // 4. Separately Labelled Classification Card
                         if (_section!.punishmentSummary != null ||
@@ -392,6 +383,19 @@ class _MetaChip extends StatelessWidget {
         style: Theme.of(context).textTheme.labelSmall?.copyWith(color: fg),
       ),
     );
+  }
+}
+
+String _mappingTitleForAct(String actCode) {
+  switch (actCode) {
+    case 'CRPC_1973':
+    case 'BNSS_2023':
+      return 'CrPC–BNSS Mapping';
+    case 'IEA_1872':
+    case 'BSA_2023':
+      return 'IEA–BSA Mapping';
+    default:
+      return 'IPC–BNS Mapping';
   }
 }
 

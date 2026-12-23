@@ -1,4 +1,5 @@
 import '../../core/l10n/app_strings.dart';
+import '../repositories/ipc_hindi_preview_repository.dart';
 
 enum VerificationStatus {
   verified,
@@ -142,6 +143,14 @@ class LegalSection {
   }
 
   String localizedTitle(AppLanguage lang) {
+    if (lang == AppLanguage.hi &&
+        actCode == 'IPC_1860' &&
+        IpcHindiPreviewRepository.isEnabled) {
+      final preview = IpcHindiPreviewRepository.getBySectionId(id);
+      if (preview != null && preview.titleHi.isNotEmpty) {
+        return preview.titleHi;
+      }
+    }
     if (lang == AppLanguage.hi && sectionTitleHi != null && sectionTitleHi!.isNotEmpty) {
       return _cleanHtmlEntities(sectionTitleHi!);
     }
@@ -149,6 +158,17 @@ class LegalSection {
   }
 
   String localizedText(AppLanguage lang) {
+    if (lang == AppLanguage.hi &&
+        actCode == 'IPC_1860' &&
+        IpcHindiPreviewRepository.isEnabled) {
+      final preview = IpcHindiPreviewRepository.getBySectionId(id);
+      if (preview != null) {
+        if (preview.hasHindiText) {
+          return preview.legalTextHi;
+        }
+        return '[अंग्रेजी मूल पाठ — आधिकारिक हिंदी पाठ लंबित]\n\n${_cleanHtmlEntities(legalTextEn)}';
+      }
+    }
     if (lang == AppLanguage.hi &&
         hindiVerificationStatus != 'source_unavailable' &&
         legalTextHi != null &&
@@ -167,6 +187,14 @@ class LegalSection {
   }
 
   String? localizedChapterTitle(AppLanguage lang) {
+    if (lang == AppLanguage.hi &&
+        actCode == 'IPC_1860' &&
+        IpcHindiPreviewRepository.isEnabled) {
+      final preview = IpcHindiPreviewRepository.getBySectionId(id);
+      if (preview != null && preview.chapterTitleHi.isNotEmpty) {
+        return preview.chapterTitleHi;
+      }
+    }
     if (lang == AppLanguage.hi && chapterTitleHi != null && chapterTitleHi!.isNotEmpty) {
       return chapterTitleHi;
     }

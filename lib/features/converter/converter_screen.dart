@@ -25,11 +25,14 @@ class ConverterScreen extends ConsumerStatefulWidget {
 }
 
 class _ConverterScreenState extends ConsumerState<ConverterScreen> {
-  static const int _pageSize = 50;
+  static const int _pageSize = 20;
 
   final TextEditingController _controller = TextEditingController();
+  final TextEditingController _leftController = TextEditingController();
+  final TextEditingController _rightController = TextEditingController();
   final ScrollController _scrollController = ScrollController();
   final Debouncer _debouncer = Debouncer(milliseconds: 160);
+  bool _isUpdatingFields = false;
 
   String? _selectedChapter;
   MappingType? _selectedMappingType;
@@ -52,6 +55,8 @@ class _ConverterScreenState extends ConsumerState<ConverterScreen> {
   @override
   void dispose() {
     _controller.dispose();
+    _leftController.dispose();
+    _rightController.dispose();
     _scrollController.dispose();
     _debouncer.dispose();
     super.dispose();
@@ -266,6 +271,20 @@ class _ConverterScreenState extends ConsumerState<ConverterScreen> {
     final actFilter = ref.watch(converterActFilterProvider);
     final datasetInfo = ref.watch(datasetInfoProvider).valueOrNull;
 
+    ref.listen<LegalDomain>(lawDomainProvider, (prev, next) {
+      if (prev != next) {
+        _isUpdatingFields = true;
+        _leftController.clear();
+        _rightController.clear();
+        _controller.clear();
+        _isUpdatingFields = false;
+        _selectedChapter = null;
+        ref.read(converterActFilterProvider.notifier).state = next.oldActCode;
+        _loadChapters(next.oldActCode);
+        _loadSections('', actFilter: next.oldActCode, reset: true);
+      }
+    });
+
     ref.listen<String>(converterActFilterProvider, (prev, next) {
       if (prev != next) {
         _selectedChapter = null;
@@ -273,13 +292,6 @@ class _ConverterScreenState extends ConsumerState<ConverterScreen> {
         _loadSections(_controller.text, actFilter: next, reset: true);
       }
     });
-
-    final oldLabel = domain == LegalDomain.offences && datasetInfo != null && datasetInfo.ipcCount > 0
-        ? '${domain.oldShort} → ${domain.newShort} (${datasetInfo.ipcCount})'
-        : '${domain.oldShort} → ${domain.newShort}';
-    final newLabel = domain == LegalDomain.offences && datasetInfo != null && datasetInfo.bnsNumberedCount > 0
-        ? '${domain.newShort} → ${domain.oldShort} (${datasetInfo.bnsNumberedCount})'
-        : '${domain.newShort} → ${domain.oldShort}';
 
     // Ensure no hidden filters restrict search results when Filters UI is hidden.
     _selectedChapter = null;
@@ -334,29 +346,67 @@ class _ConverterScreenState extends ConsumerState<ConverterScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const LegalDomainSelector(),
-                        const SizedBox(height: AppSpacing.xs),
-                        ElevatedSearchField(
-                          controller: _controller,
-                          hintText: domain.searchHint(lang),
-                          clearTooltip: AppStrings.get(lang, 'clearSearch'),
-                          onChanged: (val) => _debouncer.run(
-                            () => _loadSections(val, actFilter: actFilter, reset: true),
-                          ),
-                          onClear: () {
-                            _controller.clear();
-                            _loadSections('', actFilter: actFilter, reset: true);
-                          },
-                        ),
-                        const SizedBox(height: AppSpacing.xs),
-                        SegmentedControlBar<String>(
-                          options: [
-                            FilterOption(value: domain.oldActCode, label: oldLabel),
-                            FilterOption(value: domain.newActCode, label: newLabel),
+                        const SizedBox(height: 6),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Expanded(
+                              child: _DualConverterBox(
+                                actTitle: domain.oldShort,
+                                controller: _leftController,
+                                onChanged: (val) {
+                                  if (_isUpdatingFields) return;
+                                  _isUpdatingFields = true;
+                                  _rightController.clear();
+                                  _controller.text = val;
+                                  _isUpdatingFields = false;
+                                  if (ref.read(converterActFilterProvider) != domain.oldActCode) {
+                                    ref.read(converterActFilterProvider.notifier).state =
+                                        domain.oldActCode;
+                                  }
+                                  _debouncer.run(
+                                    () => _loadSections(
+                                      val,
+                                      actFilter: domain.oldActCode,
+                                      reset: true,
+                                    ),
+                                  );
+                                },
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 6),
+                              child: Icon(
+                                Icons.swap_horiz_rounded,
+                                color: tokens.navy,
+                                size: 20,
+                              ),
+                            ),
+                            Expanded(
+                              child: _DualConverterBox(
+                                actTitle: domain.newShort,
+                                controller: _rightController,
+                                onChanged: (val) {
+                                  if (_isUpdatingFields) return;
+                                  _isUpdatingFields = true;
+                                  _leftController.clear();
+                                  _controller.text = val;
+                                  _isUpdatingFields = false;
+                                  if (ref.read(converterActFilterProvider) != domain.newActCode) {
+                                    ref.read(converterActFilterProvider.notifier).state =
+                                        domain.newActCode;
+                                  }
+                                  _debouncer.run(
+                                    () => _loadSections(
+                                      val,
+                                      actFilter: domain.newActCode,
+                                      reset: true,
+                                    ),
+                                  );
+                                },
+                              ),
+                            ),
                           ],
-                          selected: actFilter,
-                          onSelected: (val) {
-                            ref.read(converterActFilterProvider.notifier).state = val;
-                          },
                         ),
                       ],
                     ),
@@ -449,6 +499,63 @@ class _ConverterScreenState extends ConsumerState<ConverterScreen> {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _DualConverterBox extends StatelessWidget {
+  const _DualConverterBox({
+    required this.actTitle,
+    required this.controller,
+    required this.onChanged,
+  });
+
+  final String actTitle;
+  final TextEditingController controller;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          actTitle,
+          style: theme.textTheme.labelLarge?.copyWith(
+            color: tokens.navy,
+            fontWeight: FontWeight.w700,
+            fontSize: 13,
+          ),
+        ),
+        const SizedBox(height: 4),
+        TextField(
+          controller: controller,
+          onChanged: onChanged,
+          textInputAction: TextInputAction.search,
+          style: theme.textTheme.bodyMedium?.copyWith(fontSize: 14),
+          decoration: InputDecoration(
+            hintText: 'Section No.',
+            hintStyle: theme.textTheme.bodyMedium?.copyWith(
+              color: tokens.textMuted,
+              fontSize: 13,
+            ),
+            filled: true,
+            fillColor: tokens.surface,
+            isDense: true,
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 10,
+              vertical: 10,
+            ),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
+              borderSide: BorderSide(color: tokens.border),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

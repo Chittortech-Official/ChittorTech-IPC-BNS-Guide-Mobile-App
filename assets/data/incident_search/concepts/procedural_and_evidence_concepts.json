@@ -1,0 +1,27 @@
+{
+  "version": "2026.12.22-phase2a-pilot",
+  "activation_status": "staged_pending_legal_review",
+  "concepts": [
+    {"concept_id": "proc_fir_registration", "domain": "procedure", "title_en": "FIR & Complaint Registration", "verification_status": "pending_legal_review"},
+    {"concept_id": "proc_zero_fir", "domain": "procedure", "title_en": "Zero FIR & Jurisdiction Transfer", "verification_status": "pending_legal_review"},
+    {"concept_id": "proc_arrest_procedure", "domain": "procedure", "title_en": "Arrest Without Warrant & Safeguards", "verification_status": "pending_legal_review"},
+    {"concept_id": "proc_notice_appearance", "domain": "procedure", "title_en": "Notice of Appearance (BNSS 35 / CrPC 41A)", "verification_status": "pending_legal_review"},
+    {"concept_id": "proc_bail_regular", "domain": "procedure", "title_en": "Regular & Anticipatory Bail", "verification_status": "pending_legal_review"},
+    {"concept_id": "proc_remand_custody", "domain": "procedure", "title_en": "Police & Judicial Custody Remand", "verification_status": "pending_legal_review"},
+    {"concept_id": "proc_search_seizure", "domain": "procedure", "title_en": "Search, Seizure & Panchnama", "verification_status": "pending_legal_review"},
+    {"concept_id": "proc_summons_warrant", "domain": "procedure", "title_en": "Summons & Arrest Warrants", "verification_status": "pending_legal_review"},
+    {"concept_id": "proc_chargesheet", "domain": "procedure", "title_en": "Charge Sheet & Final Report", "verification_status": "pending_legal_review"},
+    {"concept_id": "proc_witness_exam", "domain": "procedure", "title_en": "Witness Examination & Statements", "verification_status": "pending_legal_review"},
+    {"concept_id": "proc_missing_person", "domain": "procedure", "title_en": "Missing Person Report & Tracing", "verification_status": "pending_legal_review"},
+    {"concept_id": "proc_victim_assistance", "domain": "procedure", "title_en": "Victim Compensation & Medical Examination", "verification_status": "pending_legal_review"},
+    {"concept_id": "evid_cctv_footage", "domain": "evidence", "title_en": "CCTV & Video Surveillance Footage", "verification_status": "pending_legal_review"},
+    {"concept_id": "evid_electronic_record", "domain": "evidence", "title_en": "Electronic Records & Admissibility (BSA 63 / IEA 65B)", "verification_status": "pending_legal_review"},
+    {"concept_id": "evid_digital_comms", "domain": "evidence", "title_en": "Call Detail Records, WhatsApp & Email", "verification_status": "pending_legal_review"},
+    {"concept_id": "evid_dying_declaration", "domain": "evidence", "title_en": "Dying Declaration", "verification_status": "pending_legal_review"},
+    {"concept_id": "evid_confession_admission", "domain": "evidence", "title_en": "Confessions & Police Custody Statements", "verification_status": "pending_legal_review"},
+    {"concept_id": "evid_forensic_expert", "domain": "evidence", "title_en": "Forensic & Expert Opinion", "verification_status": "pending_legal_review"},
+    {"concept_id": "evid_documentary", "domain": "evidence", "title_en": "Primary & Secondary Documentary Evidence", "verification_status": "pending_legal_review"},
+    {"concept_id": "evid_chain_of_custody", "domain": "evidence", "title_en": "Chain of Custody & Hash Integrity", "verification_status": "pending_legal_review"}
+  ]
+}
+

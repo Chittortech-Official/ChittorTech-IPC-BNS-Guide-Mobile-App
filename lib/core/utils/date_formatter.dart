@@ -1,9 +1,9 @@
-/// Centralized calendar date formatting utility (DD/MM/YYYY) without timezone-induced day shifts.
+/// Centralized calendar date formatting utility (DD-MM-YYYY) without timezone-induced day shifts.
 class DateFormatter {
   DateFormatter._();
 
   static final RegExp _isoDatePrefix = RegExp(r'^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T\s].*)?$');
-  static final RegExp _dmyPattern = RegExp(r'^(\d{1,2})/(\d{1,2})/(\d{4})$');
+  static final RegExp _dmyPattern = RegExp(r'^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$');
   static final RegExp _monthNamePattern = RegExp(
     r'^([A-Za-z]{3,9})\s+(\d{1,2}),\s*(\d{4})$',
   );
@@ -36,7 +36,7 @@ class DateFormatter {
       final month = isoMatch.group(2)!.padLeft(2, '0');
       final day = isoMatch.group(3)!.padLeft(2, '0');
       if (_isValidCalendarParts(int.parse(year), int.parse(month), int.parse(day))) {
-        return '$day/$month/$year';
+        return '$day-$month-$year';
       }
       return trimmed;
     }
@@ -47,7 +47,7 @@ class DateFormatter {
       final month = dmyMatch.group(2)!.padLeft(2, '0');
       final year = dmyMatch.group(3)!;
       if (_isValidCalendarParts(int.parse(year), int.parse(month), int.parse(day))) {
-        return '$day/$month/$year';
+        return '$day-$month-$year';
       }
       return trimmed;
     }
@@ -59,7 +59,7 @@ class DateFormatter {
       final yearNum = int.tryParse(monthMatch.group(3)!);
       if (monthNum != null && dayNum != null && yearNum != null &&
           _isValidCalendarParts(yearNum, monthNum, dayNum)) {
-        return '${dayNum.toString().padLeft(2, '0')}/${monthNum.toString().padLeft(2, '0')}/$yearNum';
+        return '${dayNum.toString().padLeft(2, '0')}-${monthNum.toString().padLeft(2, '0')}-$yearNum';
       }
     }
 

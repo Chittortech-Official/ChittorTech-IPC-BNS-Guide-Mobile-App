@@ -33,24 +33,25 @@ class AppShellScaffold extends ConsumerWidget {
     final clampedScaler = MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3);
 
     final isDark = theme.brightness == Brightness.dark;
+    final activeAccent = isDark ? const Color(0xFFFBBF24) : tokens.navy;
     final tabs = [
+      _NavTabSpec(
+        label: 'Incident',
+        icon: Icons.manage_search_outlined,
+        selectedIcon: Icons.manage_search_rounded,
+        accent: activeAccent,
+      ),
       _NavTabSpec(
         label: AppStrings.get(lang, 'navConverter'),
         icon: Icons.swap_horiz_rounded,
         selectedIcon: Icons.swap_horiz_rounded,
-        accent: isDark ? const Color(0xFF4ADE80) : const Color(0xFF15803D),
+        accent: activeAccent,
       ),
       _NavTabSpec(
         label: AppStrings.get(lang, 'navChanges'),
         icon: Icons.balance_outlined,
         selectedIcon: Icons.balance_rounded,
-        accent: isDark ? const Color(0xFFF87171) : const Color(0xFFDC2626),
-      ),
-      _NavTabSpec(
-        label: AppStrings.get(lang, 'navSituations'),
-        icon: Icons.explore_outlined,
-        selectedIcon: Icons.explore_rounded,
-        accent: isDark ? const Color(0xFF60A5FA) : const Color(0xFF2563EB),
+        accent: activeAccent,
       ),
     ];
 
@@ -94,7 +95,7 @@ class AppShellScaffold extends ConsumerWidget {
                   final isSelected = currentIdx == index;
                   final fg = isSelected
                       ? tab.accent
-                      : tab.accent.withValues(alpha: isDark ? 0.75 : 0.72);
+                      : const Color(0xFF64748B);
 
                   return Expanded(
                     child: Semantics(
@@ -198,6 +199,12 @@ class _ChittorTechDrawer extends StatelessWidget {
         subtitle: AppStrings.get(lang, 'howToUseSubtitle'),
         selected: false,
         onTap: () => onOpenRoute('/user-guide'),
+      ),
+      _DrawerMenuItem(
+        icon: Icons.workspace_premium_outlined,
+        label: 'समर्पण एवं आभार',
+        selected: false,
+        onTap: () => onOpenRoute('/guidance-acknowledgements'),
       ),
       _DrawerMenuItem(
         icon: Icons.settings_outlined,
