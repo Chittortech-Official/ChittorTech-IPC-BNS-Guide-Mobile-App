@@ -82,3 +82,6 @@ Future<void> setAppThemeMode(WidgetRef ref, ThemeMode mode) async {
   ref.read(themeModeProvider.notifier).state = mode;
   await ref.read(preferencesRepositoryProvider).setThemeMode(mode);
 }
+
+final converterPrefillProvider =
+    StateProvider<({String actCode, String sectionNumber})?>((ref) => null);

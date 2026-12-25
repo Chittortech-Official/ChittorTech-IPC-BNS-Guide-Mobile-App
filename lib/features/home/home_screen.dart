@@ -285,19 +285,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             fontWeight: FontWeight.w700,
           ),
         ),
-        actions: [
-          SizedBox(
-            width: 56,
-            child: Center(
-              child: ExcludeSemantics(
-                child: Icon(
-                  Icons.balance_outlined,
-                  color: tokens.gold,
-                  size: 22,
-                ),
-              ),
-            ),
-          ),
+        actions: const [
+          LanguageSwitcherAction(),
         ],
       ),
       body: Center(

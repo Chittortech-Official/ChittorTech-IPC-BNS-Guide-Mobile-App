@@ -54,6 +54,12 @@ class AppShellScaffold extends ConsumerWidget {
         selectedIcon: Icons.balance_rounded,
         accent: activeAccent,
       ),
+      _NavTabSpec(
+        label: lang == AppLanguage.hi ? 'सहेजी गई' : 'Saved',
+        icon: Icons.bookmark_border_rounded,
+        selectedIcon: Icons.bookmark_rounded,
+        accent: activeAccent,
+      ),
     ];
 
     final currentIdx = navigationShell.currentIndex.clamp(0, tabs.length - 1);

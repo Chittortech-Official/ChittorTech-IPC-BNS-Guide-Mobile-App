@@ -7,6 +7,7 @@ import '../../features/converter/converter_screen.dart';
 import '../../features/converter/section_detail_screen.dart';
 import '../../features/feedback/feedback_screen.dart';
 import '../../features/home/home_screen.dart';
+import '../../features/saved/saved_screen.dart';
 import '../../features/settings/settings_screen.dart';
 import '../../features/user_guide/user_guide_screen.dart';
 import '../../shared/widgets/app_shell_scaffold.dart';
@@ -40,6 +41,14 @@ final appRouter = GoRouter(
             GoRoute(
               path: '/notable-changes',
               builder: (context, state) => const NotableChangesScreen(),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/saved',
+              builder: (context, state) => const SavedScreen(),
             ),
           ],
         ),

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:share_plus/share_plus.dart';
 import '../../core/l10n/app_strings.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_tokens.dart';
@@ -148,9 +150,38 @@ class _SectionDetailScreenState extends ConsumerState<SectionDetailScreen> {
                         ],
 
                         // 2. Statutory Text (serif, 4px navy bar, never shortened)
-                        Text(
-                          AppStrings.get(lang, 'legalText'),
-                          style: theme.textTheme.titleMedium,
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                AppStrings.get(lang, 'legalText'),
+                                style: theme.textTheme.titleMedium,
+                              ),
+                            ),
+                            IconButton(
+                              key: const Key('copy_statutory_text_button'),
+                              icon: const Icon(Icons.copy_rounded, size: 20),
+                              tooltip: lang == AppLanguage.hi ? 'कॉपी करें' : 'Copy',
+                              visualDensity: VisualDensity.compact,
+                              onPressed: () => _copyStatutoryText(
+                                context,
+                                _section!,
+                                _correspondences,
+                                lang,
+                              ),
+                            ),
+                            IconButton(
+                              key: const Key('share_statutory_text_button'),
+                              icon: const Icon(Icons.share_rounded, size: 20),
+                              tooltip: lang == AppLanguage.hi ? 'शेयर करें' : 'Share',
+                              visualDensity: VisualDensity.compact,
+                              onPressed: () => _shareStatutoryText(
+                                _section!,
+                                _correspondences,
+                                lang,
+                              ),
+                            ),
+                          ],
                         ),
                         const SizedBox(height: AppSpacing.xs),
                         if (lang == AppLanguage.hi &&
@@ -384,6 +415,117 @@ class _MetaChip extends StatelessWidget {
       ),
     );
   }
+}
+
+Future<void> _copyStatutoryText(
+  BuildContext context,
+  LegalSection section,
+  List<SectionCorrespondence> correspondences,
+  AppLanguage lang,
+) async {
+  final text = _buildShareableProvisionText(section, correspondences, lang);
+  await Clipboard.setData(ClipboardData(text: text));
+  if (!context.mounted) return;
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(
+      content: Text(
+        lang == AppLanguage.hi
+            ? 'कानूनी पाठ क्लिपबोर्ड पर कॉपी हो गया।'
+            : 'Statutory text copied to clipboard.',
+      ),
+      duration: const Duration(seconds: 2),
+    ),
+  );
+}
+
+Future<void> _shareStatutoryText(
+  LegalSection section,
+  List<SectionCorrespondence> correspondences,
+  AppLanguage lang,
+) async {
+  final text = _buildShareableProvisionText(section, correspondences, lang);
+  await SharePlus.instance.share(
+    ShareParams(
+      text: text,
+      subject: '${section.actCode} Section ${section.sectionNumber}',
+    ),
+  );
+}
+
+String _buildShareableProvisionText(
+  LegalSection section,
+  List<SectionCorrespondence> correspondences,
+  AppLanguage lang,
+) {
+  final actName = switch (section.actCode) {
+    'IPC_1860' => 'Indian Penal Code, 1860',
+    'BNS_2023' => 'Bharatiya Nyaya Sanhita, 2023',
+    'CRPC_1973' => 'Code of Criminal Procedure, 1973',
+    'BNSS_2023' => 'Bharatiya Nagarik Suraksha Sanhita, 2023',
+    'IEA_1872' => 'Indian Evidence Act, 1872',
+    'BSA_2023' => 'Bharatiya Sakshya Adhiniyam, 2023',
+    _ => section.actCode,
+  };
+
+  final title = section.localizedTitle(lang).trim();
+  final legalText = (lang == AppLanguage.hi &&
+          section.legalTextHi != null &&
+          section.legalTextHi!.trim().isNotEmpty)
+      ? section.legalTextHi!.trim()
+      : section.legalTextEn.trim();
+  final sectionHeading = lang == AppLanguage.hi
+      ? 'धारा ${section.sectionNumber}${title.isNotEmpty ? ' — $title' : ''}'
+      : 'Section ${section.sectionNumber}${title.isNotEmpty ? ' — $title' : ''}';
+
+  final buffer = StringBuffer()
+    ..writeln(lang == AppLanguage.hi ? 'साझा किया गया कानूनी प्रावधान' : 'Shared Legal Provision')
+    ..writeln(actName)
+    ..writeln()
+    ..writeln(sectionHeading)
+    ..writeln()
+    ..writeln(legalText);
+
+  if (correspondences.isNotEmpty) {
+    buffer.writeln();
+    buffer.writeln(_mappingTitleForAct(section.actCode, lang));
+    for (final c in correspondences) {
+      final target = c.targetSection ?? c.sourceSection;
+      if (target != null) {
+        buffer.writeln(
+          '• ${target.actCode} Section ${target.sectionNumber}: ${target.localizedTitle(lang)}',
+        );
+      }
+    }
+  }
+
+  final classificationParts = <String>[];
+  if (section.cognizable != null && section.cognizable!.trim().isNotEmpty) {
+    classificationParts.add(section.cognizable!.trim());
+  }
+  if (section.bailable != null && section.bailable!.trim().isNotEmpty) {
+    classificationParts.add(section.bailable!.trim());
+  }
+  if (section.punishmentSummary != null && section.punishmentSummary!.trim().isNotEmpty) {
+    classificationParts.add(section.punishmentSummary!.trim());
+  }
+  if (classificationParts.isNotEmpty) {
+    buffer
+      ..writeln()
+      ..writeln(
+        '${lang == AppLanguage.hi ? 'वर्गीकरण' : 'Classification'}: ${classificationParts.join(' | ')}',
+      );
+  }
+
+  final sourceText = section.sourceUrl.trim().isNotEmpty
+      ? section.sourceUrl.trim()
+      : 'Official statutory reference';
+  buffer
+    ..writeln()
+    ..writeln('Source: $sourceText')
+    ..writeln()
+    ..write('Shared via ChittorTech IPC-BNS Guide');
+
+  return buffer.toString();
 }
 
 String _mappingTitleForAct(String actCode, AppLanguage lang) {

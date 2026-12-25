@@ -6,6 +6,7 @@ import '../../core/theme/app_tokens.dart';
 import '../../data/models/legal_section.dart';
 import '../../data/repositories/legal_repository.dart';
 import 'motion_kit.dart';
+import 'section_action_bar.dart';
 import 'premium_ui_components.dart';
 import 'status_badges.dart';
 
@@ -194,13 +195,11 @@ class _SectionMappingCardState extends State<SectionMappingCard> {
                                       child: Text(AppStrings.get(widget.lang, 'openSection')),
                                     ),
                                   ),
-                                  if (widget.onCompare != null && primaryCorr != null)
-                                    PressScale(
-                                      child: OutlinedButton(
-                                        onPressed: widget.onCompare,
-                                        child: Text(AppStrings.get(widget.lang, 'compareBtn')),
-                                      ),
-                                    ),
+                                  SaveSectionButton(
+                                    sectionId: sec.id,
+                                    actCode: sec.actCode,
+                                    sectionNumber: sec.sectionNumber,
+                                  ),
                                 ],
                               ),
                             ],
