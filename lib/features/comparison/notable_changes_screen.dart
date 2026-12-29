@@ -122,7 +122,7 @@ class _NotableChangesScreenState extends ConsumerState<NotableChangesScreen> {
         titleSpacing: 4,
         centerTitle: false,
         leading: IconButton(
-          tooltip: 'Menu',
+          tooltip: AppStrings.get(lang, 'menuTooltip'),
           constraints: const BoxConstraints(
             minWidth: AppSpacing.minTouchTarget,
             minHeight: AppSpacing.minTouchTarget,
@@ -215,13 +215,13 @@ class _NotableChangesScreenState extends ConsumerState<NotableChangesScreen> {
                                     itemBuilder: (context, index) {
                                       if (index == filtered.length) {
                                         if (_loadingMore) {
-                                          return const Padding(
-                                            padding: EdgeInsets.symmetric(vertical: AppSpacing.md),
+                                          return Padding(
+                                            padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
                                             child: Column(
                                               children: [
-                                                CircularProgressIndicator.adaptive(),
-                                                SizedBox(height: 8),
-                                                Text('Loading more records...'),
+                                                const CircularProgressIndicator.adaptive(),
+                                                const SizedBox(height: 8),
+                                                Text(AppStrings.get(lang, 'loadingMoreRecords')),
                                               ],
                                             ),
                                           );
@@ -231,7 +231,7 @@ class _NotableChangesScreenState extends ConsumerState<NotableChangesScreen> {
                                             padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
                                             child: Center(
                                               child: Text(
-                                                'Scroll to load more',
+                                                AppStrings.get(lang, 'scrollToLoadMore'),
                                                 style: theme.textTheme.bodySmall?.copyWith(
                                                   color: tokens.textMuted,
                                                 ),
@@ -243,7 +243,7 @@ class _NotableChangesScreenState extends ConsumerState<NotableChangesScreen> {
                                           padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
                                           child: Center(
                                             child: Text(
-                                              'All records loaded',
+                                              AppStrings.get(lang, 'allRecordsLoaded'),
                                               style: theme.textTheme.bodySmall?.copyWith(
                                                 color: tokens.textMuted,
                                               ),

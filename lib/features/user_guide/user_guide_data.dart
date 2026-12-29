@@ -422,8 +422,8 @@ class UserGuideContent {
             hi: 'सत्यापन योग्यता और स्रोत पारदर्शिता',
           ),
           summary: LocalizedText(
-            en: 'The app distinguishes official statutory texts from AI-assisted Hindi translations and pending verifications.',
-            hi: 'ऐप आधिकारिक वैधानिक पाठ को AI-सहायता प्राप्त हिंदी अनुवाद और लंबित सत्यापन से स्पष्ट रूप से अलग रखता है।',
+            en: 'The app distinguishes official statutory texts from AI-assisted Hindi translations.',
+            hi: 'ऐप आधिकारिक वैधानिक पाठ को AI-सहायता प्राप्त हिंदी अनुवाद से स्पष्ट रूप से अलग रखता है।',
           ),
           steps: [
             LocalizedText(

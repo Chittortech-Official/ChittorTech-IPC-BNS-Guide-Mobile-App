@@ -1,8 +1,8 @@
-/// Application-wide constants for ChittorTech IPC BNS Guide (Phase 1).
+/// Application-wide constants for NyayaSetu by ChittorTech.
 class AppConstants {
   AppConstants._();
 
-  static const String appName = 'ChittorTech IPC BNS Guide';
+  static const String appName = 'NyayaSetu by ChittorTech';
   static const String developerName = 'ChittorTech';
   static const String appVersion = '1.0.0';
   static const int minSchemaVersion = 1;

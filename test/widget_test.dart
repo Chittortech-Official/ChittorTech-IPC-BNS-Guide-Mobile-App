@@ -79,7 +79,7 @@ void main() {
     expect(find.byType(ConverterScreen), findsOneWidget);
   });
 
-  testWidgets('Unverified comparison explicitly shows "Comparison pending verification."',
+  testWidgets('ComparisonScreen displays comparison content directly without internal pending-verification banners',
       (tester) async {
     const corr = SectionCorrespondence(
       id: 'CORR_TEST',
@@ -108,7 +108,9 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Comparison pending verification.'), findsOneWidget);
+    expect(find.text('Comparison pending verification.'), findsNothing);
+    expect(find.text('तुलना सत्यापन लंबित है।'), findsNothing);
+    expect(find.text('Changes in Wording'), findsOneWidget);
   });
 
   testWidgets('Responsive layout renders without overflow on compact 320px screen',

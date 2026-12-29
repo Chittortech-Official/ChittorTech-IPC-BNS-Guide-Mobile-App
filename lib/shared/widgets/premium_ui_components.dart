@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/constants/legal_domain.dart';
+import '../../core/constants/app_constants.dart';
 import '../../core/l10n/app_strings.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_tokens.dart';
@@ -547,7 +548,7 @@ class LegalDomainSelector extends ConsumerWidget {
     final theme = Theme.of(context);
     final dur = MotionKit.dur(context, const Duration(milliseconds: 220));
 
-    final visibleDomains = lang == AppLanguage.hi
+    final visibleDomains = (lang == AppLanguage.hi && !AppConstants.useStagingDataset)
         ? const [LegalDomain.offences]
         : LegalDomain.values;
 

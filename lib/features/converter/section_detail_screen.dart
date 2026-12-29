@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
+import '../../core/constants/app_constants.dart';
 import '../../core/l10n/app_strings.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_tokens.dart';
@@ -213,7 +214,10 @@ class _SectionDetailScreenState extends ConsumerState<SectionDetailScreen> {
                                   _section!.localizedText(lang),
                                   style: theme.textTheme.bodyLarge,
                                 ),
-                                if (_subsections.isNotEmpty) ...[
+                                if (_subsections.isNotEmpty &&
+                                    (lang == AppLanguage.en ||
+                                        _section!.legalTextHi == null ||
+                                        _section!.legalTextHi!.trim().isEmpty)) ...[
                                   const SizedBox(height: AppSpacing.md),
                                   Text(
                                     AppStrings.subsectionsTitle(lang, _subsections.length),
@@ -333,7 +337,8 @@ class _SectionDetailScreenState extends ConsumerState<SectionDetailScreen> {
                                   if (_section!.punishmentSummary != null)
                                     _LabeledRow(
                                       label: AppStrings.get(lang, 'punishmentBnssLabel'),
-                                      value: _section!.punishmentSummary!,
+                                      value: _section!.localizedPunishment(lang) ??
+                                          _section!.punishmentSummary!,
                                     ),
                                   if (_section!.cognizable != null || _section!.bailable != null)
                                     _LabeledRow(
@@ -457,22 +462,9 @@ String _buildShareableProvisionText(
   List<SectionCorrespondence> correspondences,
   AppLanguage lang,
 ) {
-  final actName = switch (section.actCode) {
-    'IPC_1860' => 'Indian Penal Code, 1860',
-    'BNS_2023' => 'Bharatiya Nyaya Sanhita, 2023',
-    'CRPC_1973' => 'Code of Criminal Procedure, 1973',
-    'BNSS_2023' => 'Bharatiya Nagarik Suraksha Sanhita, 2023',
-    'IEA_1872' => 'Indian Evidence Act, 1872',
-    'BSA_2023' => 'Bharatiya Sakshya Adhiniyam, 2023',
-    _ => section.actCode,
-  };
-
+  final actName = section.localizedActName(lang);
   final title = section.localizedTitle(lang).trim();
-  final legalText = (lang == AppLanguage.hi &&
-          section.legalTextHi != null &&
-          section.legalTextHi!.trim().isNotEmpty)
-      ? section.legalTextHi!.trim()
-      : section.legalTextEn.trim();
+  final legalText = section.localizedText(lang).trim();
   final sectionHeading = lang == AppLanguage.hi
       ? 'धारा ${section.sectionNumber}${title.isNotEmpty ? ' — $title' : ''}'
       : 'Section ${section.sectionNumber}${title.isNotEmpty ? ' — $title' : ''}';
@@ -492,21 +484,24 @@ String _buildShareableProvisionText(
       final target = c.targetSection ?? c.sourceSection;
       if (target != null) {
         buffer.writeln(
-          '• ${target.actCode} Section ${target.sectionNumber}: ${target.localizedTitle(lang)}',
+          '• ${target.localizedCode(lang)}: ${target.localizedTitle(lang)}',
         );
       }
     }
   }
 
   final classificationParts = <String>[];
-  if (section.cognizable != null && section.cognizable!.trim().isNotEmpty) {
-    classificationParts.add(section.cognizable!.trim());
+  final cog = section.localizedCognizable(lang);
+  final bail = section.localizedBailable(lang);
+  final pun = section.localizedPunishment(lang);
+  if (cog != null && cog.trim().isNotEmpty) {
+    classificationParts.add(cog.trim());
   }
-  if (section.bailable != null && section.bailable!.trim().isNotEmpty) {
-    classificationParts.add(section.bailable!.trim());
+  if (bail != null && bail.trim().isNotEmpty) {
+    classificationParts.add(bail.trim());
   }
-  if (section.punishmentSummary != null && section.punishmentSummary!.trim().isNotEmpty) {
-    classificationParts.add(section.punishmentSummary!.trim());
+  if (pun != null && pun.trim().isNotEmpty) {
+    classificationParts.add(pun.trim());
   }
   if (classificationParts.isNotEmpty) {
     buffer
@@ -518,19 +513,23 @@ String _buildShareableProvisionText(
 
   final sourceText = section.sourceUrl.trim().isNotEmpty
       ? section.sourceUrl.trim()
-      : 'Official statutory reference';
+      : (lang == AppLanguage.hi ? 'आधिकारिक वैधानिक संदर्भ' : 'Official statutory reference');
   buffer
     ..writeln()
-    ..writeln('Source: $sourceText')
+    ..writeln('${lang == AppLanguage.hi ? 'स्रोत' : 'Source'}: $sourceText')
     ..writeln()
-    ..write('Shared via ChittorTech IPC-BNS Guide');
+    ..write(
+      lang == AppLanguage.hi
+          ? '${AppStrings.get(lang, 'appTitle')} के माध्यम से साझा किया गया'
+          : 'Shared via ${AppStrings.get(lang, 'appTitle')}',
+    );
 
   return buffer.toString();
 }
 
 String _mappingTitleForAct(String actCode, AppLanguage lang) {
   if (lang == AppLanguage.hi) {
-    if (actCode == 'CrPC_1973' || actCode == 'BNSS_2023') {
+    if (actCode == 'CRPC_1973' || actCode == 'BNSS_2023') {
       return 'CrPC–BNSS मिलान';
     }
     if (actCode == 'IEA_1872' || actCode == 'BSA_2023') {

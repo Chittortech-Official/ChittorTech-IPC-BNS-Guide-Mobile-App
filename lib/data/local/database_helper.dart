@@ -64,12 +64,20 @@ class DatabaseHelper {
 
   Future<void> _ensureBundledLegalDbCopied(String targetPath) async {
     final file = File(targetPath);
+    final hashFile = File('$targetPath.sha256');
     final data = await rootBundle.load(AppConstants.activeLegalDbAsset);
     final bytes = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
-    if (await file.exists() && await file.length() == bytes.length) return;
+    final assetDigest = sha256.convert(bytes).toString();
+    if (await file.exists() &&
+        await file.length() == bytes.length &&
+        await hashFile.exists() &&
+        (await hashFile.readAsString()).trim() == assetDigest) {
+      return;
+    }
 
     await file.parent.create(recursive: true);
     await file.writeAsBytes(bytes, flush: true);
+    await hashFile.writeAsString(assetDigest, flush: true);
   }
 
   Future<Database> _openUserLocalDb(String path) async {

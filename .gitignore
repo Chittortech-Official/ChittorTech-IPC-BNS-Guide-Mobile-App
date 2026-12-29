@@ -62,3 +62,13 @@ tools/legal_pipeline/raw/*.pdf
 tools/legal_pipeline/exports/
 *.db-wal
 *.db-shm
+
+Screenshots/
+
+# Local Python translation environment & caches (dev-only, never bundled)
+.venv_translate/
+.venv/
+__pycache__/
+*.pyc
+*.tmp
+docs/hindi-localization/**/checkpoints/

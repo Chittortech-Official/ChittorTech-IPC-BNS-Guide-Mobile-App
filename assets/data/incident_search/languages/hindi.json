@@ -1,1 +1,4097 @@
-[{"id":"p2b_hi_1071","concept_id":"proc_fir_registration","language":"hi","expression":"एफआईआर दर्ज करना","verification_status":"pending_legal_review"},{"id":"p2b_hi_1072","concept_id":"proc_fir_registration","language":"hi","expression":"के नियम एफआईआर दर्ज करना","verification_status":"pending_legal_review"},{"id":"p2b_hi_1073","concept_id":"proc_fir_registration","language":"hi","expression":"की प्रक्रिया एफआईआर दर्ज करना","verification_status":"pending_legal_review"},{"id":"p2b_hi_1074","concept_id":"proc_fir_registration","language":"hi","expression":"के मामले में एफआईआर दर्ज करना","verification_status":"pending_legal_review"},{"id":"p2b_hi_1075","concept_id":"proc_fir_registration","language":"hi","expression":"तुरंत एफआईआर दर्ज करना","verification_status":"pending_legal_review"},{"id":"p2b_hi_1076","concept_id":"proc_fir_registration","language":"hi","expression":"कानूनी एफआईआर दर्ज करना","verification_status":"pending_legal_review"},{"id":"p2b_hi_1077","concept_id":"proc_fir_registration","language":"hi","expression":"थाने में एफआईआर दर्ज करना","verification_status":"pending_legal_review"},{"id":"p2b_hi_1078","concept_id":"proc_fir_registration","language":"hi","expression":"कोर्ट में एफआईआर दर्ज करना","verification_status":"pending_legal_review"},{"id":"p2b_hi_1079","concept_id":"proc_fir_registration","language":"hi","expression":"पुलिस द्वारा एफआईआर दर्ज करना","verification_status":"pending_legal_review"},{"id":"p2b_hi_1080","concept_id":"proc_fir_registration","language":"hi","expression":"ऑनलाइन एफआईआर दर्ज करना","verification_status":"pending_legal_review"},{"id":"p2b_hi_1081","concept_id":"proc_fir_registration","language":"hi","expression":"दस्तावेज एफआईआर दर्ज करना","verification_status":"pending_legal_review"},{"id":"p2b_hi_1082","concept_id":"proc_fir_registration","language":"hi","expression":"आवेदन एफआईआर दर्ज करना","verification_status":"pending_legal_review"},{"id":"p2b_hi_1083","concept_id":"proc_fir_registration","language":"hi","expression":"जांच एफआईआर दर्ज करना","verification_status":"pending_legal_review"},{"id":"p2b_hi_1084","concept_id":"proc_fir_registration","language":"hi","expression":"रिपोर्ट एफआईआर दर्ज करना","verification_status":"pending_legal_review"},{"id":"p2b_hi_1085","concept_id":"proc_fir_registration","language":"hi","expression":"अधिकार एफआईआर दर्ज करना","verification_status":"pending_legal_review"},{"id":"p2b_hi_1086","concept_id":"proc_fir_registration","language":"hi","expression":"संरक्षण एफआईआर दर्ज करना","verification_status":"pending_legal_review"},{"id":"p2b_hi_1087","concept_id":"proc_fir_registration","language":"hi","expression":"सत्यापन एफआईआर दर्ज करना","verification_status":"pending_legal_review"},{"id":"p2b_hi_1088","concept_id":"proc_fir_registration","language":"hi","expression":"कार्रवाई एफआईआर दर्ज करना","verification_status":"pending_legal_review"},{"id":"p2b_hi_1089","concept_id":"proc_zero_fir","language":"hi","expression":"जीरो एफआईआर","verification_status":"pending_legal_review"},{"id":"p2b_hi_1090","concept_id":"proc_zero_fir","language":"hi","expression":"के नियम जीरो एफआईआर","verification_status":"pending_legal_review"},{"id":"p2b_hi_1091","concept_id":"proc_zero_fir","language":"hi","expression":"की प्रक्रिया जीरो एफआईआर","verification_status":"pending_legal_review"},{"id":"p2b_hi_1092","concept_id":"proc_zero_fir","language":"hi","expression":"के मामले में जीरो एफआईआर","verification_status":"pending_legal_review"},{"id":"p2b_hi_1093","concept_id":"proc_zero_fir","language":"hi","expression":"तुरंत जीरो एफआईआर","verification_status":"pending_legal_review"},{"id":"p2b_hi_1094","concept_id":"proc_zero_fir","language":"hi","expression":"कानूनी जीरो एफआईआर","verification_status":"pending_legal_review"},{"id":"p2b_hi_1095","concept_id":"proc_zero_fir","language":"hi","expression":"थाने में जीरो एफआईआर","verification_status":"pending_legal_review"},{"id":"p2b_hi_1096","concept_id":"proc_zero_fir","language":"hi","expression":"कोर्ट में जीरो एफआईआर","verification_status":"pending_legal_review"},{"id":"p2b_hi_1097","concept_id":"proc_zero_fir","language":"hi","expression":"पुलिस द्वारा जीरो एफआईआर","verification_status":"pending_legal_review"},{"id":"p2b_hi_1098","concept_id":"proc_zero_fir","language":"hi","expression":"ऑनलाइन जीरो एफआईआर","verification_status":"pending_legal_review"},{"id":"p2b_hi_1099","concept_id":"proc_zero_fir","language":"hi","expression":"दस्तावेज जीरो एफआईआर","verification_status":"pending_legal_review"},{"id":"p2b_hi_1100","concept_id":"proc_zero_fir","language":"hi","expression":"आवेदन जीरो एफआईआर","verification_status":"pending_legal_review"},{"id":"p2b_hi_1101","concept_id":"proc_zero_fir","language":"hi","expression":"जांच जीरो एफआईआर","verification_status":"pending_legal_review"},{"id":"p2b_hi_1102","concept_id":"proc_zero_fir","language":"hi","expression":"रिपोर्ट जीरो एफआईआर","verification_status":"pending_legal_review"},{"id":"p2b_hi_1103","concept_id":"proc_zero_fir","language":"hi","expression":"अधिकार जीरो एफआईआर","verification_status":"pending_legal_review"},{"id":"p2b_hi_1104","concept_id":"proc_zero_fir","language":"hi","expression":"संरक्षण जीरो एफआईआर","verification_status":"pending_legal_review"},{"id":"p2b_hi_1105","concept_id":"proc_zero_fir","language":"hi","expression":"सत्यापन जीरो एफआईआर","verification_status":"pending_legal_review"},{"id":"p2b_hi_1106","concept_id":"proc_zero_fir","language":"hi","expression":"कार्रवाई जीरो एफआईआर","verification_status":"pending_legal_review"},{"id":"p2b_hi_1107","concept_id":"proc_arrest_procedure","language":"hi","expression":"बिना वारंट गिरफ्तारी","verification_status":"pending_legal_review"},{"id":"p2b_hi_1108","concept_id":"proc_arrest_procedure","language":"hi","expression":"के नियम बिना वारंट गिरफ्तारी","verification_status":"pending_legal_review"},{"id":"p2b_hi_1109","concept_id":"proc_arrest_procedure","language":"hi","expression":"की प्रक्रिया बिना वारंट गिरफ्तारी","verification_status":"pending_legal_review"},{"id":"p2b_hi_1110","concept_id":"proc_arrest_procedure","language":"hi","expression":"के मामले में बिना वारंट गिरफ्तारी","verification_status":"pending_legal_review"},{"id":"p2b_hi_1111","concept_id":"proc_arrest_procedure","language":"hi","expression":"तुरंत बिना वारंट गिरफ्तारी","verification_status":"pending_legal_review"},{"id":"p2b_hi_1112","concept_id":"proc_arrest_procedure","language":"hi","expression":"कानूनी बिना वारंट गिरफ्तारी","verification_status":"pending_legal_review"},{"id":"p2b_hi_1113","concept_id":"proc_arrest_procedure","language":"hi","expression":"थाने में बिना वारंट गिरफ्तारी","verification_status":"pending_legal_review"},{"id":"p2b_hi_1114","concept_id":"proc_arrest_procedure","language":"hi","expression":"कोर्ट में बिना वारंट गिरफ्तारी","verification_status":"pending_legal_review"},{"id":"p2b_hi_1115","concept_id":"proc_arrest_procedure","language":"hi","expression":"पुलिस द्वारा बिना वारंट गिरफ्तारी","verification_status":"pending_legal_review"},{"id":"p2b_hi_1116","concept_id":"proc_arrest_procedure","language":"hi","expression":"ऑनलाइन बिना वारंट गिरफ्तारी","verification_status":"pending_legal_review"},{"id":"p2b_hi_1117","concept_id":"proc_arrest_procedure","language":"hi","expression":"दस्तावेज बिना वारंट गिरफ्तारी","verification_status":"pending_legal_review"},{"id":"p2b_hi_1118","concept_id":"proc_arrest_procedure","language":"hi","expression":"आवेदन बिना वारंट गिरफ्तारी","verification_status":"pending_legal_review"},{"id":"p2b_hi_1119","concept_id":"proc_arrest_procedure","language":"hi","expression":"जांच बिना वारंट गिरफ्तारी","verification_status":"pending_legal_review"},{"id":"p2b_hi_1120","concept_id":"proc_arrest_procedure","language":"hi","expression":"रिपोर्ट बिना वारंट गिरफ्तारी","verification_status":"pending_legal_review"},{"id":"p2b_hi_1121","concept_id":"proc_arrest_procedure","language":"hi","expression":"अधिकार बिना वारंट गिरफ्तारी","verification_status":"pending_legal_review"},{"id":"p2b_hi_1122","concept_id":"proc_arrest_procedure","language":"hi","expression":"संरक्षण बिना वारंट गिरफ्तारी","verification_status":"pending_legal_review"},{"id":"p2b_hi_1123","concept_id":"proc_arrest_procedure","language":"hi","expression":"सत्यापन बिना वारंट गिरफ्तारी","verification_status":"pending_legal_review"},{"id":"p2b_hi_1124","concept_id":"proc_arrest_procedure","language":"hi","expression":"कार्रवाई बिना वारंट गिरफ्तारी","verification_status":"pending_legal_review"},{"id":"p2b_hi_1125","concept_id":"proc_notice_appearance","language":"hi","expression":"पुलिस नोटिस","verification_status":"pending_legal_review"},{"id":"p2b_hi_1126","concept_id":"proc_notice_appearance","language":"hi","expression":"के नियम पुलिस नोटिस","verification_status":"pending_legal_review"},{"id":"p2b_hi_1127","concept_id":"proc_notice_appearance","language":"hi","expression":"की प्रक्रिया पुलिस नोटिस","verification_status":"pending_legal_review"},{"id":"p2b_hi_1128","concept_id":"proc_notice_appearance","language":"hi","expression":"के मामले में पुलिस नोटिस","verification_status":"pending_legal_review"},{"id":"p2b_hi_1129","concept_id":"proc_notice_appearance","language":"hi","expression":"तुरंत पुलिस नोटिस","verification_status":"pending_legal_review"},{"id":"p2b_hi_1130","concept_id":"proc_notice_appearance","language":"hi","expression":"कानूनी पुलिस नोटिस","verification_status":"pending_legal_review"},{"id":"p2b_hi_1131","concept_id":"proc_notice_appearance","language":"hi","expression":"थाने में पुलिस नोटिस","verification_status":"pending_legal_review"},{"id":"p2b_hi_1132","concept_id":"proc_notice_appearance","language":"hi","expression":"कोर्ट में पुलिस नोटिस","verification_status":"pending_legal_review"},{"id":"p2b_hi_1133","concept_id":"proc_notice_appearance","language":"hi","expression":"पुलिस द्वारा पुलिस नोटिस","verification_status":"pending_legal_review"},{"id":"p2b_hi_1134","concept_id":"proc_notice_appearance","language":"hi","expression":"ऑनलाइन पुलिस नोटिस","verification_status":"pending_legal_review"},{"id":"p2b_hi_1135","concept_id":"proc_notice_appearance","language":"hi","expression":"दस्तावेज पुलिस नोटिस","verification_status":"pending_legal_review"},{"id":"p2b_hi_1136","concept_id":"proc_notice_appearance","language":"hi","expression":"आवेदन पुलिस नोटिस","verification_status":"pending_legal_review"},{"id":"p2b_hi_1137","concept_id":"proc_notice_appearance","language":"hi","expression":"जांच पुलिस नोटिस","verification_status":"pending_legal_review"},{"id":"p2b_hi_1138","concept_id":"proc_notice_appearance","language":"hi","expression":"रिपोर्ट पुलिस नोटिस","verification_status":"pending_legal_review"},{"id":"p2b_hi_1139","concept_id":"proc_notice_appearance","language":"hi","expression":"अधिकार पुलिस नोटिस","verification_status":"pending_legal_review"},{"id":"p2b_hi_1140","concept_id":"proc_notice_appearance","language":"hi","expression":"संरक्षण पुलिस नोटिस","verification_status":"pending_legal_review"},{"id":"p2b_hi_1141","concept_id":"proc_notice_appearance","language":"hi","expression":"सत्यापन पुलिस नोटिस","verification_status":"pending_legal_review"},{"id":"p2b_hi_1142","concept_id":"proc_notice_appearance","language":"hi","expression":"कार्रवाई पुलिस नोटिस","verification_status":"pending_legal_review"},{"id":"p2b_hi_1143","concept_id":"proc_bail_regular","language":"hi","expression":"जमानत आवेदन","verification_status":"pending_legal_review"},{"id":"p2b_hi_1144","concept_id":"proc_bail_regular","language":"hi","expression":"के नियम जमानत आवेदन","verification_status":"pending_legal_review"},{"id":"p2b_hi_1145","concept_id":"proc_bail_regular","language":"hi","expression":"की प्रक्रिया जमानत आवेदन","verification_status":"pending_legal_review"},{"id":"p2b_hi_1146","concept_id":"proc_bail_regular","language":"hi","expression":"के मामले में जमानत आवेदन","verification_status":"pending_legal_review"},{"id":"p2b_hi_1147","concept_id":"proc_bail_regular","language":"hi","expression":"तुरंत जमानत आवेदन","verification_status":"pending_legal_review"},{"id":"p2b_hi_1148","concept_id":"proc_bail_regular","language":"hi","expression":"कानूनी जमानत आवेदन","verification_status":"pending_legal_review"},{"id":"p2b_hi_1149","concept_id":"proc_bail_regular","language":"hi","expression":"थाने में जमानत आवेदन","verification_status":"pending_legal_review"},{"id":"p2b_hi_1150","concept_id":"proc_bail_regular","language":"hi","expression":"कोर्ट में जमानत आवेदन","verification_status":"pending_legal_review"},{"id":"p2b_hi_1151","concept_id":"proc_bail_regular","language":"hi","expression":"पुलिस द्वारा जमानत आवेदन","verification_status":"pending_legal_review"},{"id":"p2b_hi_1152","concept_id":"proc_bail_regular","language":"hi","expression":"ऑनलाइन जमानत आवेदन","verification_status":"pending_legal_review"},{"id":"p2b_hi_1153","concept_id":"proc_bail_regular","language":"hi","expression":"दस्तावेज जमानत आवेदन","verification_status":"pending_legal_review"},{"id":"p2b_hi_1154","concept_id":"proc_bail_regular","language":"hi","expression":"आवेदन जमानत आवेदन","verification_status":"pending_legal_review"},{"id":"p2b_hi_1155","concept_id":"proc_bail_regular","language":"hi","expression":"जांच जमानत आवेदन","verification_status":"pending_legal_review"},{"id":"p2b_hi_1156","concept_id":"proc_bail_regular","language":"hi","expression":"रिपोर्ट जमानत आवेदन","verification_status":"pending_legal_review"},{"id":"p2b_hi_1157","concept_id":"proc_bail_regular","language":"hi","expression":"अधिकार जमानत आवेदन","verification_status":"pending_legal_review"},{"id":"p2b_hi_1158","concept_id":"proc_bail_regular","language":"hi","expression":"संरक्षण जमानत आवेदन","verification_status":"pending_legal_review"},{"id":"p2b_hi_1159","concept_id":"proc_bail_regular","language":"hi","expression":"सत्यापन जमानत आवेदन","verification_status":"pending_legal_review"},{"id":"p2b_hi_1160","concept_id":"proc_bail_regular","language":"hi","expression":"कार्रवाई जमानत आवेदन","verification_status":"pending_legal_review"},{"id":"p2b_hi_1161","concept_id":"proc_remand_custody","language":"hi","expression":"पुलिस रिमांड","verification_status":"pending_legal_review"},{"id":"p2b_hi_1162","concept_id":"proc_remand_custody","language":"hi","expression":"के नियम पुलिस रिमांड","verification_status":"pending_legal_review"},{"id":"p2b_hi_1163","concept_id":"proc_remand_custody","language":"hi","expression":"की प्रक्रिया पुलिस रिमांड","verification_status":"pending_legal_review"},{"id":"p2b_hi_1164","concept_id":"proc_remand_custody","language":"hi","expression":"के मामले में पुलिस रिमांड","verification_status":"pending_legal_review"},{"id":"p2b_hi_1165","concept_id":"proc_remand_custody","language":"hi","expression":"तुरंत पुलिस रिमांड","verification_status":"pending_legal_review"},{"id":"p2b_hi_1166","concept_id":"proc_remand_custody","language":"hi","expression":"कानूनी पुलिस रिमांड","verification_status":"pending_legal_review"},{"id":"p2b_hi_1167","concept_id":"proc_remand_custody","language":"hi","expression":"थाने में पुलिस रिमांड","verification_status":"pending_legal_review"},{"id":"p2b_hi_1168","concept_id":"proc_remand_custody","language":"hi","expression":"कोर्ट में पुलिस रिमांड","verification_status":"pending_legal_review"},{"id":"p2b_hi_1169","concept_id":"proc_remand_custody","language":"hi","expression":"पुलिस द्वारा पुलिस रिमांड","verification_status":"pending_legal_review"},{"id":"p2b_hi_1170","concept_id":"proc_remand_custody","language":"hi","expression":"ऑनलाइन पुलिस रिमांड","verification_status":"pending_legal_review"},{"id":"p2b_hi_1171","concept_id":"proc_remand_custody","language":"hi","expression":"दस्तावेज पुलिस रिमांड","verification_status":"pending_legal_review"},{"id":"p2b_hi_1172","concept_id":"proc_remand_custody","language":"hi","expression":"आवेदन पुलिस रिमांड","verification_status":"pending_legal_review"},{"id":"p2b_hi_1173","concept_id":"proc_remand_custody","language":"hi","expression":"जांच पुलिस रिमांड","verification_status":"pending_legal_review"},{"id":"p2b_hi_1174","concept_id":"proc_remand_custody","language":"hi","expression":"रिपोर्ट पुलिस रिमांड","verification_status":"pending_legal_review"},{"id":"p2b_hi_1175","concept_id":"proc_remand_custody","language":"hi","expression":"अधिकार पुलिस रिमांड","verification_status":"pending_legal_review"},{"id":"p2b_hi_1176","concept_id":"proc_remand_custody","language":"hi","expression":"संरक्षण पुलिस रिमांड","verification_status":"pending_legal_review"},{"id":"p2b_hi_1177","concept_id":"proc_remand_custody","language":"hi","expression":"सत्यापन पुलिस रिमांड","verification_status":"pending_legal_review"},{"id":"p2b_hi_1178","concept_id":"proc_remand_custody","language":"hi","expression":"कार्रवाई पुलिस रिमांड","verification_status":"pending_legal_review"},{"id":"p2b_hi_1179","concept_id":"proc_search_seizure","language":"hi","expression":"तलाशी और जब्ती","verification_status":"pending_legal_review"},{"id":"p2b_hi_1180","concept_id":"proc_search_seizure","language":"hi","expression":"के नियम तलाशी और जब्ती","verification_status":"pending_legal_review"},{"id":"p2b_hi_1181","concept_id":"proc_search_seizure","language":"hi","expression":"की प्रक्रिया तलाशी और जब्ती","verification_status":"pending_legal_review"},{"id":"p2b_hi_1182","concept_id":"proc_search_seizure","language":"hi","expression":"के मामले में तलाशी और जब्ती","verification_status":"pending_legal_review"},{"id":"p2b_hi_1183","concept_id":"proc_search_seizure","language":"hi","expression":"तुरंत तलाशी और जब्ती","verification_status":"pending_legal_review"},{"id":"p2b_hi_1184","concept_id":"proc_search_seizure","language":"hi","expression":"कानूनी तलाशी और जब्ती","verification_status":"pending_legal_review"},{"id":"p2b_hi_1185","concept_id":"proc_search_seizure","language":"hi","expression":"थाने में तलाशी और जब्ती","verification_status":"pending_legal_review"},{"id":"p2b_hi_1186","concept_id":"proc_search_seizure","language":"hi","expression":"कोर्ट में तलाशी और जब्ती","verification_status":"pending_legal_review"},{"id":"p2b_hi_1187","concept_id":"proc_search_seizure","language":"hi","expression":"पुलिस द्वारा तलाशी और जब्ती","verification_status":"pending_legal_review"},{"id":"p2b_hi_1188","concept_id":"proc_search_seizure","language":"hi","expression":"ऑनलाइन तलाशी और जब्ती","verification_status":"pending_legal_review"},{"id":"p2b_hi_1189","concept_id":"proc_search_seizure","language":"hi","expression":"दस्तावेज तलाशी और जब्ती","verification_status":"pending_legal_review"},{"id":"p2b_hi_1190","concept_id":"proc_search_seizure","language":"hi","expression":"आवेदन तलाशी और जब्ती","verification_status":"pending_legal_review"},{"id":"p2b_hi_1191","concept_id":"proc_search_seizure","language":"hi","expression":"जांच तलाशी और जब्ती","verification_status":"pending_legal_review"},{"id":"p2b_hi_1192","concept_id":"proc_search_seizure","language":"hi","expression":"रिपोर्ट तलाशी और जब्ती","verification_status":"pending_legal_review"},{"id":"p2b_hi_1193","concept_id":"proc_search_seizure","language":"hi","expression":"अधिकार तलाशी और जब्ती","verification_status":"pending_legal_review"},{"id":"p2b_hi_1194","concept_id":"proc_search_seizure","language":"hi","expression":"संरक्षण तलाशी और जब्ती","verification_status":"pending_legal_review"},{"id":"p2b_hi_1195","concept_id":"proc_search_seizure","language":"hi","expression":"सत्यापन तलाशी और जब्ती","verification_status":"pending_legal_review"},{"id":"p2b_hi_1196","concept_id":"proc_search_seizure","language":"hi","expression":"कार्रवाई तलाशी और जब्ती","verification_status":"pending_legal_review"},{"id":"p2b_hi_1197","concept_id":"proc_summons_warrant","language":"hi","expression":"गिरफ्तारी वारंट","verification_status":"pending_legal_review"},{"id":"p2b_hi_1198","concept_id":"proc_summons_warrant","language":"hi","expression":"के नियम गिरफ्तारी वारंट","verification_status":"pending_legal_review"},{"id":"p2b_hi_1199","concept_id":"proc_summons_warrant","language":"hi","expression":"की प्रक्रिया गिरफ्तारी वारंट","verification_status":"pending_legal_review"},{"id":"p2b_hi_1200","concept_id":"proc_summons_warrant","language":"hi","expression":"के मामले में गिरफ्तारी वारंट","verification_status":"pending_legal_review"},{"id":"p2b_hi_1201","concept_id":"proc_summons_warrant","language":"hi","expression":"तुरंत गिरफ्तारी वारंट","verification_status":"pending_legal_review"},{"id":"p2b_hi_1202","concept_id":"proc_summons_warrant","language":"hi","expression":"कानूनी गिरफ्तारी वारंट","verification_status":"pending_legal_review"},{"id":"p2b_hi_1203","concept_id":"proc_summons_warrant","language":"hi","expression":"थाने में गिरफ्तारी वारंट","verification_status":"pending_legal_review"},{"id":"p2b_hi_1204","concept_id":"proc_summons_warrant","language":"hi","expression":"कोर्ट में गिरफ्तारी वारंट","verification_status":"pending_legal_review"},{"id":"p2b_hi_1205","concept_id":"proc_summons_warrant","language":"hi","expression":"पुलिस द्वारा गिरफ्तारी वारंट","verification_status":"pending_legal_review"},{"id":"p2b_hi_1206","concept_id":"proc_summons_warrant","language":"hi","expression":"ऑनलाइन गिरफ्तारी वारंट","verification_status":"pending_legal_review"},{"id":"p2b_hi_1207","concept_id":"proc_summons_warrant","language":"hi","expression":"दस्तावेज गिरफ्तारी वारंट","verification_status":"pending_legal_review"},{"id":"p2b_hi_1208","concept_id":"proc_summons_warrant","language":"hi","expression":"आवेदन गिरफ्तारी वारंट","verification_status":"pending_legal_review"},{"id":"p2b_hi_1209","concept_id":"proc_summons_warrant","language":"hi","expression":"जांच गिरफ्तारी वारंट","verification_status":"pending_legal_review"},{"id":"p2b_hi_1210","concept_id":"proc_summons_warrant","language":"hi","expression":"रिपोर्ट गिरफ्तारी वारंट","verification_status":"pending_legal_review"},{"id":"p2b_hi_1211","concept_id":"proc_summons_warrant","language":"hi","expression":"अधिकार गिरफ्तारी वारंट","verification_status":"pending_legal_review"},{"id":"p2b_hi_1212","concept_id":"proc_summons_warrant","language":"hi","expression":"संरक्षण गिरफ्तारी वारंट","verification_status":"pending_legal_review"},{"id":"p2b_hi_1213","concept_id":"proc_summons_warrant","language":"hi","expression":"सत्यापन गिरफ्तारी वारंट","verification_status":"pending_legal_review"},{"id":"p2b_hi_1214","concept_id":"proc_summons_warrant","language":"hi","expression":"कार्रवाई गिरफ्तारी वारंट","verification_status":"pending_legal_review"},{"id":"p2b_hi_1215","concept_id":"proc_chargesheet","language":"hi","expression":"चार्जशीट दाखिल","verification_status":"pending_legal_review"},{"id":"p2b_hi_1216","concept_id":"proc_chargesheet","language":"hi","expression":"के नियम चार्जशीट दाखिल","verification_status":"pending_legal_review"},{"id":"p2b_hi_1217","concept_id":"proc_chargesheet","language":"hi","expression":"की प्रक्रिया चार्जशीट दाखिल","verification_status":"pending_legal_review"},{"id":"p2b_hi_1218","concept_id":"proc_chargesheet","language":"hi","expression":"के मामले में चार्जशीट दाखिल","verification_status":"pending_legal_review"},{"id":"p2b_hi_1219","concept_id":"proc_chargesheet","language":"hi","expression":"तुरंत चार्जशीट दाखिल","verification_status":"pending_legal_review"},{"id":"p2b_hi_1220","concept_id":"proc_chargesheet","language":"hi","expression":"कानूनी चार्जशीट दाखिल","verification_status":"pending_legal_review"},{"id":"p2b_hi_1221","concept_id":"proc_chargesheet","language":"hi","expression":"थाने में चार्जशीट दाखिल","verification_status":"pending_legal_review"},{"id":"p2b_hi_1222","concept_id":"proc_chargesheet","language":"hi","expression":"कोर्ट में चार्जशीट दाखिल","verification_status":"pending_legal_review"},{"id":"p2b_hi_1223","concept_id":"proc_chargesheet","language":"hi","expression":"पुलिस द्वारा चार्जशीट दाखिल","verification_status":"pending_legal_review"},{"id":"p2b_hi_1224","concept_id":"proc_chargesheet","language":"hi","expression":"ऑनलाइन चार्जशीट दाखिल","verification_status":"pending_legal_review"},{"id":"p2b_hi_1225","concept_id":"proc_chargesheet","language":"hi","expression":"दस्तावेज चार्जशीट दाखिल","verification_status":"pending_legal_review"},{"id":"p2b_hi_1226","concept_id":"proc_chargesheet","language":"hi","expression":"आवेदन चार्जशीट दाखिल","verification_status":"pending_legal_review"},{"id":"p2b_hi_1227","concept_id":"proc_chargesheet","language":"hi","expression":"जांच चार्जशीट दाखिल","verification_status":"pending_legal_review"},{"id":"p2b_hi_1228","concept_id":"proc_chargesheet","language":"hi","expression":"रिपोर्ट चार्जशीट दाखिल","verification_status":"pending_legal_review"},{"id":"p2b_hi_1229","concept_id":"proc_chargesheet","language":"hi","expression":"अधिकार चार्जशीट दाखिल","verification_status":"pending_legal_review"},{"id":"p2b_hi_1230","concept_id":"proc_chargesheet","language":"hi","expression":"संरक्षण चार्जशीट दाखिल","verification_status":"pending_legal_review"},{"id":"p2b_hi_1231","concept_id":"proc_chargesheet","language":"hi","expression":"सत्यापन चार्जशीट दाखिल","verification_status":"pending_legal_review"},{"id":"p2b_hi_1232","concept_id":"proc_chargesheet","language":"hi","expression":"कार्रवाई चार्जशीट दाखिल","verification_status":"pending_legal_review"},{"id":"p2b_hi_1233","concept_id":"proc_witness_exam","language":"hi","expression":"गवाह के बयान","verification_status":"pending_legal_review"},{"id":"p2b_hi_1234","concept_id":"proc_witness_exam","language":"hi","expression":"के नियम गवाह के बयान","verification_status":"pending_legal_review"},{"id":"p2b_hi_1235","concept_id":"proc_witness_exam","language":"hi","expression":"की प्रक्रिया गवाह के बयान","verification_status":"pending_legal_review"},{"id":"p2b_hi_1236","concept_id":"proc_witness_exam","language":"hi","expression":"के मामले में गवाह के बयान","verification_status":"pending_legal_review"},{"id":"p2b_hi_1237","concept_id":"proc_witness_exam","language":"hi","expression":"तुरंत गवाह के बयान","verification_status":"pending_legal_review"},{"id":"p2b_hi_1238","concept_id":"proc_witness_exam","language":"hi","expression":"कानूनी गवाह के बयान","verification_status":"pending_legal_review"},{"id":"p2b_hi_1239","concept_id":"proc_witness_exam","language":"hi","expression":"थाने में गवाह के बयान","verification_status":"pending_legal_review"},{"id":"p2b_hi_1240","concept_id":"proc_witness_exam","language":"hi","expression":"कोर्ट में गवाह के बयान","verification_status":"pending_legal_review"},{"id":"p2b_hi_1241","concept_id":"proc_witness_exam","language":"hi","expression":"पुलिस द्वारा गवाह के बयान","verification_status":"pending_legal_review"},{"id":"p2b_hi_1242","concept_id":"proc_witness_exam","language":"hi","expression":"ऑनलाइन गवाह के बयान","verification_status":"pending_legal_review"},{"id":"p2b_hi_1243","concept_id":"proc_witness_exam","language":"hi","expression":"दस्तावेज गवाह के बयान","verification_status":"pending_legal_review"},{"id":"p2b_hi_1244","concept_id":"proc_witness_exam","language":"hi","expression":"आवेदन गवाह के बयान","verification_status":"pending_legal_review"},{"id":"p2b_hi_1245","concept_id":"proc_witness_exam","language":"hi","expression":"जांच गवाह के बयान","verification_status":"pending_legal_review"},{"id":"p2b_hi_1246","concept_id":"proc_witness_exam","language":"hi","expression":"रिपोर्ट गवाह के बयान","verification_status":"pending_legal_review"},{"id":"p2b_hi_1247","concept_id":"proc_witness_exam","language":"hi","expression":"अधिकार गवाह के बयान","verification_status":"pending_legal_review"},{"id":"p2b_hi_1248","concept_id":"proc_witness_exam","language":"hi","expression":"संरक्षण गवाह के बयान","verification_status":"pending_legal_review"},{"id":"p2b_hi_1249","concept_id":"proc_witness_exam","language":"hi","expression":"सत्यापन गवाह के बयान","verification_status":"pending_legal_review"},{"id":"p2b_hi_1250","concept_id":"proc_witness_exam","language":"hi","expression":"कार्रवाई गवाह के बयान","verification_status":"pending_legal_review"},{"id":"p2b_hi_1251","concept_id":"proc_missing_person","language":"hi","expression":"गुमशुदा व्यक्ति","verification_status":"pending_legal_review"},{"id":"p2b_hi_1252","concept_id":"proc_missing_person","language":"hi","expression":"के नियम गुमशुदा व्यक्ति","verification_status":"pending_legal_review"},{"id":"p2b_hi_1253","concept_id":"proc_missing_person","language":"hi","expression":"की प्रक्रिया गुमशुदा व्यक्ति","verification_status":"pending_legal_review"},{"id":"p2b_hi_1254","concept_id":"proc_missing_person","language":"hi","expression":"के मामले में गुमशुदा व्यक्ति","verification_status":"pending_legal_review"},{"id":"p2b_hi_1255","concept_id":"proc_missing_person","language":"hi","expression":"तुरंत गुमशुदा व्यक्ति","verification_status":"pending_legal_review"},{"id":"p2b_hi_1256","concept_id":"proc_missing_person","language":"hi","expression":"कानूनी गुमशुदा व्यक्ति","verification_status":"pending_legal_review"},{"id":"p2b_hi_1257","concept_id":"proc_missing_person","language":"hi","expression":"थाने में गुमशुदा व्यक्ति","verification_status":"pending_legal_review"},{"id":"p2b_hi_1258","concept_id":"proc_missing_person","language":"hi","expression":"कोर्ट में गुमशुदा व्यक्ति","verification_status":"pending_legal_review"},{"id":"p2b_hi_1259","concept_id":"proc_missing_person","language":"hi","expression":"पुलिस द्वारा गुमशुदा व्यक्ति","verification_status":"pending_legal_review"},{"id":"p2b_hi_1260","concept_id":"proc_missing_person","language":"hi","expression":"ऑनलाइन गुमशुदा व्यक्ति","verification_status":"pending_legal_review"},{"id":"p2b_hi_1261","concept_id":"proc_missing_person","language":"hi","expression":"दस्तावेज गुमशुदा व्यक्ति","verification_status":"pending_legal_review"},{"id":"p2b_hi_1262","concept_id":"proc_missing_person","language":"hi","expression":"आवेदन गुमशुदा व्यक्ति","verification_status":"pending_legal_review"},{"id":"p2b_hi_1263","concept_id":"proc_missing_person","language":"hi","expression":"जांच गुमशुदा व्यक्ति","verification_status":"pending_legal_review"},{"id":"p2b_hi_1264","concept_id":"proc_missing_person","language":"hi","expression":"रिपोर्ट गुमशुदा व्यक्ति","verification_status":"pending_legal_review"},{"id":"p2b_hi_1265","concept_id":"proc_missing_person","language":"hi","expression":"अधिकार गुमशुदा व्यक्ति","verification_status":"pending_legal_review"},{"id":"p2b_hi_1266","concept_id":"proc_missing_person","language":"hi","expression":"संरक्षण गुमशुदा व्यक्ति","verification_status":"pending_legal_review"},{"id":"p2b_hi_1267","concept_id":"proc_missing_person","language":"hi","expression":"सत्यापन गुमशुदा व्यक्ति","verification_status":"pending_legal_review"},{"id":"p2b_hi_1268","concept_id":"proc_missing_person","language":"hi","expression":"कार्रवाई गुमशुदा व्यक्ति","verification_status":"pending_legal_review"},{"id":"p2b_hi_1269","concept_id":"proc_victim_assistance","language":"hi","expression":"पीड़ित सहायता","verification_status":"pending_legal_review"},{"id":"p2b_hi_1270","concept_id":"proc_victim_assistance","language":"hi","expression":"के नियम पीड़ित सहायता","verification_status":"pending_legal_review"},{"id":"p2b_hi_1271","concept_id":"proc_victim_assistance","language":"hi","expression":"की प्रक्रिया पीड़ित सहायता","verification_status":"pending_legal_review"},{"id":"p2b_hi_1272","concept_id":"proc_victim_assistance","language":"hi","expression":"के मामले में पीड़ित सहायता","verification_status":"pending_legal_review"},{"id":"p2b_hi_1273","concept_id":"proc_victim_assistance","language":"hi","expression":"तुरंत पीड़ित सहायता","verification_status":"pending_legal_review"},{"id":"p2b_hi_1274","concept_id":"proc_victim_assistance","language":"hi","expression":"कानूनी पीड़ित सहायता","verification_status":"pending_legal_review"},{"id":"p2b_hi_1275","concept_id":"proc_victim_assistance","language":"hi","expression":"थाने में पीड़ित सहायता","verification_status":"pending_legal_review"},{"id":"p2b_hi_1276","concept_id":"proc_victim_assistance","language":"hi","expression":"कोर्ट में पीड़ित सहायता","verification_status":"pending_legal_review"},{"id":"p2b_hi_1277","concept_id":"proc_victim_assistance","language":"hi","expression":"पुलिस द्वारा पीड़ित सहायता","verification_status":"pending_legal_review"},{"id":"p2b_hi_1278","concept_id":"proc_victim_assistance","language":"hi","expression":"ऑनलाइन पीड़ित सहायता","verification_status":"pending_legal_review"},{"id":"p2b_hi_1279","concept_id":"proc_victim_assistance","language":"hi","expression":"दस्तावेज पीड़ित सहायता","verification_status":"pending_legal_review"},{"id":"p2b_hi_1280","concept_id":"proc_victim_assistance","language":"hi","expression":"आवेदन पीड़ित सहायता","verification_status":"pending_legal_review"},{"id":"p2b_hi_1281","concept_id":"proc_victim_assistance","language":"hi","expression":"जांच पीड़ित सहायता","verification_status":"pending_legal_review"},{"id":"p2b_hi_1282","concept_id":"proc_victim_assistance","language":"hi","expression":"रिपोर्ट पीड़ित सहायता","verification_status":"pending_legal_review"},{"id":"p2b_hi_1283","concept_id":"proc_victim_assistance","language":"hi","expression":"अधिकार पीड़ित सहायता","verification_status":"pending_legal_review"},{"id":"p2b_hi_1284","concept_id":"proc_victim_assistance","language":"hi","expression":"संरक्षण पीड़ित सहायता","verification_status":"pending_legal_review"},{"id":"p2b_hi_1285","concept_id":"proc_victim_assistance","language":"hi","expression":"सत्यापन पीड़ित सहायता","verification_status":"pending_legal_review"},{"id":"p2b_hi_1286","concept_id":"proc_victim_assistance","language":"hi","expression":"कार्रवाई पीड़ित सहायता","verification_status":"pending_legal_review"},{"id":"p2b_hi_1287","concept_id":"evid_cctv_footage","language":"hi","expression":"सीसीटीवी फुटेज","verification_status":"pending_legal_review"},{"id":"p2b_hi_1288","concept_id":"evid_cctv_footage","language":"hi","expression":"के नियम सीसीटीवी फुटेज","verification_status":"pending_legal_review"},{"id":"p2b_hi_1289","concept_id":"evid_cctv_footage","language":"hi","expression":"की प्रक्रिया सीसीटीवी फुटेज","verification_status":"pending_legal_review"},{"id":"p2b_hi_1290","concept_id":"evid_cctv_footage","language":"hi","expression":"के मामले में सीसीटीवी फुटेज","verification_status":"pending_legal_review"},{"id":"p2b_hi_1291","concept_id":"evid_cctv_footage","language":"hi","expression":"तुरंत सीसीटीवी फुटेज","verification_status":"pending_legal_review"},{"id":"p2b_hi_1292","concept_id":"evid_cctv_footage","language":"hi","expression":"कानूनी सीसीटीवी फुटेज","verification_status":"pending_legal_review"},{"id":"p2b_hi_1293","concept_id":"evid_cctv_footage","language":"hi","expression":"थाने में सीसीटीवी फुटेज","verification_status":"pending_legal_review"},{"id":"p2b_hi_1294","concept_id":"evid_cctv_footage","language":"hi","expression":"कोर्ट में सीसीटीवी फुटेज","verification_status":"pending_legal_review"},{"id":"p2b_hi_1295","concept_id":"evid_cctv_footage","language":"hi","expression":"पुलिस द्वारा सीसीटीवी फुटेज","verification_status":"pending_legal_review"},{"id":"p2b_hi_1296","concept_id":"evid_cctv_footage","language":"hi","expression":"ऑनलाइन सीसीटीवी फुटेज","verification_status":"pending_legal_review"},{"id":"p2b_hi_1297","concept_id":"evid_cctv_footage","language":"hi","expression":"दस्तावेज सीसीटीवी फुटेज","verification_status":"pending_legal_review"},{"id":"p2b_hi_1298","concept_id":"evid_cctv_footage","language":"hi","expression":"आवेदन सीसीटीवी फुटेज","verification_status":"pending_legal_review"},{"id":"p2b_hi_1299","concept_id":"evid_cctv_footage","language":"hi","expression":"जांच सीसीटीवी फुटेज","verification_status":"pending_legal_review"},{"id":"p2b_hi_1300","concept_id":"evid_cctv_footage","language":"hi","expression":"रिपोर्ट सीसीटीवी फुटेज","verification_status":"pending_legal_review"},{"id":"p2b_hi_1301","concept_id":"evid_cctv_footage","language":"hi","expression":"अधिकार सीसीटीवी फुटेज","verification_status":"pending_legal_review"},{"id":"p2b_hi_1302","concept_id":"evid_cctv_footage","language":"hi","expression":"संरक्षण सीसीटीवी फुटेज","verification_status":"pending_legal_review"},{"id":"p2b_hi_1303","concept_id":"evid_cctv_footage","language":"hi","expression":"सत्यापन सीसीटीवी फुटेज","verification_status":"pending_legal_review"},{"id":"p2b_hi_1304","concept_id":"evid_cctv_footage","language":"hi","expression":"कार्रवाई सीसीटीवी फुटेज","verification_status":"pending_legal_review"},{"id":"p2b_hi_1305","concept_id":"evid_electronic_record","language":"hi","expression":"इलेक्ट्रॉनिक साक्ष्य","verification_status":"pending_legal_review"},{"id":"p2b_hi_1306","concept_id":"evid_electronic_record","language":"hi","expression":"के नियम इलेक्ट्रॉनिक साक्ष्य","verification_status":"pending_legal_review"},{"id":"p2b_hi_1307","concept_id":"evid_electronic_record","language":"hi","expression":"की प्रक्रिया इलेक्ट्रॉनिक साक्ष्य","verification_status":"pending_legal_review"},{"id":"p2b_hi_1308","concept_id":"evid_electronic_record","language":"hi","expression":"के मामले में इलेक्ट्रॉनिक साक्ष्य","verification_status":"pending_legal_review"},{"id":"p2b_hi_1309","concept_id":"evid_electronic_record","language":"hi","expression":"तुरंत इलेक्ट्रॉनिक साक्ष्य","verification_status":"pending_legal_review"},{"id":"p2b_hi_1310","concept_id":"evid_electronic_record","language":"hi","expression":"कानूनी इलेक्ट्रॉनिक साक्ष्य","verification_status":"pending_legal_review"},{"id":"p2b_hi_1311","concept_id":"evid_electronic_record","language":"hi","expression":"थाने में इलेक्ट्रॉनिक साक्ष्य","verification_status":"pending_legal_review"},{"id":"p2b_hi_1312","concept_id":"evid_electronic_record","language":"hi","expression":"कोर्ट में इलेक्ट्रॉनिक साक्ष्य","verification_status":"pending_legal_review"},{"id":"p2b_hi_1313","concept_id":"evid_electronic_record","language":"hi","expression":"पुलिस द्वारा इलेक्ट्रॉनिक साक्ष्य","verification_status":"pending_legal_review"},{"id":"p2b_hi_1314","concept_id":"evid_electronic_record","language":"hi","expression":"ऑनलाइन इलेक्ट्रॉनिक साक्ष्य","verification_status":"pending_legal_review"},{"id":"p2b_hi_1315","concept_id":"evid_electronic_record","language":"hi","expression":"दस्तावेज इलेक्ट्रॉनिक साक्ष्य","verification_status":"pending_legal_review"},{"id":"p2b_hi_1316","concept_id":"evid_electronic_record","language":"hi","expression":"आवेदन इलेक्ट्रॉनिक साक्ष्य","verification_status":"pending_legal_review"},{"id":"p2b_hi_1317","concept_id":"evid_electronic_record","language":"hi","expression":"जांच इलेक्ट्रॉनिक साक्ष्य","verification_status":"pending_legal_review"},{"id":"p2b_hi_1318","concept_id":"evid_electronic_record","language":"hi","expression":"रिपोर्ट इलेक्ट्रॉनिक साक्ष्य","verification_status":"pending_legal_review"},{"id":"p2b_hi_1319","concept_id":"evid_electronic_record","language":"hi","expression":"अधिकार इलेक्ट्रॉनिक साक्ष्य","verification_status":"pending_legal_review"},{"id":"p2b_hi_1320","concept_id":"evid_electronic_record","language":"hi","expression":"संरक्षण इलेक्ट्रॉनिक साक्ष्य","verification_status":"pending_legal_review"},{"id":"p2b_hi_1321","concept_id":"evid_electronic_record","language":"hi","expression":"सत्यापन इलेक्ट्रॉनिक साक्ष्य","verification_status":"pending_legal_review"},{"id":"p2b_hi_1322","concept_id":"evid_electronic_record","language":"hi","expression":"कार्रवाई इलेक्ट्रॉनिक साक्ष्य","verification_status":"pending_legal_review"},{"id":"p2b_hi_1323","concept_id":"evid_digital_comms","language":"hi","expression":"कॉल डिटेल रिकॉर्ड","verification_status":"pending_legal_review"},{"id":"p2b_hi_1324","concept_id":"evid_digital_comms","language":"hi","expression":"के नियम कॉल डिटेल रिकॉर्ड","verification_status":"pending_legal_review"},{"id":"p2b_hi_1325","concept_id":"evid_digital_comms","language":"hi","expression":"की प्रक्रिया कॉल डिटेल रिकॉर्ड","verification_status":"pending_legal_review"},{"id":"p2b_hi_1326","concept_id":"evid_digital_comms","language":"hi","expression":"के मामले में कॉल डिटेल रिकॉर्ड","verification_status":"pending_legal_review"},{"id":"p2b_hi_1327","concept_id":"evid_digital_comms","language":"hi","expression":"तुरंत कॉल डिटेल रिकॉर्ड","verification_status":"pending_legal_review"},{"id":"p2b_hi_1328","concept_id":"evid_digital_comms","language":"hi","expression":"कानूनी कॉल डिटेल रिकॉर्ड","verification_status":"pending_legal_review"},{"id":"p2b_hi_1329","concept_id":"evid_digital_comms","language":"hi","expression":"थाने में कॉल डिटेल रिकॉर्ड","verification_status":"pending_legal_review"},{"id":"p2b_hi_1330","concept_id":"evid_digital_comms","language":"hi","expression":"कोर्ट में कॉल डिटेल रिकॉर्ड","verification_status":"pending_legal_review"},{"id":"p2b_hi_1331","concept_id":"evid_digital_comms","language":"hi","expression":"पुलिस द्वारा कॉल डिटेल रिकॉर्ड","verification_status":"pending_legal_review"},{"id":"p2b_hi_1332","concept_id":"evid_digital_comms","language":"hi","expression":"ऑनलाइन कॉल डिटेल रिकॉर्ड","verification_status":"pending_legal_review"},{"id":"p2b_hi_1333","concept_id":"evid_digital_comms","language":"hi","expression":"दस्तावेज कॉल डिटेल रिकॉर्ड","verification_status":"pending_legal_review"},{"id":"p2b_hi_1334","concept_id":"evid_digital_comms","language":"hi","expression":"आवेदन कॉल डिटेल रिकॉर्ड","verification_status":"pending_legal_review"},{"id":"p2b_hi_1335","concept_id":"evid_digital_comms","language":"hi","expression":"जांच कॉल डिटेल रिकॉर्ड","verification_status":"pending_legal_review"},{"id":"p2b_hi_1336","concept_id":"evid_digital_comms","language":"hi","expression":"रिपोर्ट कॉल डिटेल रिकॉर्ड","verification_status":"pending_legal_review"},{"id":"p2b_hi_1337","concept_id":"evid_digital_comms","language":"hi","expression":"अधिकार कॉल डिटेल रिकॉर्ड","verification_status":"pending_legal_review"},{"id":"p2b_hi_1338","concept_id":"evid_digital_comms","language":"hi","expression":"संरक्षण कॉल डिटेल रिकॉर्ड","verification_status":"pending_legal_review"},{"id":"p2b_hi_1339","concept_id":"evid_digital_comms","language":"hi","expression":"सत्यापन कॉल डिटेल रिकॉर्ड","verification_status":"pending_legal_review"},{"id":"p2b_hi_1340","concept_id":"evid_digital_comms","language":"hi","expression":"कार्रवाई कॉल डिटेल रिकॉर्ड","verification_status":"pending_legal_review"},{"id":"p2b_hi_1341","concept_id":"evid_dying_declaration","language":"hi","expression":"मृत्युकालिक कथन","verification_status":"pending_legal_review"},{"id":"p2b_hi_1342","concept_id":"evid_dying_declaration","language":"hi","expression":"के नियम मृत्युकालिक कथन","verification_status":"pending_legal_review"},{"id":"p2b_hi_1343","concept_id":"evid_dying_declaration","language":"hi","expression":"की प्रक्रिया मृत्युकालिक कथन","verification_status":"pending_legal_review"},{"id":"p2b_hi_1344","concept_id":"evid_dying_declaration","language":"hi","expression":"के मामले में मृत्युकालिक कथन","verification_status":"pending_legal_review"},{"id":"p2b_hi_1345","concept_id":"evid_dying_declaration","language":"hi","expression":"तुरंत मृत्युकालिक कथन","verification_status":"pending_legal_review"},{"id":"p2b_hi_1346","concept_id":"evid_dying_declaration","language":"hi","expression":"कानूनी मृत्युकालिक कथन","verification_status":"pending_legal_review"},{"id":"p2b_hi_1347","concept_id":"evid_dying_declaration","language":"hi","expression":"थाने में मृत्युकालिक कथन","verification_status":"pending_legal_review"},{"id":"p2b_hi_1348","concept_id":"evid_dying_declaration","language":"hi","expression":"कोर्ट में मृत्युकालिक कथन","verification_status":"pending_legal_review"},{"id":"p2b_hi_1349","concept_id":"evid_dying_declaration","language":"hi","expression":"पुलिस द्वारा मृत्युकालिक कथन","verification_status":"pending_legal_review"},{"id":"p2b_hi_1350","concept_id":"evid_dying_declaration","language":"hi","expression":"ऑनलाइन मृत्युकालिक कथन","verification_status":"pending_legal_review"},{"id":"p2b_hi_1351","concept_id":"evid_dying_declaration","language":"hi","expression":"दस्तावेज मृत्युकालिक कथन","verification_status":"pending_legal_review"},{"id":"p2b_hi_1352","concept_id":"evid_dying_declaration","language":"hi","expression":"आवेदन मृत्युकालिक कथन","verification_status":"pending_legal_review"},{"id":"p2b_hi_1353","concept_id":"evid_dying_declaration","language":"hi","expression":"जांच मृत्युकालिक कथन","verification_status":"pending_legal_review"},{"id":"p2b_hi_1354","concept_id":"evid_dying_declaration","language":"hi","expression":"रिपोर्ट मृत्युकालिक कथन","verification_status":"pending_legal_review"},{"id":"p2b_hi_1355","concept_id":"evid_dying_declaration","language":"hi","expression":"अधिकार मृत्युकालिक कथन","verification_status":"pending_legal_review"},{"id":"p2b_hi_1356","concept_id":"evid_dying_declaration","language":"hi","expression":"संरक्षण मृत्युकालिक कथन","verification_status":"pending_legal_review"},{"id":"p2b_hi_1357","concept_id":"evid_dying_declaration","language":"hi","expression":"सत्यापन मृत्युकालिक कथन","verification_status":"pending_legal_review"},{"id":"p2b_hi_1358","concept_id":"evid_dying_declaration","language":"hi","expression":"कार्रवाई मृत्युकालिक कथन","verification_status":"pending_legal_review"},{"id":"p2b_hi_1359","concept_id":"evid_confession_admission","language":"hi","expression":"पुलिस के सामने बयान","verification_status":"pending_legal_review"},{"id":"p2b_hi_1360","concept_id":"evid_confession_admission","language":"hi","expression":"के नियम पुलिस के सामने बयान","verification_status":"pending_legal_review"},{"id":"p2b_hi_1361","concept_id":"evid_confession_admission","language":"hi","expression":"की प्रक्रिया पुलिस के सामने बयान","verification_status":"pending_legal_review"},{"id":"p2b_hi_1362","concept_id":"evid_confession_admission","language":"hi","expression":"के मामले में पुलिस के सामने बयान","verification_status":"pending_legal_review"},{"id":"p2b_hi_1363","concept_id":"evid_confession_admission","language":"hi","expression":"तुरंत पुलिस के सामने बयान","verification_status":"pending_legal_review"},{"id":"p2b_hi_1364","concept_id":"evid_confession_admission","language":"hi","expression":"कानूनी पुलिस के सामने बयान","verification_status":"pending_legal_review"},{"id":"p2b_hi_1365","concept_id":"evid_confession_admission","language":"hi","expression":"थाने में पुलिस के सामने बयान","verification_status":"pending_legal_review"},{"id":"p2b_hi_1366","concept_id":"evid_confession_admission","language":"hi","expression":"कोर्ट में पुलिस के सामने बयान","verification_status":"pending_legal_review"},{"id":"p2b_hi_1367","concept_id":"evid_confession_admission","language":"hi","expression":"पुलिस द्वारा पुलिस के सामने बयान","verification_status":"pending_legal_review"},{"id":"p2b_hi_1368","concept_id":"evid_confession_admission","language":"hi","expression":"ऑनलाइन पुलिस के सामने बयान","verification_status":"pending_legal_review"},{"id":"p2b_hi_1369","concept_id":"evid_confession_admission","language":"hi","expression":"दस्तावेज पुलिस के सामने बयान","verification_status":"pending_legal_review"},{"id":"p2b_hi_1370","concept_id":"evid_confession_admission","language":"hi","expression":"आवेदन पुलिस के सामने बयान","verification_status":"pending_legal_review"},{"id":"p2b_hi_1371","concept_id":"evid_confession_admission","language":"hi","expression":"जांच पुलिस के सामने बयान","verification_status":"pending_legal_review"},{"id":"p2b_hi_1372","concept_id":"evid_confession_admission","language":"hi","expression":"रिपोर्ट पुलिस के सामने बयान","verification_status":"pending_legal_review"},{"id":"p2b_hi_1373","concept_id":"evid_confession_admission","language":"hi","expression":"अधिकार पुलिस के सामने बयान","verification_status":"pending_legal_review"},{"id":"p2b_hi_1374","concept_id":"evid_confession_admission","language":"hi","expression":"संरक्षण पुलिस के सामने बयान","verification_status":"pending_legal_review"},{"id":"p2b_hi_1375","concept_id":"evid_confession_admission","language":"hi","expression":"सत्यापन पुलिस के सामने बयान","verification_status":"pending_legal_review"},{"id":"p2b_hi_1376","concept_id":"evid_confession_admission","language":"hi","expression":"कार्रवाई पुलिस के सामने बयान","verification_status":"pending_legal_review"},{"id":"p2b_hi_1377","concept_id":"evid_forensic_expert","language":"hi","expression":"फॉरेंसिक रिपोर्ट","verification_status":"pending_legal_review"},{"id":"p2b_hi_1378","concept_id":"evid_forensic_expert","language":"hi","expression":"के नियम फॉरेंसिक रिपोर्ट","verification_status":"pending_legal_review"},{"id":"p2b_hi_1379","concept_id":"evid_forensic_expert","language":"hi","expression":"की प्रक्रिया फॉरेंसिक रिपोर्ट","verification_status":"pending_legal_review"},{"id":"p2b_hi_1380","concept_id":"evid_forensic_expert","language":"hi","expression":"के मामले में फॉरेंसिक रिपोर्ट","verification_status":"pending_legal_review"},{"id":"p2b_hi_1381","concept_id":"evid_forensic_expert","language":"hi","expression":"तुरंत फॉरेंसिक रिपोर्ट","verification_status":"pending_legal_review"},{"id":"p2b_hi_1382","concept_id":"evid_forensic_expert","language":"hi","expression":"कानूनी फॉरेंसिक रिपोर्ट","verification_status":"pending_legal_review"},{"id":"p2b_hi_1383","concept_id":"evid_forensic_expert","language":"hi","expression":"थाने में फॉरेंसिक रिपोर्ट","verification_status":"pending_legal_review"},{"id":"p2b_hi_1384","concept_id":"evid_forensic_expert","language":"hi","expression":"कोर्ट में फॉरेंसिक रिपोर्ट","verification_status":"pending_legal_review"},{"id":"p2b_hi_1385","concept_id":"evid_forensic_expert","language":"hi","expression":"पुलिस द्वारा फॉरेंसिक रिपोर्ट","verification_status":"pending_legal_review"},{"id":"p2b_hi_1386","concept_id":"evid_forensic_expert","language":"hi","expression":"ऑनलाइन फॉरेंसिक रिपोर्ट","verification_status":"pending_legal_review"},{"id":"p2b_hi_1387","concept_id":"evid_forensic_expert","language":"hi","expression":"दस्तावेज फॉरेंसिक रिपोर्ट","verification_status":"pending_legal_review"},{"id":"p2b_hi_1388","concept_id":"evid_forensic_expert","language":"hi","expression":"आवेदन फॉरेंसिक रिपोर्ट","verification_status":"pending_legal_review"},{"id":"p2b_hi_1389","concept_id":"evid_forensic_expert","language":"hi","expression":"जांच फॉरेंसिक रिपोर्ट","verification_status":"pending_legal_review"},{"id":"p2b_hi_1390","concept_id":"evid_forensic_expert","language":"hi","expression":"रिपोर्ट फॉरेंसिक रिपोर्ट","verification_status":"pending_legal_review"},{"id":"p2b_hi_1391","concept_id":"evid_forensic_expert","language":"hi","expression":"अधिकार फॉरेंसिक रिपोर्ट","verification_status":"pending_legal_review"},{"id":"p2b_hi_1392","concept_id":"evid_forensic_expert","language":"hi","expression":"संरक्षण फॉरेंसिक रिपोर्ट","verification_status":"pending_legal_review"},{"id":"p2b_hi_1393","concept_id":"evid_forensic_expert","language":"hi","expression":"सत्यापन फॉरेंसिक रिपोर्ट","verification_status":"pending_legal_review"},{"id":"p2b_hi_1394","concept_id":"evid_forensic_expert","language":"hi","expression":"कार्रवाई फॉरेंसिक रिपोर्ट","verification_status":"pending_legal_review"},{"id":"p2b_hi_1395","concept_id":"evid_documentary","language":"hi","expression":"दस्तावेजी साक्ष्य","verification_status":"pending_legal_review"},{"id":"p2b_hi_1396","concept_id":"evid_documentary","language":"hi","expression":"के नियम दस्तावेजी साक्ष्य","verification_status":"pending_legal_review"},{"id":"p2b_hi_1397","concept_id":"evid_documentary","language":"hi","expression":"की प्रक्रिया दस्तावेजी साक्ष्य","verification_status":"pending_legal_review"},{"id":"p2b_hi_1398","concept_id":"evid_documentary","language":"hi","expression":"के मामले में दस्तावेजी साक्ष्य","verification_status":"pending_legal_review"},{"id":"p2b_hi_1399","concept_id":"evid_documentary","language":"hi","expression":"तुरंत दस्तावेजी साक्ष्य","verification_status":"pending_legal_review"},{"id":"p2b_hi_1400","concept_id":"evid_documentary","language":"hi","expression":"कानूनी दस्तावेजी साक्ष्य","verification_status":"pending_legal_review"},{"id":"p2b_hi_1401","concept_id":"evid_documentary","language":"hi","expression":"थाने में दस्तावेजी साक्ष्य","verification_status":"pending_legal_review"},{"id":"p2b_hi_1402","concept_id":"evid_documentary","language":"hi","expression":"कोर्ट में दस्तावेजी साक्ष्य","verification_status":"pending_legal_review"},{"id":"p2b_hi_1403","concept_id":"evid_documentary","language":"hi","expression":"पुलिस द्वारा दस्तावेजी साक्ष्य","verification_status":"pending_legal_review"},{"id":"p2b_hi_1404","concept_id":"evid_documentary","language":"hi","expression":"ऑनलाइन दस्तावेजी साक्ष्य","verification_status":"pending_legal_review"},{"id":"p2b_hi_1405","concept_id":"evid_documentary","language":"hi","expression":"दस्तावेज दस्तावेजी साक्ष्य","verification_status":"pending_legal_review"},{"id":"p2b_hi_1406","concept_id":"evid_documentary","language":"hi","expression":"आवेदन दस्तावेजी साक्ष्य","verification_status":"pending_legal_review"},{"id":"p2b_hi_1407","concept_id":"evid_documentary","language":"hi","expression":"जांच दस्तावेजी साक्ष्य","verification_status":"pending_legal_review"},{"id":"p2b_hi_1408","concept_id":"evid_documentary","language":"hi","expression":"रिपोर्ट दस्तावेजी साक्ष्य","verification_status":"pending_legal_review"},{"id":"p2b_hi_1409","concept_id":"evid_documentary","language":"hi","expression":"अधिकार दस्तावेजी साक्ष्य","verification_status":"pending_legal_review"},{"id":"p2b_hi_1410","concept_id":"evid_documentary","language":"hi","expression":"संरक्षण दस्तावेजी साक्ष्य","verification_status":"pending_legal_review"},{"id":"p2b_hi_1411","concept_id":"evid_documentary","language":"hi","expression":"सत्यापन दस्तावेजी साक्ष्य","verification_status":"pending_legal_review"},{"id":"p2b_hi_1412","concept_id":"evid_documentary","language":"hi","expression":"कार्रवाई दस्तावेजी साक्ष्य","verification_status":"pending_legal_review"},{"id":"p2b_hi_1413","concept_id":"evid_chain_of_custody","language":"hi","expression":"सबूत की सुरक्षा","verification_status":"pending_legal_review"},{"id":"p2b_hi_1414","concept_id":"evid_chain_of_custody","language":"hi","expression":"के नियम सबूत की सुरक्षा","verification_status":"pending_legal_review"},{"id":"p2b_hi_1415","concept_id":"evid_chain_of_custody","language":"hi","expression":"की प्रक्रिया सबूत की सुरक्षा","verification_status":"pending_legal_review"},{"id":"p2b_hi_1416","concept_id":"evid_chain_of_custody","language":"hi","expression":"के मामले में सबूत की सुरक्षा","verification_status":"pending_legal_review"},{"id":"p2b_hi_1417","concept_id":"evid_chain_of_custody","language":"hi","expression":"तुरंत सबूत की सुरक्षा","verification_status":"pending_legal_review"},{"id":"p2b_hi_1418","concept_id":"evid_chain_of_custody","language":"hi","expression":"कानूनी सबूत की सुरक्षा","verification_status":"pending_legal_review"},{"id":"p2b_hi_1419","concept_id":"evid_chain_of_custody","language":"hi","expression":"थाने में सबूत की सुरक्षा","verification_status":"pending_legal_review"},{"id":"p2b_hi_1420","concept_id":"evid_chain_of_custody","language":"hi","expression":"कोर्ट में सबूत की सुरक्षा","verification_status":"pending_legal_review"},{"id":"p2b_hi_1421","concept_id":"evid_chain_of_custody","language":"hi","expression":"पुलिस द्वारा सबूत की सुरक्षा","verification_status":"pending_legal_review"},{"id":"p2b_hi_1422","concept_id":"evid_chain_of_custody","language":"hi","expression":"ऑनलाइन सबूत की सुरक्षा","verification_status":"pending_legal_review"},{"id":"p2b_hi_1423","concept_id":"evid_chain_of_custody","language":"hi","expression":"दस्तावेज सबूत की सुरक्षा","verification_status":"pending_legal_review"},{"id":"p2b_hi_1424","concept_id":"evid_chain_of_custody","language":"hi","expression":"आवेदन सबूत की सुरक्षा","verification_status":"pending_legal_review"},{"id":"p2b_hi_1425","concept_id":"evid_chain_of_custody","language":"hi","expression":"जांच सबूत की सुरक्षा","verification_status":"pending_legal_review"},{"id":"p2b_hi_1426","concept_id":"evid_chain_of_custody","language":"hi","expression":"रिपोर्ट सबूत की सुरक्षा","verification_status":"pending_legal_review"},{"id":"p2b_hi_1427","concept_id":"evid_chain_of_custody","language":"hi","expression":"अधिकार सबूत की सुरक्षा","verification_status":"pending_legal_review"},{"id":"p2b_hi_1428","concept_id":"evid_chain_of_custody","language":"hi","expression":"संरक्षण सबूत की सुरक्षा","verification_status":"pending_legal_review"},{"id":"p2b_hi_1429","concept_id":"evid_chain_of_custody","language":"hi","expression":"सत्यापन सबूत की सुरक्षा","verification_status":"pending_legal_review"},{"id":"p2b_hi_1430","concept_id":"evid_chain_of_custody","language":"hi","expression":"कार्रवाई सबूत की सुरक्षा","verification_status":"pending_legal_review"}]
+[
+  {
+    "id": "p2b_hi_1071",
+    "concept_id": "proc_fir_registration",
+    "language": "hi",
+    "expression": "एफआईआर दर्ज करना",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1086",
+    "concept_id": "proc_fir_registration",
+    "language": "hi",
+    "expression": "संरक्षण एफआईआर दर्ज करना",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1087",
+    "concept_id": "proc_fir_registration",
+    "language": "hi",
+    "expression": "सत्यापन एफआईआर दर्ज करना",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1088",
+    "concept_id": "proc_fir_registration",
+    "language": "hi",
+    "expression": "कार्रवाई एफआईआर दर्ज करना",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1089",
+    "concept_id": "proc_zero_fir",
+    "language": "hi",
+    "expression": "जीरो एफआईआर",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1104",
+    "concept_id": "proc_zero_fir",
+    "language": "hi",
+    "expression": "संरक्षण जीरो एफआईआर",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1105",
+    "concept_id": "proc_zero_fir",
+    "language": "hi",
+    "expression": "सत्यापन जीरो एफआईआर",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1106",
+    "concept_id": "proc_zero_fir",
+    "language": "hi",
+    "expression": "कार्रवाई जीरो एफआईआर",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1107",
+    "concept_id": "proc_arrest_procedure",
+    "language": "hi",
+    "expression": "बिना वारंट गिरफ्तारी",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1122",
+    "concept_id": "proc_arrest_procedure",
+    "language": "hi",
+    "expression": "संरक्षण बिना वारंट गिरफ्तारी",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1123",
+    "concept_id": "proc_arrest_procedure",
+    "language": "hi",
+    "expression": "सत्यापन बिना वारंट गिरफ्तारी",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1124",
+    "concept_id": "proc_arrest_procedure",
+    "language": "hi",
+    "expression": "कार्रवाई बिना वारंट गिरफ्तारी",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1125",
+    "concept_id": "proc_notice_appearance",
+    "language": "hi",
+    "expression": "पुलिस नोटिस",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1140",
+    "concept_id": "proc_notice_appearance",
+    "language": "hi",
+    "expression": "संरक्षण पुलिस नोटिस",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1141",
+    "concept_id": "proc_notice_appearance",
+    "language": "hi",
+    "expression": "सत्यापन पुलिस नोटिस",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1142",
+    "concept_id": "proc_notice_appearance",
+    "language": "hi",
+    "expression": "कार्रवाई पुलिस नोटिस",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1143",
+    "concept_id": "proc_bail_regular",
+    "language": "hi",
+    "expression": "जमानत आवेदन",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1158",
+    "concept_id": "proc_bail_regular",
+    "language": "hi",
+    "expression": "संरक्षण जमानत आवेदन",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1159",
+    "concept_id": "proc_bail_regular",
+    "language": "hi",
+    "expression": "सत्यापन जमानत आवेदन",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1160",
+    "concept_id": "proc_bail_regular",
+    "language": "hi",
+    "expression": "कार्रवाई जमानत आवेदन",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1161",
+    "concept_id": "proc_remand_custody",
+    "language": "hi",
+    "expression": "पुलिस रिमांड",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1176",
+    "concept_id": "proc_remand_custody",
+    "language": "hi",
+    "expression": "संरक्षण पुलिस रिमांड",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1177",
+    "concept_id": "proc_remand_custody",
+    "language": "hi",
+    "expression": "सत्यापन पुलिस रिमांड",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1178",
+    "concept_id": "proc_remand_custody",
+    "language": "hi",
+    "expression": "कार्रवाई पुलिस रिमांड",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1179",
+    "concept_id": "proc_search_seizure",
+    "language": "hi",
+    "expression": "तलाशी और जब्ती",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1194",
+    "concept_id": "proc_search_seizure",
+    "language": "hi",
+    "expression": "संरक्षण तलाशी और जब्ती",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1195",
+    "concept_id": "proc_search_seizure",
+    "language": "hi",
+    "expression": "सत्यापन तलाशी और जब्ती",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1196",
+    "concept_id": "proc_search_seizure",
+    "language": "hi",
+    "expression": "कार्रवाई तलाशी और जब्ती",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1197",
+    "concept_id": "proc_summons_warrant",
+    "language": "hi",
+    "expression": "गिरफ्तारी वारंट",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1212",
+    "concept_id": "proc_summons_warrant",
+    "language": "hi",
+    "expression": "संरक्षण गिरफ्तारी वारंट",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1213",
+    "concept_id": "proc_summons_warrant",
+    "language": "hi",
+    "expression": "सत्यापन गिरफ्तारी वारंट",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1214",
+    "concept_id": "proc_summons_warrant",
+    "language": "hi",
+    "expression": "कार्रवाई गिरफ्तारी वारंट",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1215",
+    "concept_id": "proc_chargesheet",
+    "language": "hi",
+    "expression": "चार्जशीट दाखिल",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1230",
+    "concept_id": "proc_chargesheet",
+    "language": "hi",
+    "expression": "संरक्षण चार्जशीट दाखिल",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1231",
+    "concept_id": "proc_chargesheet",
+    "language": "hi",
+    "expression": "सत्यापन चार्जशीट दाखिल",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1232",
+    "concept_id": "proc_chargesheet",
+    "language": "hi",
+    "expression": "कार्रवाई चार्जशीट दाखिल",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1233",
+    "concept_id": "proc_witness_exam",
+    "language": "hi",
+    "expression": "गवाह के बयान",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1248",
+    "concept_id": "proc_witness_exam",
+    "language": "hi",
+    "expression": "संरक्षण गवाह के बयान",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1249",
+    "concept_id": "proc_witness_exam",
+    "language": "hi",
+    "expression": "सत्यापन गवाह के बयान",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1250",
+    "concept_id": "proc_witness_exam",
+    "language": "hi",
+    "expression": "कार्रवाई गवाह के बयान",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1251",
+    "concept_id": "proc_missing_person",
+    "language": "hi",
+    "expression": "गुमशुदा व्यक्ति",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1266",
+    "concept_id": "proc_missing_person",
+    "language": "hi",
+    "expression": "संरक्षण गुमशुदा व्यक्ति",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1267",
+    "concept_id": "proc_missing_person",
+    "language": "hi",
+    "expression": "सत्यापन गुमशुदा व्यक्ति",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1268",
+    "concept_id": "proc_missing_person",
+    "language": "hi",
+    "expression": "कार्रवाई गुमशुदा व्यक्ति",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1269",
+    "concept_id": "proc_victim_assistance",
+    "language": "hi",
+    "expression": "पीड़ित सहायता",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1284",
+    "concept_id": "proc_victim_assistance",
+    "language": "hi",
+    "expression": "संरक्षण पीड़ित सहायता",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1285",
+    "concept_id": "proc_victim_assistance",
+    "language": "hi",
+    "expression": "सत्यापन पीड़ित सहायता",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1286",
+    "concept_id": "proc_victim_assistance",
+    "language": "hi",
+    "expression": "कार्रवाई पीड़ित सहायता",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1287",
+    "concept_id": "evid_cctv_footage",
+    "language": "hi",
+    "expression": "सीसीटीवी फुटेज",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1302",
+    "concept_id": "evid_cctv_footage",
+    "language": "hi",
+    "expression": "संरक्षण सीसीटीवी फुटेज",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1303",
+    "concept_id": "evid_cctv_footage",
+    "language": "hi",
+    "expression": "सत्यापन सीसीटीवी फुटेज",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1304",
+    "concept_id": "evid_cctv_footage",
+    "language": "hi",
+    "expression": "कार्रवाई सीसीटीवी फुटेज",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1305",
+    "concept_id": "evid_electronic_record",
+    "language": "hi",
+    "expression": "इलेक्ट्रॉनिक साक्ष्य",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1320",
+    "concept_id": "evid_electronic_record",
+    "language": "hi",
+    "expression": "संरक्षण इलेक्ट्रॉनिक साक्ष्य",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1321",
+    "concept_id": "evid_electronic_record",
+    "language": "hi",
+    "expression": "सत्यापन इलेक्ट्रॉनिक साक्ष्य",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1322",
+    "concept_id": "evid_electronic_record",
+    "language": "hi",
+    "expression": "कार्रवाई इलेक्ट्रॉनिक साक्ष्य",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1323",
+    "concept_id": "evid_digital_comms",
+    "language": "hi",
+    "expression": "कॉल डिटेल रिकॉर्ड",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1338",
+    "concept_id": "evid_digital_comms",
+    "language": "hi",
+    "expression": "संरक्षण कॉल डिटेल रिकॉर्ड",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1339",
+    "concept_id": "evid_digital_comms",
+    "language": "hi",
+    "expression": "सत्यापन कॉल डिटेल रिकॉर्ड",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1340",
+    "concept_id": "evid_digital_comms",
+    "language": "hi",
+    "expression": "कार्रवाई कॉल डिटेल रिकॉर्ड",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1341",
+    "concept_id": "evid_dying_declaration",
+    "language": "hi",
+    "expression": "मृत्युकालिक कथन",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1356",
+    "concept_id": "evid_dying_declaration",
+    "language": "hi",
+    "expression": "संरक्षण मृत्युकालिक कथन",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1357",
+    "concept_id": "evid_dying_declaration",
+    "language": "hi",
+    "expression": "सत्यापन मृत्युकालिक कथन",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1358",
+    "concept_id": "evid_dying_declaration",
+    "language": "hi",
+    "expression": "कार्रवाई मृत्युकालिक कथन",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1359",
+    "concept_id": "evid_confession_admission",
+    "language": "hi",
+    "expression": "पुलिस के सामने बयान",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1374",
+    "concept_id": "evid_confession_admission",
+    "language": "hi",
+    "expression": "संरक्षण पुलिस के सामने बयान",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1375",
+    "concept_id": "evid_confession_admission",
+    "language": "hi",
+    "expression": "सत्यापन पुलिस के सामने बयान",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1376",
+    "concept_id": "evid_confession_admission",
+    "language": "hi",
+    "expression": "कार्रवाई पुलिस के सामने बयान",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1377",
+    "concept_id": "evid_forensic_expert",
+    "language": "hi",
+    "expression": "फॉरेंसिक रिपोर्ट",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1392",
+    "concept_id": "evid_forensic_expert",
+    "language": "hi",
+    "expression": "संरक्षण फॉरेंसिक रिपोर्ट",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1393",
+    "concept_id": "evid_forensic_expert",
+    "language": "hi",
+    "expression": "सत्यापन फॉरेंसिक रिपोर्ट",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1394",
+    "concept_id": "evid_forensic_expert",
+    "language": "hi",
+    "expression": "कार्रवाई फॉरेंसिक रिपोर्ट",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1395",
+    "concept_id": "evid_documentary",
+    "language": "hi",
+    "expression": "दस्तावेजी साक्ष्य",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1410",
+    "concept_id": "evid_documentary",
+    "language": "hi",
+    "expression": "संरक्षण दस्तावेजी साक्ष्य",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1411",
+    "concept_id": "evid_documentary",
+    "language": "hi",
+    "expression": "सत्यापन दस्तावेजी साक्ष्य",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1412",
+    "concept_id": "evid_documentary",
+    "language": "hi",
+    "expression": "कार्रवाई दस्तावेजी साक्ष्य",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1413",
+    "concept_id": "evid_chain_of_custody",
+    "language": "hi",
+    "expression": "सबूत की सुरक्षा",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1428",
+    "concept_id": "evid_chain_of_custody",
+    "language": "hi",
+    "expression": "संरक्षण सबूत की सुरक्षा",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1429",
+    "concept_id": "evid_chain_of_custody",
+    "language": "hi",
+    "expression": "सत्यापन सबूत की सुरक्षा",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2b_hi_1430",
+    "concept_id": "evid_chain_of_custody",
+    "language": "hi",
+    "expression": "कार्रवाई सबूत की सुरक्षा",
+    "verification_status": "pending_legal_review"
+  },
+  {
+    "id": "p2d_hi_5081",
+    "concept_id": "inc_murder",
+    "language": "hi",
+    "expression": "मर्डर कर दिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5082",
+    "concept_id": "inc_murder",
+    "language": "hi",
+    "expression": "जान से मार दिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5083",
+    "concept_id": "inc_murder",
+    "language": "hi",
+    "expression": "किसी की जान ले ली",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5084",
+    "concept_id": "inc_murder",
+    "language": "hi",
+    "expression": "गला रेतकर हत्या",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5085",
+    "concept_id": "inc_murder",
+    "language": "hi",
+    "expression": "जहर देकर मार दिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5086",
+    "concept_id": "inc_murder",
+    "language": "hi",
+    "expression": "लाश मिली",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5087",
+    "concept_id": "inc_murder",
+    "language": "hi",
+    "expression": "पीटकर मार डाला",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5088",
+    "concept_id": "inc_murder",
+    "language": "hi",
+    "expression": "कत्ल",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5089",
+    "concept_id": "inc_murder",
+    "language": "hi",
+    "expression": "मर्डर हो गया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5090",
+    "concept_id": "inc_murder",
+    "language": "hi",
+    "expression": "जान ले ली",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5091",
+    "concept_id": "inc_murder",
+    "language": "hi",
+    "expression": "हत्या कर दी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5092",
+    "concept_id": "inc_mob_lynching",
+    "language": "hi",
+    "expression": "मॉब लिंचिंग",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5093",
+    "concept_id": "inc_mob_lynching",
+    "language": "hi",
+    "expression": "माब लिंचिंग",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5094",
+    "concept_id": "inc_mob_lynching",
+    "language": "hi",
+    "expression": "भीड़ ने पीटकर मार दिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5095",
+    "concept_id": "inc_mob_lynching",
+    "language": "hi",
+    "expression": "भीड़ द्वारा हत्या",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5096",
+    "concept_id": "inc_mob_lynching",
+    "language": "hi",
+    "expression": "पांच या अधिक लोगों ने मिलकर मार डाला",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5097",
+    "concept_id": "inc_attempt_murder",
+    "language": "hi",
+    "expression": "हत्या का प्रयास",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5098",
+    "concept_id": "inc_attempt_murder",
+    "language": "hi",
+    "expression": "जान से मारने की कोशिश",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5099",
+    "concept_id": "inc_attempt_murder",
+    "language": "hi",
+    "expression": "गला दबा दिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5100",
+    "concept_id": "inc_attempt_murder",
+    "language": "hi",
+    "expression": "गोली चला दी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5101",
+    "concept_id": "inc_attempt_murder",
+    "language": "hi",
+    "expression": "चाकू घोंप दिया जान लेने के लिए",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5102",
+    "concept_id": "inc_attempt_murder",
+    "language": "hi",
+    "expression": "जानलेवा हमला",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5103",
+    "concept_id": "inc_attempt_murder",
+    "language": "hi",
+    "expression": "गोली मार दी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5104",
+    "concept_id": "inc_attempt_murder",
+    "language": "hi",
+    "expression": "जान से मारने की नीयत",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5105",
+    "concept_id": "inc_culpable_homicide",
+    "language": "hi",
+    "expression": "गैर इरादतन हत्या",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5106",
+    "concept_id": "inc_culpable_homicide",
+    "language": "hi",
+    "expression": "अपराधिक मानव वध",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5107",
+    "concept_id": "inc_culpable_homicide",
+    "language": "hi",
+    "expression": "आपराधिक मानव वध",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5108",
+    "concept_id": "inc_culpable_homicide",
+    "language": "hi",
+    "expression": "गुस्से में धक्का लगने से मौत",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5109",
+    "concept_id": "inc_death_negligence",
+    "language": "hi",
+    "expression": "लापरवाही से मृत्यु",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5110",
+    "concept_id": "inc_death_negligence",
+    "language": "hi",
+    "expression": "सड़क दुर्घटना में मौत",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5111",
+    "concept_id": "inc_death_negligence",
+    "language": "hi",
+    "expression": "अस्पताल की लापरवाही से मौत",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5112",
+    "concept_id": "inc_death_negligence",
+    "language": "hi",
+    "expression": "उपेक्षा द्वारा मृत्यु",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5113",
+    "concept_id": "inc_abetment_suicide",
+    "language": "hi",
+    "expression": "आत्महत्या के लिए उकसाना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5114",
+    "concept_id": "inc_abetment_suicide",
+    "language": "hi",
+    "expression": "आत्महत्या को विवश करना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5115",
+    "concept_id": "inc_abetment_suicide",
+    "language": "hi",
+    "expression": "मानसिक प्रताड़ना से खुदकुशी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5116",
+    "concept_id": "inc_abetment_suicide",
+    "language": "hi",
+    "expression": "सुसाइड के लिए उकसाया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5117",
+    "concept_id": "inc_dowry_death",
+    "language": "hi",
+    "expression": "दहेज मृत्यु",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5118",
+    "concept_id": "inc_dowry_death",
+    "language": "hi",
+    "expression": "दहेज हत्या",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5119",
+    "concept_id": "inc_dowry_death",
+    "language": "hi",
+    "expression": "दहेज के लिए बहू को मार डाला",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5120",
+    "concept_id": "inc_dowry_death",
+    "language": "hi",
+    "expression": "दहेज की मांग पर मृत्यु",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5121",
+    "concept_id": "inc_dowry_cruelty_specific",
+    "language": "hi",
+    "expression": "दहेज उत्पीड़न",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5122",
+    "concept_id": "inc_dowry_cruelty_specific",
+    "language": "hi",
+    "expression": "दहेज प्रताड़ना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5123",
+    "concept_id": "inc_dowry_cruelty_specific",
+    "language": "hi",
+    "expression": "ससुराल वाले दहेज के लिए तंग कर रहे",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5124",
+    "concept_id": "inc_dowry_cruelty_specific",
+    "language": "hi",
+    "expression": "पति और ससुराल वालों द्वारा क्रूरता",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5125",
+    "concept_id": "inc_dowry_cruelty_specific",
+    "language": "hi",
+    "expression": "दहेज के लिए मारपीट",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5126",
+    "concept_id": "inc_simple_hurt_specific",
+    "language": "hi",
+    "expression": "स्वेच्छया उपहति",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5127",
+    "concept_id": "inc_simple_hurt_specific",
+    "language": "hi",
+    "expression": "मारपीट की",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5128",
+    "concept_id": "inc_simple_hurt_specific",
+    "language": "hi",
+    "expression": "मारपीट कर दी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5129",
+    "concept_id": "inc_simple_hurt_specific",
+    "language": "hi",
+    "expression": "थप्पड़ मारा",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5130",
+    "concept_id": "inc_simple_hurt_specific",
+    "language": "hi",
+    "expression": "लात घूंसे मारे",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5131",
+    "concept_id": "inc_simple_hurt_specific",
+    "language": "hi",
+    "expression": "लाठी से पीटा",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5132",
+    "concept_id": "inc_simple_hurt_specific",
+    "language": "hi",
+    "expression": "चोट पहुंचाई",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5133",
+    "concept_id": "inc_criminal_force_specific",
+    "language": "hi",
+    "expression": "आपराधिक बल प्रयोग",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5134",
+    "concept_id": "inc_criminal_force_specific",
+    "language": "hi",
+    "expression": "धक्का देकर गिरा दिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5135",
+    "concept_id": "inc_criminal_force_specific",
+    "language": "hi",
+    "expression": "धक्का मुक्की की",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5136",
+    "concept_id": "inc_criminal_force_specific",
+    "language": "hi",
+    "expression": "गलत तरीके से हाथ लगाया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5137",
+    "concept_id": "inc_grievous_hurt_specific",
+    "language": "hi",
+    "expression": "गंभीर चोट",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5138",
+    "concept_id": "inc_grievous_hurt_specific",
+    "language": "hi",
+    "expression": "घोर उपहति",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5139",
+    "concept_id": "inc_grievous_hurt_specific",
+    "language": "hi",
+    "expression": "हाथ तोड़ दिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5140",
+    "concept_id": "inc_grievous_hurt_specific",
+    "language": "hi",
+    "expression": "पैर तोड़ दिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5141",
+    "concept_id": "inc_grievous_hurt_specific",
+    "language": "hi",
+    "expression": "हड्डी टूट गई",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5142",
+    "concept_id": "inc_grievous_hurt_specific",
+    "language": "hi",
+    "expression": "सिर फोड़ दिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5143",
+    "concept_id": "inc_grievous_hurt_specific",
+    "language": "hi",
+    "expression": "दांत तोड़ दिए",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5144",
+    "concept_id": "inc_grievous_hurt_specific",
+    "language": "hi",
+    "expression": "आंख में गंभीर चोट",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5145",
+    "concept_id": "inc_weapon_hurt_specific",
+    "language": "hi",
+    "expression": "खतरनाक हथियार से चोट",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5146",
+    "concept_id": "inc_weapon_hurt_specific",
+    "language": "hi",
+    "expression": "चाकू मार दिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5147",
+    "concept_id": "inc_weapon_hurt_specific",
+    "language": "hi",
+    "expression": "तलवार से वार",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5148",
+    "concept_id": "inc_weapon_hurt_specific",
+    "language": "hi",
+    "expression": "धारदार हथियार से हमला",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5149",
+    "concept_id": "inc_weapon_hurt_specific",
+    "language": "hi",
+    "expression": "सरिया से मारा",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5150",
+    "concept_id": "inc_weapon_hurt_specific",
+    "language": "hi",
+    "expression": "गोली लगने से घायल",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5151",
+    "concept_id": "inc_acid_attack",
+    "language": "hi",
+    "expression": "एसिड हमला",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5152",
+    "concept_id": "inc_acid_attack",
+    "language": "hi",
+    "expression": "तेजाब फेंक दिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5153",
+    "concept_id": "inc_acid_attack",
+    "language": "hi",
+    "expression": "तेजाब हमला",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5154",
+    "concept_id": "inc_acid_attack",
+    "language": "hi",
+    "expression": "एसिड अटैक",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5155",
+    "concept_id": "inc_acid_attack",
+    "language": "hi",
+    "expression": "एसिड डालकर जला दिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5156",
+    "concept_id": "inc_rape",
+    "language": "hi",
+    "expression": "बलात्कार",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5157",
+    "concept_id": "inc_rape",
+    "language": "hi",
+    "expression": "दुष्कर्म",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5158",
+    "concept_id": "inc_rape",
+    "language": "hi",
+    "expression": "जबरदस्ती शारीरिक संबंध बनाए",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5159",
+    "concept_id": "inc_rape",
+    "language": "hi",
+    "expression": "रेप किया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5160",
+    "concept_id": "inc_rape",
+    "language": "hi",
+    "expression": "मर्जी के बिना संबंध",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5161",
+    "concept_id": "inc_false_promise_marriage",
+    "language": "hi",
+    "expression": "लैंगिक रूप से छलपूर्ण सहवास",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5162",
+    "concept_id": "inc_false_promise_marriage",
+    "language": "hi",
+    "expression": "शादी का झांसा देकर संबंध",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5163",
+    "concept_id": "inc_false_promise_marriage",
+    "language": "hi",
+    "expression": "शादी का झूठा वादा करके शारीरिक संबंध",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5164",
+    "concept_id": "inc_false_promise_marriage",
+    "language": "hi",
+    "expression": "नौकरी का झांसा देकर सहवास",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5165",
+    "concept_id": "inc_gang_rape",
+    "language": "hi",
+    "expression": "सामूहिक बलात्कार",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5166",
+    "concept_id": "inc_gang_rape",
+    "language": "hi",
+    "expression": "गैंगरेप",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5167",
+    "concept_id": "inc_gang_rape",
+    "language": "hi",
+    "expression": "कई लोगों ने मिलकर बलात्कार किया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5168",
+    "concept_id": "inc_child_sexual_abuse",
+    "language": "hi",
+    "expression": "नाबालिग से बलात्कार",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5169",
+    "concept_id": "inc_child_sexual_abuse",
+    "language": "hi",
+    "expression": "बच्ची से दुष्कर्म",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5170",
+    "concept_id": "inc_child_sexual_abuse",
+    "language": "hi",
+    "expression": "नाबालिग बच्ची के साथ यौन अपराध",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5171",
+    "concept_id": "inc_sexual_harassment",
+    "language": "hi",
+    "expression": "छेड़छाड़",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5172",
+    "concept_id": "inc_sexual_harassment",
+    "language": "hi",
+    "expression": "महिला से अभद्रता",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5173",
+    "concept_id": "inc_sexual_harassment",
+    "language": "hi",
+    "expression": "बुरे इरादे से हाथ पकड़ा",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5174",
+    "concept_id": "inc_sexual_harassment",
+    "language": "hi",
+    "expression": "लज्जा भंग",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5175",
+    "concept_id": "inc_sexual_harassment",
+    "language": "hi",
+    "expression": "अश्लील इशारे किए",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5176",
+    "concept_id": "inc_sexual_harassment",
+    "language": "hi",
+    "expression": "शारीरिक छेड़खानी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5177",
+    "concept_id": "inc_stalking_specific",
+    "language": "hi",
+    "expression": "पीछा करना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5178",
+    "concept_id": "inc_stalking_specific",
+    "language": "hi",
+    "expression": "रास्ते में पीछा करता है",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5179",
+    "concept_id": "inc_stalking_specific",
+    "language": "hi",
+    "expression": "बार-बार कॉल और मैसेज करके पीछा करना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5180",
+    "concept_id": "inc_stalking_specific",
+    "language": "hi",
+    "expression": "लड़की का पीछा करना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5181",
+    "concept_id": "inc_stalking_specific",
+    "language": "hi",
+    "expression": "अजनबी व्यक्ति पीछे आ रहा था",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5182",
+    "concept_id": "inc_voyeurism_specific",
+    "language": "hi",
+    "expression": "ताक-झांक करना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5183",
+    "concept_id": "inc_voyeurism_specific",
+    "language": "hi",
+    "expression": "बाथरूम में गुप्त कैमरा लगाकर वीडियो रिकॉर्ड किया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5184",
+    "concept_id": "inc_voyeurism_specific",
+    "language": "hi",
+    "expression": "निजी तस्वीरें चुपके से खींची",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5185",
+    "concept_id": "inc_voyeurism_specific",
+    "language": "hi",
+    "expression": "छुपकर वीडियो बनाना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5186",
+    "concept_id": "inc_voyeurism_specific",
+    "language": "hi",
+    "expression": "दृश्यरतिकता",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5187",
+    "concept_id": "inc_theft",
+    "language": "hi",
+    "expression": "चोरी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5188",
+    "concept_id": "inc_theft",
+    "language": "hi",
+    "expression": "मोबाइल चोरी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5189",
+    "concept_id": "inc_theft",
+    "language": "hi",
+    "expression": "मोबाइल चुरा लिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5190",
+    "concept_id": "inc_theft",
+    "language": "hi",
+    "expression": "बाइक चोरी हो गई",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5191",
+    "concept_id": "inc_theft",
+    "language": "hi",
+    "expression": "जेब काट ली",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5192",
+    "concept_id": "inc_theft",
+    "language": "hi",
+    "expression": "सामान चुरा लिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5193",
+    "concept_id": "inc_theft",
+    "language": "hi",
+    "expression": "मोटरसाइकिल चोरी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5194",
+    "concept_id": "inc_theft",
+    "language": "hi",
+    "expression": "गाड़ी चोरी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5195",
+    "concept_id": "inc_house_theft_specific",
+    "language": "hi",
+    "expression": "गृह चोरी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5196",
+    "concept_id": "inc_house_theft_specific",
+    "language": "hi",
+    "expression": "घर का ताला तोड़ दिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5197",
+    "concept_id": "inc_house_theft_specific",
+    "language": "hi",
+    "expression": "घर की खिड़की तोड़कर अंदर घुसे",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5198",
+    "concept_id": "inc_house_theft_specific",
+    "language": "hi",
+    "expression": "मकान में सेंधमारी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5199",
+    "concept_id": "inc_house_theft_specific",
+    "language": "hi",
+    "expression": "अलमारी से नकदी व गहने लेकर भाग गए",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5200",
+    "concept_id": "inc_house_theft_specific",
+    "language": "hi",
+    "expression": "दुकान का शटर तोड़कर चोरी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5201",
+    "concept_id": "inc_snatching",
+    "language": "hi",
+    "expression": "झपटमारी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5202",
+    "concept_id": "inc_snatching",
+    "language": "hi",
+    "expression": "चैन स्नैचिंग",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5203",
+    "concept_id": "inc_snatching",
+    "language": "hi",
+    "expression": "चेन छीन ली",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5204",
+    "concept_id": "inc_snatching",
+    "language": "hi",
+    "expression": "हाथ से मोबाइल छीन लिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5205",
+    "concept_id": "inc_snatching",
+    "language": "hi",
+    "expression": "बैग छीनकर भाग गया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5206",
+    "concept_id": "inc_robbery_specific",
+    "language": "hi",
+    "expression": "लूट",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5207",
+    "concept_id": "inc_robbery_specific",
+    "language": "hi",
+    "expression": "रास्ते में रोककर लूट लिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5208",
+    "concept_id": "inc_robbery_specific",
+    "language": "hi",
+    "expression": "चाकू दिखाकर मोबाइल और पैसे लूट लिए",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5209",
+    "concept_id": "inc_robbery_specific",
+    "language": "hi",
+    "expression": "लूटपाट",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5210",
+    "concept_id": "inc_robbery_specific",
+    "language": "hi",
+    "expression": "डकैती नहीं लूट",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5211",
+    "concept_id": "inc_dacoity_specific",
+    "language": "hi",
+    "expression": "डकैती",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5212",
+    "concept_id": "inc_dacoity_specific",
+    "language": "hi",
+    "expression": "डकैती की योजना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5213",
+    "concept_id": "inc_dacoity_specific",
+    "language": "hi",
+    "expression": "पांच लोगों ने मिलकर लूटपाट की",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5214",
+    "concept_id": "inc_dacoity_specific",
+    "language": "hi",
+    "expression": "पांच या अधिक बदमाशों ने डाका डाला",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5215",
+    "concept_id": "inc_dacoity_specific",
+    "language": "hi",
+    "expression": "डाका डालना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5216",
+    "concept_id": "inc_dacoity_specific",
+    "language": "hi",
+    "expression": "डकै ती",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5217",
+    "concept_id": "inc_stolen_property",
+    "language": "hi",
+    "expression": "चोरी का माल खरीदना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5218",
+    "concept_id": "inc_stolen_property",
+    "language": "hi",
+    "expression": "चोरी का माल खरीदा",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5219",
+    "concept_id": "inc_stolen_property",
+    "language": "hi",
+    "expression": "चोरी की मोटरसाइकिलें कबाड़ी के गोदाम में",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5220",
+    "concept_id": "inc_stolen_property",
+    "language": "hi",
+    "expression": "चोरी का सामान बेचना या रखना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5221",
+    "concept_id": "inc_breach_of_trust",
+    "language": "hi",
+    "expression": "आपराधिक न्यासभंग",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5222",
+    "concept_id": "inc_breach_of_trust",
+    "language": "hi",
+    "expression": "अमानत में खयानत",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5223",
+    "concept_id": "inc_breach_of_trust",
+    "language": "hi",
+    "expression": "धरोहर के पैसे हड़प लिए",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5224",
+    "concept_id": "inc_breach_of_trust",
+    "language": "hi",
+    "expression": "रुपये वापस करने से इनकार",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5225",
+    "concept_id": "inc_breach_of_trust",
+    "language": "hi",
+    "expression": "किराए का सामान बेच दिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5226",
+    "concept_id": "inc_breach_of_trust",
+    "language": "hi",
+    "expression": "कंपनी का पैसा गबन",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5227",
+    "concept_id": "inc_breach_of_trust",
+    "language": "hi",
+    "expression": "पैसे नहीं लौटाए",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5228",
+    "concept_id": "inc_cheating_fraud",
+    "language": "hi",
+    "expression": "धोखाधड़ी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5229",
+    "concept_id": "inc_cheating_fraud",
+    "language": "hi",
+    "expression": "ठगी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5230",
+    "concept_id": "inc_cheating_fraud",
+    "language": "hi",
+    "expression": "केवाईसी अपडेट करके ओटीपी पूछकर पैसे निकाले",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5231",
+    "concept_id": "inc_cheating_fraud",
+    "language": "hi",
+    "expression": "ऑनलाइन शॉपिंग फ्रॉड",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5232",
+    "concept_id": "inc_cheating_fraud",
+    "language": "hi",
+    "expression": "फर्जी नौकरी के नाम पर ठगी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5233",
+    "concept_id": "inc_cheating_fraud",
+    "language": "hi",
+    "expression": "जमीन बेचने के नाम पर पैसे ठगे",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5234",
+    "concept_id": "inc_cheating_fraud",
+    "language": "hi",
+    "expression": "नकली सोना देकर ठगी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5235",
+    "concept_id": "inc_impersonation",
+    "language": "hi",
+    "expression": "छद्म रूप धारण",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5236",
+    "concept_id": "inc_impersonation",
+    "language": "hi",
+    "expression": "नकली पुलिस बनकर",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5237",
+    "concept_id": "inc_impersonation",
+    "language": "hi",
+    "expression": "फर्जी अधिकारी बनकर",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5238",
+    "concept_id": "inc_impersonation",
+    "language": "hi",
+    "expression": "फर्जी अकाउंट बनाकर",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5239",
+    "concept_id": "inc_impersonation",
+    "language": "hi",
+    "expression": "दूसरे के नाम से सिम या खाता",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5240",
+    "concept_id": "inc_cyber_fraud",
+    "language": "hi",
+    "expression": "साइबर धोखाधड़ी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5241",
+    "concept_id": "inc_cyber_fraud",
+    "language": "hi",
+    "expression": "ओटीपी फ्रॉड",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5242",
+    "concept_id": "inc_cyber_fraud",
+    "language": "hi",
+    "expression": "लिंक भेजकर बैंक खाते से पैसे निकाले",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5243",
+    "concept_id": "inc_cyber_fraud",
+    "language": "hi",
+    "expression": "ऑनलाइन ठगी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5244",
+    "concept_id": "inc_cyber_fraud",
+    "language": "hi",
+    "expression": "यूपीआई फ्रॉड",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5245",
+    "concept_id": "inc_extortion_specific",
+    "language": "hi",
+    "expression": "उद्दापन",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5246",
+    "concept_id": "inc_extortion_specific",
+    "language": "hi",
+    "expression": "रंगदारी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5247",
+    "concept_id": "inc_extortion_specific",
+    "language": "hi",
+    "expression": "जबरदस्ती पैसे वसूले",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5248",
+    "concept_id": "inc_extortion_specific",
+    "language": "hi",
+    "expression": "डरा धमकाकर पैसे मांगे",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5249",
+    "concept_id": "inc_extortion_specific",
+    "language": "hi",
+    "expression": "निजी वीडियो वायरल करने की धमकी देकर पैसे वसूले",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5250",
+    "concept_id": "inc_extortion_specific",
+    "language": "hi",
+    "expression": "ब्लैकमेल करना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5251",
+    "concept_id": "inc_kidnapping",
+    "language": "hi",
+    "expression": "अपहरण",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5252",
+    "concept_id": "inc_kidnapping",
+    "language": "hi",
+    "expression": "व्यपहरण",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5253",
+    "concept_id": "inc_kidnapping",
+    "language": "hi",
+    "expression": "बच्चे को उठा ले गए",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5254",
+    "concept_id": "inc_kidnapping",
+    "language": "hi",
+    "expression": "जबरदस्ती गाड़ी में बैठा लिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5255",
+    "concept_id": "inc_kidnapping",
+    "language": "hi",
+    "expression": "स्कूल के बाहर से बच्चे का अपहरण",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5256",
+    "concept_id": "inc_kidnapping",
+    "language": "hi",
+    "expression": "नाबालिग को बहला फुसलाकर भगा ले गया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5257",
+    "concept_id": "inc_ransom_kidnapping_specific",
+    "language": "hi",
+    "expression": "फिरौती के लिए अपहरण",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5258",
+    "concept_id": "inc_ransom_kidnapping_specific",
+    "language": "hi",
+    "expression": "फिरौती मांगी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5259",
+    "concept_id": "inc_ransom_kidnapping_specific",
+    "language": "hi",
+    "expression": "बच्चे को छोड़कर करोड़ों रुपये फिरौती मांगे",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5260",
+    "concept_id": "inc_restraint_specific",
+    "language": "hi",
+    "expression": "सदोष अवरोध",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5261",
+    "concept_id": "inc_restraint_specific",
+    "language": "hi",
+    "expression": "रास्ता रोका",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5262",
+    "concept_id": "inc_restraint_specific",
+    "language": "hi",
+    "expression": "उसका रास्ता रोका",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5263",
+    "concept_id": "inc_restraint_specific",
+    "language": "hi",
+    "expression": "आम रास्ता बंद किया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5264",
+    "concept_id": "inc_restraint_specific",
+    "language": "hi",
+    "expression": "आने जाने से रोका",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5265",
+    "concept_id": "inc_confinement_specific",
+    "language": "hi",
+    "expression": "सदोष परिरोध",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5266",
+    "concept_id": "inc_confinement_specific",
+    "language": "hi",
+    "expression": "कमरे में बंद कर दिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5267",
+    "concept_id": "inc_confinement_specific",
+    "language": "hi",
+    "expression": "घर से निकलने नहीं दिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5268",
+    "concept_id": "inc_confinement_specific",
+    "language": "hi",
+    "expression": "बंधक बना लिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5269",
+    "concept_id": "inc_confinement_specific",
+    "language": "hi",
+    "expression": "दरवाजा बाहर से बंद कर दिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5270",
+    "concept_id": "inc_confinement_specific",
+    "language": "hi",
+    "expression": "दबोच लिया निकलने नहीं दिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5271",
+    "concept_id": "inc_trafficking",
+    "language": "hi",
+    "expression": "मानव तस्करी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5272",
+    "concept_id": "inc_trafficking",
+    "language": "hi",
+    "expression": "बच्चों की खरीद फरोख्त",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5273",
+    "concept_id": "inc_trafficking",
+    "language": "hi",
+    "expression": "बंधुआ मजदूरी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5274",
+    "concept_id": "inc_trafficking",
+    "language": "hi",
+    "expression": "देह व्यापार के लिए तस्करी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5275",
+    "concept_id": "inc_threats",
+    "language": "hi",
+    "expression": "आपराधिक धमकी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5276",
+    "concept_id": "inc_threats",
+    "language": "hi",
+    "expression": "जान से मारने की धमकी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5277",
+    "concept_id": "inc_threats",
+    "language": "hi",
+    "expression": "परिवार को धमकी दी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5278",
+    "concept_id": "inc_threats",
+    "language": "hi",
+    "expression": "देख लेने की धमकी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5279",
+    "concept_id": "inc_threats",
+    "language": "hi",
+    "expression": "गाली गलौज व धमकी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5280",
+    "concept_id": "inc_defamation_specific",
+    "language": "hi",
+    "expression": "मानहानि",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5281",
+    "concept_id": "inc_defamation_specific",
+    "language": "hi",
+    "expression": "सोशल मीडिया पर झूठे आरोप लगाकर प्रतिष्ठा धूमिल की",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5282",
+    "concept_id": "inc_defamation_specific",
+    "language": "hi",
+    "expression": "समाचार पोर्टल पर झूठी बदनामी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5283",
+    "concept_id": "inc_defamation_specific",
+    "language": "hi",
+    "expression": "झूठे पोस्ट से बदनाम किया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5284",
+    "concept_id": "inc_forgery",
+    "language": "hi",
+    "expression": "कूटरचना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5285",
+    "concept_id": "inc_forgery",
+    "language": "hi",
+    "expression": "जाली दस्तावेज",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5286",
+    "concept_id": "inc_forgery",
+    "language": "hi",
+    "expression": "नकली हस्ताक्षर",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5287",
+    "concept_id": "inc_forgery",
+    "language": "hi",
+    "expression": "जाली किरायानामा तैयार किया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5288",
+    "concept_id": "inc_forgery",
+    "language": "hi",
+    "expression": "फर्जी मार्कशीट या सर्टिफिकेट",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5289",
+    "concept_id": "inc_forgery",
+    "language": "hi",
+    "expression": "फर्जी कागज बनाए",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5290",
+    "concept_id": "inc_forgery",
+    "language": "hi",
+    "expression": "कूट रचित दस्तावेज",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5291",
+    "concept_id": "inc_fake_currency",
+    "language": "hi",
+    "expression": "नकली नोट",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5292",
+    "concept_id": "inc_fake_currency",
+    "language": "hi",
+    "expression": "जाली मुद्रा",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5293",
+    "concept_id": "inc_fake_currency",
+    "language": "hi",
+    "expression": "नकली नोट चलाना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5294",
+    "concept_id": "inc_fake_currency",
+    "language": "hi",
+    "expression": "जाली करेंसी छापना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5295",
+    "concept_id": "inc_rioting_specific",
+    "language": "hi",
+    "expression": "बलवा",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5296",
+    "concept_id": "inc_rioting_specific",
+    "language": "hi",
+    "expression": "पथराव किया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5297",
+    "concept_id": "inc_rioting_specific",
+    "language": "hi",
+    "expression": "लाठी लेकर भीड़ ने तोड़फोड़ की",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5298",
+    "concept_id": "inc_rioting_specific",
+    "language": "hi",
+    "expression": "अवैध भीड़ ने हमला किया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5299",
+    "concept_id": "inc_affray_specific",
+    "language": "hi",
+    "expression": "दंगा",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5300",
+    "concept_id": "inc_affray_specific",
+    "language": "hi",
+    "expression": "सार्वजनिक स्थान पर लड़ना झगड़ना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5301",
+    "concept_id": "inc_affray_specific",
+    "language": "hi",
+    "expression": "सड़क पर दो गुटों में मारपीट",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5302",
+    "concept_id": "inc_affray_specific",
+    "language": "hi",
+    "expression": "चौराहे पर झगड़ा",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5303",
+    "concept_id": "inc_public_servant_obstruction",
+    "language": "hi",
+    "expression": "लोक सेवक को बाधा",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5304",
+    "concept_id": "inc_public_servant_obstruction",
+    "language": "hi",
+    "expression": "पुलिस कर्मी पर हमला",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5305",
+    "concept_id": "inc_public_servant_obstruction",
+    "language": "hi",
+    "expression": "ड्यूटी पर तैनात कर्मचारी से मारपीट",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5306",
+    "concept_id": "inc_public_servant_obstruction",
+    "language": "hi",
+    "expression": "सरकारी काम में रुकावट",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5307",
+    "concept_id": "inc_hate_speech_enmity",
+    "language": "hi",
+    "expression": "नफरत फैलाना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5308",
+    "concept_id": "inc_hate_speech_enmity",
+    "language": "hi",
+    "expression": "धार्मिक भावना आहत करना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5309",
+    "concept_id": "inc_hate_speech_enmity",
+    "language": "hi",
+    "expression": "दो समुदायों में वैमनस्य",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5310",
+    "concept_id": "inc_hate_speech_enmity",
+    "language": "hi",
+    "expression": "भड़काऊ भाषण",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5311",
+    "concept_id": "inc_religious_insult_specific",
+    "language": "hi",
+    "expression": "धार्मिक भावना को ठेस",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5312",
+    "concept_id": "inc_religious_insult_specific",
+    "language": "hi",
+    "expression": "धार्मिक स्थान का अपमान",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5313",
+    "concept_id": "inc_religious_insult_specific",
+    "language": "hi",
+    "expression": "धर्म का अपमान",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5314",
+    "concept_id": "inc_trespass_burglary",
+    "language": "hi",
+    "expression": "गृह अतिचार",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5315",
+    "concept_id": "inc_trespass_burglary",
+    "language": "hi",
+    "expression": "जबरन घर में घुस गया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5316",
+    "concept_id": "inc_trespass_burglary",
+    "language": "hi",
+    "expression": "जमीन पर अवैध कब्जा",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5317",
+    "concept_id": "inc_trespass_burglary",
+    "language": "hi",
+    "expression": "दीवार फांदकर मकान में घुसना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5318",
+    "concept_id": "inc_trespass_burglary",
+    "language": "hi",
+    "expression": "मेड़ तोड़कर खेत पर कब्जा",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5319",
+    "concept_id": "inc_mischief_arson",
+    "language": "hi",
+    "expression": "संपत्ति को नुकसान",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5320",
+    "concept_id": "inc_mischief_arson",
+    "language": "hi",
+    "expression": "कार के शीशे तोड़ दिए",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5321",
+    "concept_id": "inc_mischief_arson",
+    "language": "hi",
+    "expression": "फसल बर्बाद कर दी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5322",
+    "concept_id": "inc_mischief_arson",
+    "language": "hi",
+    "expression": "आग लगा दी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5323",
+    "concept_id": "inc_mischief_arson",
+    "language": "hi",
+    "expression": "सरकारी वाहन में आग लगाई",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5324",
+    "concept_id": "inc_mischief_arson",
+    "language": "hi",
+    "expression": "मकान में आगजनी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5325",
+    "concept_id": "inc_mischief_arson",
+    "language": "hi",
+    "expression": "रिष्टि",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5326",
+    "concept_id": "inc_rash_driving_negligence",
+    "language": "hi",
+    "expression": "तेज रफ्तार से गाड़ी चलाना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5327",
+    "concept_id": "inc_rash_driving_negligence",
+    "language": "hi",
+    "expression": "लापरवाही से गाड़ी चलाकर टक्कर मारी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5328",
+    "concept_id": "inc_rash_driving_negligence",
+    "language": "hi",
+    "expression": "रोड एक्सीडेंट कर दिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5329",
+    "concept_id": "inc_rash_driving_negligence",
+    "language": "hi",
+    "expression": "बाइक से टक्कर मारकर घायल किया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5330",
+    "concept_id": "inc_evidence_destruction_specific",
+    "language": "hi",
+    "expression": "साक्ष्य नष्ट करना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5331",
+    "concept_id": "inc_evidence_destruction_specific",
+    "language": "hi",
+    "expression": "सबूत मिटाने के लिए",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5332",
+    "concept_id": "inc_evidence_destruction_specific",
+    "language": "hi",
+    "expression": "खून से सने कपड़े जला दिए",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5333",
+    "concept_id": "inc_evidence_destruction_specific",
+    "language": "hi",
+    "expression": "हथियार नदी में फेंक दिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5334",
+    "concept_id": "inc_evidence_destruction_specific",
+    "language": "hi",
+    "expression": "शव को जलाकर सबूत मिटाए",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5335",
+    "concept_id": "inc_perjury_specific",
+    "language": "hi",
+    "expression": "मिथ्या साक्ष्य देना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5336",
+    "concept_id": "inc_perjury_specific",
+    "language": "hi",
+    "expression": "झूठी गवाही देना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5337",
+    "concept_id": "inc_perjury_specific",
+    "language": "hi",
+    "expression": "न्यायालय में झूठ बोलना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5338",
+    "concept_id": "inc_perjury_specific",
+    "language": "hi",
+    "expression": "झूठा हलफनामा",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5339",
+    "concept_id": "inc_harbouring_specific",
+    "language": "hi",
+    "expression": "अपराधी को आश्रय देना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5340",
+    "concept_id": "inc_harbouring_specific",
+    "language": "hi",
+    "expression": "फरार मुजरिम को घर में छिपाना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5341",
+    "concept_id": "inc_harbouring_specific",
+    "language": "hi",
+    "expression": "आरोपी को पनाह देना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5342",
+    "concept_id": "inc_conspiracy_abetment",
+    "language": "hi",
+    "expression": "आपराधिक षड्यंत्र",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5343",
+    "concept_id": "inc_conspiracy_abetment",
+    "language": "hi",
+    "expression": "अपराध की साजिश रची",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5344",
+    "concept_id": "inc_conspiracy_abetment",
+    "language": "hi",
+    "expression": "अपराध के लिए उकसाया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5345",
+    "concept_id": "inc_conspiracy_abetment",
+    "language": "hi",
+    "expression": "षड्यंत्र के तहत",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5346",
+    "concept_id": "inc_bigamy_obscenity",
+    "language": "hi",
+    "expression": "पहली पत्नी के रहते दूसरी शादी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5347",
+    "concept_id": "inc_bigamy_obscenity",
+    "language": "hi",
+    "expression": "तलाक लिए बिना दूसरा विवाह",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5348",
+    "concept_id": "inc_bigamy_obscenity",
+    "language": "hi",
+    "expression": "सार्वजनिक अश्लीलता",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5349",
+    "concept_id": "inc_bigamy_specific",
+    "language": "hi",
+    "expression": "दूसरा विवाह",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5350",
+    "concept_id": "inc_bigamy_specific",
+    "language": "hi",
+    "expression": "पहली पत्नी से तलाक लिए बिना दूसरी महिला से विवाह",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5351",
+    "concept_id": "inc_bigamy_specific",
+    "language": "hi",
+    "expression": "द्विविवाह",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5352",
+    "concept_id": "inc_foeticide_child",
+    "language": "hi",
+    "expression": "भ्रूणहत्या",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5353",
+    "concept_id": "inc_foeticide_child",
+    "language": "hi",
+    "expression": "शिशु का जीवित पैदा होना रोकना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5354",
+    "concept_id": "inc_foeticide_child",
+    "language": "hi",
+    "expression": "जन्म से पहले बच्चे को मारना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5355",
+    "concept_id": "inc_private_defence",
+    "language": "hi",
+    "expression": "प्राइवेट प्रतिरक्षा का अधिकार",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5356",
+    "concept_id": "inc_private_defence",
+    "language": "hi",
+    "expression": "आत्मरक्षा में बल प्रयोग",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5357",
+    "concept_id": "inc_private_defence",
+    "language": "hi",
+    "expression": "निजी रक्षा",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5358",
+    "concept_id": "inc_public_nuisance",
+    "language": "hi",
+    "expression": "प्रतिकूल लोक न्यूसेंस",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5359",
+    "concept_id": "inc_public_nuisance",
+    "language": "hi",
+    "expression": "लोक न्यूसेंस",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5360",
+    "concept_id": "inc_public_nuisance",
+    "language": "hi",
+    "expression": "सार्वजनिक उपद्रव",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5361",
+    "concept_id": "inc_public_nuisance",
+    "language": "hi",
+    "expression": "रास्ते में गंदगी या बाधा फैलाना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5362",
+    "concept_id": "inc_organized_crime",
+    "language": "hi",
+    "expression": "संगठित अपराध",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5363",
+    "concept_id": "inc_organized_crime",
+    "language": "hi",
+    "expression": "गैंग अपराध सिंडिकेट",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5364",
+    "concept_id": "inc_organized_crime",
+    "language": "hi",
+    "expression": "छोटे संगठित अपराध",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5365",
+    "concept_id": "inc_organized_crime",
+    "language": "hi",
+    "expression": "आतंकवादी कृत्य",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5366",
+    "concept_id": "inc_sovereignty_sedition",
+    "language": "hi",
+    "expression": "देशद्रोह",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5367",
+    "concept_id": "inc_sovereignty_sedition",
+    "language": "hi",
+    "expression": "राजद्रोह",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5368",
+    "concept_id": "inc_sovereignty_sedition",
+    "language": "hi",
+    "expression": "भारत की एकता व संप्रभुता को खतरा",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5369",
+    "concept_id": "proc_fir_registration",
+    "language": "hi",
+    "expression": "एफआईआर दर्ज कराना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5370",
+    "concept_id": "proc_fir_registration",
+    "language": "hi",
+    "expression": "एफआईआर दर्ज नहीं की",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5371",
+    "concept_id": "proc_fir_registration",
+    "language": "hi",
+    "expression": "थानेदार ने रिपोर्ट नहीं लिखी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5372",
+    "concept_id": "proc_fir_registration",
+    "language": "hi",
+    "expression": "संगेय अपराध की प्रथम सूचना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5373",
+    "concept_id": "proc_fir_registration",
+    "language": "hi",
+    "expression": "तुरंत केस दर्ज करना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5374",
+    "concept_id": "proc_fir_registration",
+    "language": "hi",
+    "expression": "ई-एफआईआर दर्ज करना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5375",
+    "concept_id": "proc_zero_fir",
+    "language": "hi",
+    "expression": "दूसरे थाने क्षेत्र की घटना की रिपोर्ट",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5376",
+    "concept_id": "proc_zero_fir",
+    "language": "hi",
+    "expression": "कहीं भी एफआईआर दर्ज कराना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5377",
+    "concept_id": "proc_arrest_procedure",
+    "language": "hi",
+    "expression": "गिरफ्तारी प्रक्रिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5378",
+    "concept_id": "proc_arrest_procedure",
+    "language": "hi",
+    "expression": "गिरफ्तारी हो गई",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5379",
+    "concept_id": "proc_arrest_procedure",
+    "language": "hi",
+    "expression": "पुलिस ने गिरफ्तार कर लिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5380",
+    "concept_id": "proc_arrest_procedure",
+    "language": "hi",
+    "expression": "बिना वारंट गिरफ्तार किया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5381",
+    "concept_id": "proc_arrest_procedure",
+    "language": "hi",
+    "expression": "अरेस्ट प्रोसेस",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5382",
+    "concept_id": "proc_notice_appearance",
+    "language": "hi",
+    "expression": "हाजिरी का नोटिस",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5383",
+    "concept_id": "proc_notice_appearance",
+    "language": "hi",
+    "expression": "धारा 35 BNSS नोटिस",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5384",
+    "concept_id": "proc_notice_appearance",
+    "language": "hi",
+    "expression": "41A नोटिस",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5385",
+    "concept_id": "proc_notice_appearance",
+    "language": "hi",
+    "expression": "थाने से हाजिर होने का नोटिस",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5386",
+    "concept_id": "proc_bail_regular_only",
+    "language": "hi",
+    "expression": "नियमित जमानत",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5387",
+    "concept_id": "proc_bail_regular_only",
+    "language": "hi",
+    "expression": "जमानत आवेदन",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5388",
+    "concept_id": "proc_bail_regular_only",
+    "language": "hi",
+    "expression": "जमानत चाहिए",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5389",
+    "concept_id": "proc_bail_regular_only",
+    "language": "hi",
+    "expression": "बेल कैसे मिलेगी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5390",
+    "concept_id": "proc_bail_anticipatory",
+    "language": "hi",
+    "expression": "अग्रिम जमानत",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5391",
+    "concept_id": "proc_bail_anticipatory",
+    "language": "hi",
+    "expression": "गिरफ्तारी से पहले जमानत",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5392",
+    "concept_id": "proc_bail_anticipatory",
+    "language": "hi",
+    "expression": "एंटीसिपेटरी बेल",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5393",
+    "concept_id": "proc_remand_custody",
+    "language": "hi",
+    "expression": "पुलिस अभिरक्षा रिमांड",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5394",
+    "concept_id": "proc_remand_custody",
+    "language": "hi",
+    "expression": "न्यायिक हिरासत",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5395",
+    "concept_id": "proc_remand_custody",
+    "language": "hi",
+    "expression": "रिमांड अवधि 60 या 90 दिन",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5396",
+    "concept_id": "proc_remand_custody",
+    "language": "hi",
+    "expression": "पुलिस रीमांड",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5397",
+    "concept_id": "proc_search_seizure",
+    "language": "hi",
+    "expression": "तलाशी लेनी है",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5398",
+    "concept_id": "proc_search_seizure",
+    "language": "hi",
+    "expression": "सामान जब्त करना है",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5399",
+    "concept_id": "proc_search_seizure",
+    "language": "hi",
+    "expression": "घर की तलाशी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5400",
+    "concept_id": "proc_search_seizure",
+    "language": "hi",
+    "expression": "गवाह और वीडियो रिकॉर्डिंग के साथ तलाशी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5401",
+    "concept_id": "proc_search_seizure",
+    "language": "hi",
+    "expression": "तलासी और जप्ती",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5402",
+    "concept_id": "proc_summons_warrant",
+    "language": "hi",
+    "expression": "समन और वारंट",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5403",
+    "concept_id": "proc_summons_warrant",
+    "language": "hi",
+    "expression": "गिरफ्तारी वारंट जारी करना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5404",
+    "concept_id": "proc_summons_warrant",
+    "language": "hi",
+    "expression": "कोर्ट का समन",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5405",
+    "concept_id": "proc_summons_warrant",
+    "language": "hi",
+    "expression": "गैर जमानती वारंट",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5406",
+    "concept_id": "proc_chargesheet",
+    "language": "hi",
+    "expression": "चार्जशीट दाखिल करनी है",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5407",
+    "concept_id": "proc_chargesheet",
+    "language": "hi",
+    "expression": "आरोप पत्र",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5408",
+    "concept_id": "proc_chargesheet",
+    "language": "hi",
+    "expression": "पुलिस चालान पेश करना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5409",
+    "concept_id": "proc_chargesheet",
+    "language": "hi",
+    "expression": "अंतिम रिपोर्ट 193",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5410",
+    "concept_id": "proc_witness_exam",
+    "language": "hi",
+    "expression": "गवाह की परीक्षा",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5411",
+    "concept_id": "proc_witness_exam",
+    "language": "hi",
+    "expression": "गवाह का बयान दर्ज करना है",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5412",
+    "concept_id": "proc_witness_exam",
+    "language": "hi",
+    "expression": "मजिस्ट्रेट के सामने 164 या 183 का बयान",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5413",
+    "concept_id": "proc_witness_exam",
+    "language": "hi",
+    "expression": "ब्यान दर्ज करना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5414",
+    "concept_id": "proc_victim_assistance",
+    "language": "hi",
+    "expression": "पीड़ित प्रतिकर योजना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5415",
+    "concept_id": "proc_victim_assistance",
+    "language": "hi",
+    "expression": "मुआवजा योजना पीड़ित",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5416",
+    "concept_id": "proc_victim_assistance",
+    "language": "hi",
+    "expression": "निशुल्क चिकित्सा उपचार पीड़ित",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5417",
+    "concept_id": "proc_inquest_death",
+    "language": "hi",
+    "expression": "अस्वाभाविक मृत्यु की मजिस्ट्रेट जांच",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5418",
+    "concept_id": "proc_inquest_death",
+    "language": "hi",
+    "expression": "पंचनामा",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5419",
+    "concept_id": "proc_inquest_death",
+    "language": "hi",
+    "expression": "संदिग्ध मौत की पुलिस जांच",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5420",
+    "concept_id": "proc_proclaimed_absconder",
+    "language": "hi",
+    "expression": "आरोपी फरार हो गया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5421",
+    "concept_id": "proc_proclaimed_absconder",
+    "language": "hi",
+    "expression": "भगोड़ा अपराधी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5422",
+    "concept_id": "proc_proclaimed_absconder",
+    "language": "hi",
+    "expression": "फरार अपराधी की संपत्ति कुर्क",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5423",
+    "concept_id": "proc_proclaimed_absconder",
+    "language": "hi",
+    "expression": "धारा 82 की उद्घोषणा",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5424",
+    "concept_id": "proc_medical_examination",
+    "language": "hi",
+    "expression": "बलात्कार पीड़िता की मेडिकल जांच",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5425",
+    "concept_id": "proc_medical_examination",
+    "language": "hi",
+    "expression": "गिरफ्तार व्यक्ति की चिकित्सीय जांच",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5426",
+    "concept_id": "proc_medical_examination",
+    "language": "hi",
+    "expression": "मेडिकल मुआयना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5427",
+    "concept_id": "proc_custody_rights_24h",
+    "language": "hi",
+    "expression": "24 घंटे के भीतर मजिस्ट्रेट के सामने पेशी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5428",
+    "concept_id": "proc_custody_rights_24h",
+    "language": "hi",
+    "expression": "वकील से मिलना गिरफ्तार व्यक्ति के अधिकार",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5429",
+    "concept_id": "proc_land_peace_bond",
+    "language": "hi",
+    "expression": "जमीन विवाद पर 145 शांति भंग",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5430",
+    "concept_id": "proc_land_peace_bond",
+    "language": "hi",
+    "expression": "107 का मुचलका",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5431",
+    "concept_id": "proc_land_peace_bond",
+    "language": "hi",
+    "expression": "शांति भंग रोकने के लिए मुचलका",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5432",
+    "concept_id": "proc_case_diary",
+    "language": "hi",
+    "expression": "पुलिस केस डायरी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5433",
+    "concept_id": "proc_case_diary",
+    "language": "hi",
+    "expression": "अन्वेषण केस डायरी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5434",
+    "concept_id": "proc_compounding_withdrawal",
+    "language": "hi",
+    "expression": "समझौता योग्य अपराध का शमन",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5435",
+    "concept_id": "proc_compounding_withdrawal",
+    "language": "hi",
+    "expression": "मुकदमा वापस लेना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5436",
+    "concept_id": "proc_compounding_withdrawal",
+    "language": "hi",
+    "expression": "राजीनामा करना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5437",
+    "concept_id": "proc_bank_property_attachment",
+    "language": "hi",
+    "expression": "संदिग्ध संपत्ति जब्त या बैंक खाता फ्रीज",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5438",
+    "concept_id": "proc_bank_property_attachment",
+    "language": "hi",
+    "expression": "अपराध की आय कुर्क",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5439",
+    "concept_id": "evid_electronic_record",
+    "language": "hi",
+    "expression": "इलेक्ट्रॉनिक अभिलेख प्रमाणपत्र",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5440",
+    "concept_id": "evid_electronic_record",
+    "language": "hi",
+    "expression": "मोबाइल रिकॉर्डिंग",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5441",
+    "concept_id": "evid_electronic_record",
+    "language": "hi",
+    "expression": "65B सर्टिफिकेट",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5442",
+    "concept_id": "evid_electronic_record",
+    "language": "hi",
+    "expression": "63 BSA प्रमाणपत्र",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5443",
+    "concept_id": "evid_cctv_footage",
+    "language": "hi",
+    "expression": "सी सी टी वी फुटेज",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5444",
+    "concept_id": "evid_cctv_footage",
+    "language": "hi",
+    "expression": "कैमरा रिकॉर्डिंग",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5445",
+    "concept_id": "evid_dying_declaration",
+    "language": "hi",
+    "expression": "मृत्यु से पहले दिया गया बयान",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5446",
+    "concept_id": "evid_dying_declaration",
+    "language": "hi",
+    "expression": "मरते समय का बयान",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5447",
+    "concept_id": "evid_confession_admission",
+    "language": "hi",
+    "expression": "अभिरक्षा में संस्वीकृति",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5448",
+    "concept_id": "evid_confession_admission",
+    "language": "hi",
+    "expression": "पुलिस हिरासत में दिया गया कबूलनामा",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5449",
+    "concept_id": "evid_confession_admission",
+    "language": "hi",
+    "expression": "पुलिस के सामने इकबालिया बयान",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5450",
+    "concept_id": "evid_forensic_expert",
+    "language": "hi",
+    "expression": "विशेषज्ञ की राय",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5451",
+    "concept_id": "evid_forensic_expert",
+    "language": "hi",
+    "expression": "फॉरेंसिक विशेषज्ञ की रिपोर्ट",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5452",
+    "concept_id": "evid_forensic_expert",
+    "language": "hi",
+    "expression": "डीएनए और फिंगरप्रिंट रिपोर्ट",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5453",
+    "concept_id": "evid_forensic_expert",
+    "language": "hi",
+    "expression": "एफएसएल रिपोर्ट",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5454",
+    "concept_id": "evid_secondary_evidence",
+    "language": "hi",
+    "expression": "मूल दस्तावेज और द्वितीयक साक्ष्य",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi_5455",
+    "concept_id": "evid_secondary_evidence",
+    "language": "hi",
+    "expression": "दस्तावेज की प्रतिलिपि साक्ष्य",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7456",
+    "concept_id": "inc_murder_punishment",
+    "language": "hi",
+    "expression": "किसी की जान ले ली",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7457",
+    "concept_id": "inc_murder_punishment",
+    "language": "hi",
+    "expression": "मृत्युदंड या कत्ल",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7458",
+    "concept_id": "inc_murder_punishment",
+    "language": "hi",
+    "expression": "कत्ल किया गया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7459",
+    "concept_id": "inc_acid_attack_specific",
+    "language": "hi",
+    "expression": "तेजाब फेंक दिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7460",
+    "concept_id": "inc_acid_attack_specific",
+    "language": "hi",
+    "expression": "चेहरे पर तेजाब फेंक दिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7461",
+    "concept_id": "inc_arson_fire_specific",
+    "language": "hi",
+    "expression": "खेत की फसल जला दी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7462",
+    "concept_id": "inc_arson_fire_specific",
+    "language": "hi",
+    "expression": "आग लगा दी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7463",
+    "concept_id": "inc_arson_fire_specific",
+    "language": "hi",
+    "expression": "पेट्रोल डालकर आग लगा दी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7464",
+    "concept_id": "inc_arson_fire_specific",
+    "language": "hi",
+    "expression": "आग लगाना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7465",
+    "concept_id": "inc_arson_fire_specific",
+    "language": "hi",
+    "expression": "खड़ी ट्रैक्टर में आग",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7466",
+    "concept_id": "inc_animal_mischief_specific",
+    "language": "hi",
+    "expression": "जानवरों को जहर देकर मार डाला",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7467",
+    "concept_id": "inc_animal_mischief_specific",
+    "language": "hi",
+    "expression": "पशु को मार डाला",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7468",
+    "concept_id": "inc_animal_mischief_specific",
+    "language": "hi",
+    "expression": "मवेशी को जहर दिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7469",
+    "concept_id": "inc_trespass_only",
+    "language": "hi",
+    "expression": "आपराधिक अतिचार",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7470",
+    "concept_id": "inc_trespass_only",
+    "language": "hi",
+    "expression": "मेड़ तोड़कर जमीन पर कब्जा",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7471",
+    "concept_id": "inc_house_breaking",
+    "language": "hi",
+    "expression": "घर का ताला तोड़ दिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7472",
+    "concept_id": "inc_house_breaking",
+    "language": "hi",
+    "expression": "ताला तोड़कर चोरी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7473",
+    "concept_id": "inc_house_breaking",
+    "language": "hi",
+    "expression": "रात्रि गृह भेदन",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7474",
+    "concept_id": "inc_modesty_insult",
+    "language": "hi",
+    "expression": "गंदी अश्लील बातें बोलकर महिला को परेशान किया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7475",
+    "concept_id": "inc_modesty_insult",
+    "language": "hi",
+    "expression": "महिला का अपमान",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7476",
+    "concept_id": "inc_impersonation_specific",
+    "language": "hi",
+    "expression": "पुलिस बनकर पैसे ठग लिए",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7477",
+    "concept_id": "inc_impersonation_specific",
+    "language": "hi",
+    "expression": "किसी और के नाम से फर्जी अकाउंट बनाया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7478",
+    "concept_id": "inc_impersonation_specific",
+    "language": "hi",
+    "expression": "फर्जी पुलिस या अधिकारी बनकर ठगी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7479",
+    "concept_id": "inc_public_mischief_rumour",
+    "language": "hi",
+    "expression": "अफवाह फैलाकर लोगों में डर पैदा किया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7480",
+    "concept_id": "inc_public_mischief_rumour",
+    "language": "hi",
+    "expression": "झूठी अफवाह फैलाना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7481",
+    "concept_id": "inc_forgery_specific",
+    "language": "hi",
+    "expression": "नकली हस्ताक्षर कर दिए",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7482",
+    "concept_id": "inc_forgery_specific",
+    "language": "hi",
+    "expression": "नकली हस्ताक्षर करके",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7483",
+    "concept_id": "inc_forgery_specific",
+    "language": "hi",
+    "expression": "नकली वीजा थमा दिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7484",
+    "concept_id": "inc_forgery_specific",
+    "language": "hi",
+    "expression": "जाली किरायानामा तैयार",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7485",
+    "concept_id": "inc_forgery_specific",
+    "language": "hi",
+    "expression": "कूटरचना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7486",
+    "concept_id": "inc_forgery_specific",
+    "language": "hi",
+    "expression": "जाली दस्तावेज बनाना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7487",
+    "concept_id": "inc_public_servant_assault_first",
+    "language": "hi",
+    "expression": "सरकारी कर्मचारी के साथ मारपीट की",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7488",
+    "concept_id": "inc_public_servant_assault_first",
+    "language": "hi",
+    "expression": "नगर निगम दल पर हमला",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7489",
+    "concept_id": "inc_public_servant_assault_first",
+    "language": "hi",
+    "expression": "सरकारी कार्य में बाधा डाली",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7490",
+    "concept_id": "inc_abetment_specific",
+    "language": "hi",
+    "expression": "किसी को अपराध करने के लिए उकसाया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7491",
+    "concept_id": "inc_abetment_specific",
+    "language": "hi",
+    "expression": "अपराध का दुष्प्रेरण",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7492",
+    "concept_id": "inc_conspiracy_abetment",
+    "language": "hi",
+    "expression": "मिलकर अपराध की साजिश रची",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7493",
+    "concept_id": "inc_evidence_destruction_specific",
+    "language": "hi",
+    "expression": "लाश को छिपा दिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7494",
+    "concept_id": "inc_evidence_destruction_specific",
+    "language": "hi",
+    "expression": "खून के सबूत मिटा दिए",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7495",
+    "concept_id": "inc_evidence_destruction_specific",
+    "language": "hi",
+    "expression": "सबूत मिटा दिए",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7496",
+    "concept_id": "inc_evidence_destruction_specific",
+    "language": "hi",
+    "expression": "शव जलाकर साक्ष्य नष्ट किए",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7497",
+    "concept_id": "inc_rioting_specific",
+    "language": "hi",
+    "expression": "भीड़ ने मिलकर हमला कर दिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7498",
+    "concept_id": "inc_rioting_specific",
+    "language": "hi",
+    "expression": "पथराव करते हुए दुकानों में तोड़फोड़ की",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7499",
+    "concept_id": "inc_rioting_specific",
+    "language": "hi",
+    "expression": "अवैध हथियार और लाठी लेकर इकट्ठे हुए",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7500",
+    "concept_id": "inc_affray_specific",
+    "language": "hi",
+    "expression": "सड़क पर दो पक्षों में सार्वजनिक मारपीट",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7501",
+    "concept_id": "inc_affray_specific",
+    "language": "hi",
+    "expression": "सार्वजनिक स्थान पर लड़ना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7502",
+    "concept_id": "inc_hate_speech_enmity",
+    "language": "hi",
+    "expression": "दो गुटों में दंगा भड़काया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7503",
+    "concept_id": "inc_hate_speech_enmity",
+    "language": "hi",
+    "expression": "दो समुदायों में दुश्मनी भड़काई",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7504",
+    "concept_id": "inc_trafficking",
+    "language": "hi",
+    "expression": "काम के बहाने बाहर भेजकर बेच दिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7505",
+    "concept_id": "inc_trafficking",
+    "language": "hi",
+    "expression": "बच्चों या महिलाओं की तस्करी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7506",
+    "concept_id": "inc_cheating_fraud",
+    "language": "hi",
+    "expression": "ग्राहक को नकली सोना देकर ठग लिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7507",
+    "concept_id": "inc_cheating_fraud",
+    "language": "hi",
+    "expression": "एजेंट ने तीन लाख रुपये ठग लिए",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7508",
+    "concept_id": "inc_cyber_fraud",
+    "language": "hi",
+    "expression": "कंप्यूटर हैक करके डेटा चुराया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7509",
+    "concept_id": "inc_cyber_fraud",
+    "language": "hi",
+    "expression": "केवाईसी अपडेट करके ओटीपी पूछकर",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7510",
+    "concept_id": "inc_extortion_specific",
+    "language": "hi",
+    "expression": "दुकानदार से हफ्ता मांग रहा है",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7511",
+    "concept_id": "inc_breach_of_trust",
+    "language": "hi",
+    "expression": "अमानत में रखी रकम हड़प ली",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7512",
+    "concept_id": "inc_breach_of_trust",
+    "language": "hi",
+    "expression": "धरोहर रखे थे जिसे मित्र ने वापस करने से इनकार कर स्वयं हड़प लिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7513",
+    "concept_id": "inc_snatching_only",
+    "language": "hi",
+    "expression": "गले से चेन छीन ली",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7514",
+    "concept_id": "inc_snatching_only",
+    "language": "hi",
+    "expression": "मोबाइल छीनकर भाग गया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7515",
+    "concept_id": "inc_snatching_only",
+    "language": "hi",
+    "expression": "झपटमारी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7516",
+    "concept_id": "inc_robbery_specific",
+    "language": "hi",
+    "expression": "ट्रक को रोककर सशस्त्र लुटेरों ने",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7517",
+    "concept_id": "inc_robbery_specific",
+    "language": "hi",
+    "expression": "पिस्तौल दिखाकर नकदी और मोबाइल फोन छीन लिए",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7518",
+    "concept_id": "inc_theft_simple_only",
+    "language": "hi",
+    "expression": "मोबाइल चुरा लिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7519",
+    "concept_id": "inc_theft_simple_only",
+    "language": "hi",
+    "expression": "चोरी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7520",
+    "concept_id": "inc_theft_simple_only",
+    "language": "hi",
+    "expression": "बाइक चोरी हो गई",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7521",
+    "concept_id": "inc_theft_simple_only",
+    "language": "hi",
+    "expression": "दुकान से सामान चुरा ले गया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7522",
+    "concept_id": "inc_kidnapping_simple_only",
+    "language": "hi",
+    "expression": "बच्चे को उठा ले गए",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7523",
+    "concept_id": "inc_kidnapping_simple_only",
+    "language": "hi",
+    "expression": "जबरदस्ती गाड़ी में बैठा लिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7524",
+    "concept_id": "inc_kidnapping_simple_only",
+    "language": "hi",
+    "expression": "कमरे या वाहन में बंद करके ले गया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7525",
+    "concept_id": "inc_confinement_specific",
+    "language": "hi",
+    "expression": "उसे दबोच लिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7526",
+    "concept_id": "inc_confinement_specific",
+    "language": "hi",
+    "expression": "तीन दिन तक गोदाम में ताला बंद करके रखा",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7527",
+    "concept_id": "inc_child_sexual_abuse",
+    "language": "hi",
+    "expression": "नाबालिग बलात्कार",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7528",
+    "concept_id": "inc_child_sexual_abuse",
+    "language": "hi",
+    "expression": "बच्ची से बलात्कार",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7529",
+    "concept_id": "inc_voyeurism_specific",
+    "language": "hi",
+    "expression": "नहाते समय महिला की फोटो खींची",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7530",
+    "concept_id": "inc_voyeurism_specific",
+    "language": "hi",
+    "expression": "गुप्त कैमरा लगाकर",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7531",
+    "concept_id": "inc_defamation_specific",
+    "language": "hi",
+    "expression": "सोशल मीडिया पर गंदी गालियां दीं",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7532",
+    "concept_id": "inc_defamation_specific",
+    "language": "hi",
+    "expression": "बिना किसी प्रमाण के झूठे आरोप लगाकर सामाजिक प्रतिष्ठा धूमिल की",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7533",
+    "concept_id": "inc_bigamy_specific",
+    "language": "hi",
+    "expression": "पहली पत्नी से तलाक लिए बिना दूसरी महिला से विवाह कर लिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7534",
+    "concept_id": "inc_stolen_property",
+    "language": "hi",
+    "expression": "चोरी का माल खरीदा है",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7535",
+    "concept_id": "inc_stolen_property",
+    "language": "hi",
+    "expression": "चोरी की तीन मोटरसाइकिलें सस्ते दाम पर खरीदकर कबाड़ी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7536",
+    "concept_id": "inc_false_promise_marriage",
+    "language": "hi",
+    "expression": "शादी का झांसा देकर शारीरिक संबंध",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7537",
+    "concept_id": "proc_fir_registration",
+    "language": "hi",
+    "expression": "एफआईआर और ऑनलाइन शिकायत दर्ज करना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7538",
+    "concept_id": "proc_fir_registration",
+    "language": "hi",
+    "expression": "एसआईटी जांच या एफआईआर",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7539",
+    "concept_id": "proc_fir_registration",
+    "language": "hi",
+    "expression": "ई-एफआईआर और ऑनलाइन शिकायत दर्ज करना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7540",
+    "concept_id": "proc_search_seizure",
+    "language": "hi",
+    "expression": "तलाशी के समय गवाह और वीडियो रिकॉर्डिंग",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7541",
+    "concept_id": "proc_witness_magistrate_statement",
+    "language": "hi",
+    "expression": "मजिस्ट्रेट के सामने 164 या 183 का बयान",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi2_7542",
+    "concept_id": "proc_property_attachment_only",
+    "language": "hi",
+    "expression": "फरार अपराधी की संपत्ति कुर्क करना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi3_9543",
+    "concept_id": "inc_deceitful_sexual_69",
+    "language": "hi",
+    "expression": "लैंगिक रूप से छलपूर्ण सहवास",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi3_9544",
+    "concept_id": "inc_deceitful_sexual_69",
+    "language": "hi",
+    "expression": "छलपूर्ण सहवास",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi3_9545",
+    "concept_id": "inc_criminal_conspiracy_61",
+    "language": "hi",
+    "expression": "मिलकर अपराध की साजिश रची",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi3_9546",
+    "concept_id": "inc_criminal_conspiracy_61",
+    "language": "hi",
+    "expression": "अपराध की साजिश",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi3_9547",
+    "concept_id": "inc_stolen_property_specific",
+    "language": "hi",
+    "expression": "चोरी का माल खरीदा है",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi3_9548",
+    "concept_id": "inc_stolen_property_specific",
+    "language": "hi",
+    "expression": "चोरी का माल खरीदा",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi3_9549",
+    "concept_id": "inc_stolen_property_specific",
+    "language": "hi",
+    "expression": "चोरी की तीन मोटरसाइकिलें सस्ते दाम पर खरीदकर",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi3_9550",
+    "concept_id": "inc_stolen_property_specific",
+    "language": "hi",
+    "expression": "कबाड़ी अपने गोदाम में बेचने के लिए छिपाए",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi3_9551",
+    "concept_id": "inc_cheating_general_318",
+    "language": "hi",
+    "expression": "ग्राहक को नकली सोना देकर ठग लिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi3_9552",
+    "concept_id": "inc_cyber_hacking_318",
+    "language": "hi",
+    "expression": "कंप्यूटर हैक करके डेटा चुराया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi3_9553",
+    "concept_id": "inc_cyber_hacking_318",
+    "language": "hi",
+    "expression": "डेटा हैक करके",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi3_9554",
+    "concept_id": "inc_breach_trust_316",
+    "language": "hi",
+    "expression": "अमानत में रखी रकम हड़प ली",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi3_9555",
+    "concept_id": "inc_breach_trust_316",
+    "language": "hi",
+    "expression": "धरोहर रखे थे",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi3_9556",
+    "concept_id": "inc_mob_lynching",
+    "language": "hi",
+    "expression": "लाठियों से पीट-पीटकर मार डाला",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi3_9557",
+    "concept_id": "inc_mob_lynching",
+    "language": "hi",
+    "expression": "पंद्रह लोगों की भीड़ ने राहगीर को पीट-पीटकर मार डाला",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi3_9558",
+    "concept_id": "inc_evidence_destruction_specific",
+    "language": "hi",
+    "expression": "खून से सने कपड़े जला दिए और हथियार को नदी में फेंक दिया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi3_9559",
+    "concept_id": "inc_evidence_destruction_specific",
+    "language": "hi",
+    "expression": "साक्षय नष्ट करना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi3_9560",
+    "concept_id": "inc_kidnapping_137",
+    "language": "hi",
+    "expression": "अपहरण",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi3_9561",
+    "concept_id": "inc_kidnapping_137",
+    "language": "hi",
+    "expression": "अफहरण",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi3_9562",
+    "concept_id": "inc_kidnapping_137",
+    "language": "hi",
+    "expression": "अपहरन हो गया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi3_9563",
+    "concept_id": "inc_kidnapping_137",
+    "language": "hi",
+    "expression": "बच्चे को उठा ले गए",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi3_9564",
+    "concept_id": "inc_child_rape_65",
+    "language": "hi",
+    "expression": "नाबालिग बलात्कार",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi3_9565",
+    "concept_id": "inc_dowry_cruelty_specific",
+    "language": "hi",
+    "expression": "ससुराल वाले दहेज के लिए तंग करते हैं",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi3_9566",
+    "concept_id": "inc_religious_insult_specific",
+    "language": "hi",
+    "expression": "धार्मिक स्थान को अपमानित किया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi3_9567",
+    "concept_id": "inc_murder_punishment",
+    "language": "hi",
+    "expression": "क़त्ल किया गया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi3_9568",
+    "concept_id": "proc_bail_regular_only",
+    "language": "hi",
+    "expression": "जमानत कैसे मिलेगी",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi3_9569",
+    "concept_id": "proc_arrest_procedure",
+    "language": "hi",
+    "expression": "गिरफ्तारी बिना वारंट",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi3_9570",
+    "concept_id": "proc_arrest_procedure",
+    "language": "hi",
+    "expression": "गिरफ़्तारी बिना वारंट",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi3_9571",
+    "concept_id": "proc_arrest_procedure",
+    "language": "hi",
+    "expression": "गिरफतारी हो गई",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi3_9572",
+    "concept_id": "proc_custody_rights_38",
+    "language": "hi",
+    "expression": "गिरफ्तार व्यक्ति के अधिकार और वकील से मिलना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi3_9573",
+    "concept_id": "proc_victim_medical_exam_184",
+    "language": "hi",
+    "expression": "बलात्कार पीड़िता की मेडिकल जांच",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi3_9574",
+    "concept_id": "proc_peace_bond_126",
+    "language": "hi",
+    "expression": "आत्मरक्षा और शांति भंग रोकने के लिए मुचलका",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi3_9575",
+    "concept_id": "evid_electronic_record",
+    "language": "hi",
+    "expression": "इलेक्ट्रॉनिक सबूत",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi3_9576",
+    "concept_id": "evid_electronic_record",
+    "language": "hi",
+    "expression": "इलेक्ट्रानिक सबूत",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi4_12577",
+    "concept_id": "inc_stolen_property_specific",
+    "language": "hi",
+    "expression": "चोरी की मोटरसाइकिल खरीदकर",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi4_12578",
+    "concept_id": "inc_stolen_property_specific",
+    "language": "hi",
+    "expression": "चोरी का वाहन खरीदना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi4_12579",
+    "concept_id": "inc_stolen_property_specific",
+    "language": "hi",
+    "expression": "चोरी का सामान छिपाना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi4_12580",
+    "concept_id": "inc_stolen_property_specific",
+    "language": "hi",
+    "expression": "बेईमानी से चोरी की संपत्ति रखना",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi4_12581",
+    "concept_id": "inc_stolen_property_specific",
+    "language": "hi",
+    "expression": "चोरी की गाड़ी खरीदकर छिपाई",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi4_12582",
+    "concept_id": "inc_stolen_property_specific",
+    "language": "hi",
+    "expression": "चोरी का माल गोदाम में छिपाया",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi4_12583",
+    "concept_id": "inc_evidence_destruction_specific",
+    "language": "hi",
+    "expression": "आरोपी ने सबूत मिटा दिए",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi4_12584",
+    "concept_id": "inc_evidence_destruction_specific",
+    "language": "hi",
+    "expression": "हत्या के बाद सबूत मिटा दिए",
+    "verification_status": "verified_bilingual_curation"
+  },
+  {
+    "id": "p2d_hi4_12585",
+    "concept_id": "inc_evidence_destruction_specific",
+    "language": "hi",
+    "expression": "अपराध के सबूत मिटा दिए",
+    "verification_status": "verified_bilingual_curation"
+  }
+]

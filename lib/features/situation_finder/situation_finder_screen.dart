@@ -42,7 +42,7 @@ class _SituationFinderScreenState extends ConsumerState<SituationFinderScreen> {
         titleSpacing: 4,
         centerTitle: false,
         leading: IconButton(
-          tooltip: 'Menu',
+          tooltip: AppStrings.get(lang, 'menuTooltip'),
           constraints: const BoxConstraints(
             minWidth: AppSpacing.minTouchTarget,
             minHeight: AppSpacing.minTouchTarget,

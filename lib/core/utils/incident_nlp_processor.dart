@@ -32,8 +32,8 @@ class IncidentNlpProcessor {
 
   static const Set<String> _negationWords = {
     'no', 'not', 'never', 'nothing', 'nobody', 'none', 'neither',
-    'didnt', 'didn', 'wasnt', 'wasn', 'nahi', 'nahin', 'na', 'bina', 'mat',
-    'नहीं', 'बिना', 'मत', 'कोई नहीं',
+    'didnt', 'didn', 'wasnt', 'wasn', 'nahi', 'nahin', 'na', 'mat',
+    'नहीं', 'मत', 'कोई नहीं',
   };
 
   static const List<String> _verifiedDictionary = [
@@ -42,6 +42,9 @@ class IncidentNlpProcessor {
     'trespass', 'damage', 'mischief', 'hurt', 'injury', 'attack', 'cybercrime',
     'rape', 'bail', 'arrest', 'extortion', 'harassment', 'stalking', 'defamation',
     'chaku', 'chori', 'hatya', 'dhokha', 'dhamki', 'marpeet', 'zamanat',
+    'हत्या', 'चोरी', 'अपहरण', 'धोखाधड़ी', 'बलात्कार', 'मारपीट', 'जमानत',
+    'गिरफ्तारी', 'लूटपाट', 'डकैती', 'चाकू', 'धमकी', 'तलाशी', 'जब्ती',
+    'साक्ष्य', 'मानहानि', 'षड्यंत्र', 'छेड़छाड़', 'रिमांड', 'चार्जशीट',
   ];
 
   static const Map<String, List<String>> _ambiguousClarifications = {
@@ -52,20 +55,143 @@ class IncidentNlpProcessor {
       'General legal information',
     ],
     'chaku': [
-      'Threat or intimidation',
-      'Physical injury or hurt',
-      'Possession-related query',
-      'General legal information',
+      'हथियार से धमकी या अभित्रास',
+      'चाकू से शारीरिक चोट या गंभीर उपहति',
+      'केवल हथियार पास मिलने या बरामदगी की स्थिति',
+    ],
+    'चाकू': [
+      'चाकू दिखाकर धमकी देना',
+      'चाकू से चोट या हमला करना',
+      'केवल हथियार पास मिलना',
+    ],
+    'मृत्यु': [
+      'साशय हत्या या गैर-इरादतन हत्या',
+      'लापरवाही या दुर्घटना से मृत्यु',
+      'अस्वाभाविक मृत्यु / मृत्युकालिक जांच (BNSS 194)',
+    ],
+    'मौत': [
+      'साशय हत्या या गैर-इरादतन हत्या',
+      'लापरवाही या अस्पताल दुर्घटना',
+      'अस्वाभाविक मृत्यु की जांच (BNSS 194)',
+    ],
+    'टक्कर': [
+      'तेज व लापरवाह वाहन चालन (BNS 281)',
+      'चोट या जीवन संकट (BNS 125)',
+      'वाहन या संपत्ति क्षति / रिष्टि (BNS 324)',
+    ],
+    'मोबाइल': [
+      'मोबाइल चोरी या झपटमारी',
+      'ऑनलाइन / साइबर धोखाधड़ी',
+      'इलेक्ट्रॉनिक साक्ष्य या रिकॉर्डिंग (BSA 63)',
     ],
     'mobile': [
-      'Theft or snatching',
-      'Cyber / electronic fraud',
-      'Evidence / CDR admissibility',
+      'मोबाइल चोरी या झपटमारी',
+      'ऑनलाइन / साइबर धोखाधड़ी',
+      'इलेक्ट्रॉनिक साक्ष्य या रिकॉर्डिंग (BSA 63)',
+    ],
+    'जमीन': [
+      'संपत्ति पर आपराधिक अतिचार (BNS 329)',
+      'दीवानी स्वामित्व विवाद या BNSS 164 शांति प्रक्रिया',
+      'जाली दस्तावेज या धोखाधड़ी से विक्रय',
+    ],
+    'विवाद': [
+      'दीवानी / लेन-देन विवाद बनाम धोखाधड़ी',
+      'शांति भंग या मारपीट की आशंका',
+      'संपत्ति अतिचार या कब्जा विवाद',
     ],
     'property': [
       'Criminal trespass',
       'Mischief / property damage',
       'Theft or misappropriation',
+    ],
+    'झगड़ा': [
+      'सार्वजनिक स्थान पर दंगा या मारपीट (BNS 194 / 115)',
+      'केवल गाली-गलौज या आपराधिक धमकी (BNS 351 / 352)',
+    ],
+    'झगडा': [
+      'सार्वजनिक स्थान पर दंगा या मारपीट (BNS 194 / 115)',
+      'केवल गाली-गलौज या आपराधिक धमकी (BNS 351 / 352)',
+    ],
+    'गायब': [
+      'संपत्ति की चोरी या आपराधिक दुर्विनियोग (BNS 303 / 314)',
+      'दस्तावेज नष्ट करना या गुम दस्तावेज पर द्वितीयक साक्ष्य (BNS 238 / BSA 60)',
+    ],
+    'घूरा': [
+      'पीछा करना (BNS 78) या महिला की लज्जा भंग / अपमान (BNS 79)',
+    ],
+    'फोटो': [
+      'एकांतता भंग / दृश्यरतिकता (BNS 77)',
+      'इलेक्ट्रॉनिक अभिलेख एवं साक्ष्य (BSA 63)',
+    ],
+    'रोका': [
+      'सदोष अवरोध या परिरोध (BNS 126 / 127)',
+      'पुलिस द्वारा वैधानिक जांच हेतु रोकना (BNSS 35)',
+    ],
+    'सामान': [
+      'संपत्ति की चोरी या छिनैती (BNS 303 / 304)',
+      'पुलिस तलाशी व जब्ती प्रक्रिया (BNSS 105)',
+    ],
+    'कपड़ा': [
+      'साक्ष्य विलोपन (BNS 238) या फॉरेंसिक जांच (BSA 39)',
+    ],
+    'खून': [
+      'शारीरिक चोट या हत्या से संबंधित साक्ष्य (BNS 238 / BSA 39)',
+    ],
+    'दरवाजा': [
+      'सदोष परिरोध / अंदर बंद करना (BNS 127)',
+      'गृह-अतिचार या सेंधमारी (BNS 329 / 330)',
+    ],
+    'अस्पताल': [
+      'चिकित्सीय लापरवाही (BNS 106)',
+      'अस्वाभाविक मृत्यु जांच / पंचनामा (BNSS 194)',
+    ],
+    'खाता': [
+      'ऑनलाइन या वित्तीय धोखाधड़ी (BNS 318)',
+      'अवैध संपत्ति / खाता कुर्क प्रक्रिया (BNSS 107)',
+    ],
+    'गाली': [
+      'शांति भंग हेतु अपमान (BNS 352) या धमकी (BNS 351)',
+      'मानहानि या महिला अपमान (BNS 356 / 79)',
+    ],
+    'धुआं': [
+      'आग या विस्फोटक से रिष्टि / उपेक्षा (BNS 326 / 287)',
+    ],
+    'आग': [
+      'आग द्वारा रिष्टि या संपत्ति हानि (BNS 326 / 287)',
+    ],
+    'प्रवेश': [
+      'गृह-अतिचार (BNS 329) या पुलिस तलाशी प्रवेश (BNSS 105)',
+    ],
+    'लौटाए': [
+      'आपराधिक न्यासभंग बनाम दीवानी लेन-देन विवाद (BNS 316 / 318)',
+    ],
+    'पीछे': [
+      'पीछा करना (BNS 78) या धमकी / भय उत्पन्न करना (BNS 351)',
+    ],
+    'रिकॉर्डिंग': [
+      'इलेक्ट्रॉनिक साक्ष्य प्रमाणपत्र (BSA 63)',
+      'एकांतता भंग / दृश्यरतिकता (BNS 77)',
+    ],
+    'बच्चा': [
+      'व्यपहरण या गुमशुदा रिपोर्ट (BNS 137 / BNSS 173)',
+    ],
+    'हथियार': [
+      'खतरनाक हथियार से धमकी या चोट (BNS 118 / 351 / 189)',
+    ],
+    'डेटा': [
+      'आपराधिक न्यासभंग / डेटा चोरी (BNS 316 / 303 / BSA 63)',
+    ],
+    'कमेंट': [
+      'मानहानि (BNS 356), वैमनस्य (BNS 196) या लज्जा भंग (BNS 79)',
+    ],
+    'नुकसान': [
+      'रिष्टि / संपत्ति को नुकसान (BNS 324 / IPC 425 / 427)',
+    ],
+    'gir': [
+      'चोरी बनाम गुम संपत्ति का दुर्विनियोग (BNS 303 / 314)',
+    ],
+    'police': [
+      'गिरफ्तारी या हाजिरी नोटिस / समन (BNSS 35 / 63)',
     ],
   };
 
@@ -120,14 +246,22 @@ class IncidentNlpProcessor {
     return best;
   }
 
-  /// Splits multi-line complaints into independent clauses.
+  /// Splits multi-line or multi-offence complaints into independent clauses.
   static List<String> splitClauses(String raw) {
     return raw
-        .split(RegExp(r'[\.\n;,]+|\b(?:and|but|aur|lekin|par)\b', caseSensitive: false))
+        .split(RegExp(r'[\.\n;,।|]+|\b(?:and|but|aur|lekin|par)\b|(?:^|\s)(?:और|लेकिन|परंतु|किंतु|तथा|एवं)(?:\s|$)', caseSensitive: false))
         .map((c) => c.trim())
         .where((c) => c.isNotEmpty)
         .toList();
   }
+
+  /// Phrases where Hindi/Hinglish "नहीं/nahi" denotes unlawful denial/refusal
+  /// (e.g. "एफआईआर दर्ज नहीं की", "पैसे नहीं लौटाए", "निकलने नहीं दिया"),
+  /// rather than asserting that no offence took place.
+  static final RegExp _denialOffenceRe = RegExp(
+    r'(?:दर्ज\s+नहीं|लिखी\s+नहीं|नहीं\s+हुई|नहीं\s+हुआ|लौटाए?\s+नहीं|नहीं\s+लौटा|वापस\s+नहीं|निकलने\s+नहीं|आने\s+नहीं|जाने\s+नहीं|दरवाजा\s+बंद|darj\s+nahi|darj\s+nahin|nahi\s+likhi|nahi\s+hui|fir\s+.*\bnahi\b)',
+    caseSensitive: false,
+  );
 
   /// Analyzes a query into active vs. negated terms, fuzzy corrections, and clarifications.
   static IncidentAnalysis analyze(String rawQuery) {
@@ -139,15 +273,16 @@ class IncidentNlpProcessor {
     var hasNegation = false;
 
     for (final clause in clauses) {
-      final rawTokens = clause
-          .toLowerCase()
+      final normClause = IncidentQueryNormalizer.normalizeDevanagari(clause);
+      final rawTokens = normClause
           .replaceAll(RegExp(r'[^\p{L}\p{M}\p{N}\s]+', unicode: true), ' ')
           .trim()
           .split(RegExp(r'\s+'))
           .where((t) => t.isNotEmpty)
           .toList();
 
-      final clauseNegated = rawTokens.any(_negationWords.contains);
+      final isUnlawfulDenial = _denialOffenceRe.hasMatch(normClause);
+      final clauseNegated = !isUnlawfulDenial && rawTokens.any(_negationWords.contains);
       if (clauseNegated) hasNegation = true;
 
       final tokens = IncidentQueryNormalizer.tokenize(clause);

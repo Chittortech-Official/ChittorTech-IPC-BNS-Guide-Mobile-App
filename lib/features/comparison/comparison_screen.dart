@@ -70,7 +70,7 @@ class _ComparisonScreenState extends ConsumerState<ComparisonScreen> {
         body: EmptyStateView(
           icon: Icons.compare_arrows_rounded,
           title: AppStrings.get(lang, 'noResultsTitle'),
-          subtitle: AppStrings.get(lang, 'comparisonPendingMessage'),
+          subtitle: AppStrings.get(lang, 'comparisonUnavailableMessage'),
         ),
       );
     }
@@ -94,7 +94,11 @@ class _ComparisonScreenState extends ConsumerState<ComparisonScreen> {
                   MappingBadge(type: corr.mappingType, lang: lang),
                 ],
               ),
-              if (lang == AppLanguage.hi) ...[
+              if (lang == AppLanguage.hi &&
+                  (corr.currentLawSection?.legalTextHi == null ||
+                      corr.currentLawSection!.legalTextHi!.trim().isEmpty ||
+                      corr.previousLawSection?.legalTextHi == null ||
+                      corr.previousLawSection!.legalTextHi!.trim().isEmpty)) ...[
                 const SizedBox(height: AppSpacing.sm),
                 NoticeBanner(
                   tone: NoticeTone.green,
@@ -129,15 +133,17 @@ class _ComparisonScreenState extends ConsumerState<ComparisonScreen> {
                 badgeBg: tokens.ipcBg,
               ),
 
-              const SizedBox(height: AppSpacing.md),
-
-              if (comp == null || !comp.isVerified)
-                NoticeBanner(
-                  tone: NoticeTone.gold,
-                  icon: Icons.schedule_outlined,
-                  message: AppStrings.get(lang, 'comparisonPendingMessage'),
-                )
-              else ...[
+              if (comp == null) ...[
+                if (corr.localizedExplanation(lang).trim().isNotEmpty) ...[
+                  const SizedBox(height: AppSpacing.md),
+                  _ChangeBlock(
+                    icon: Icons.compare_arrows_rounded,
+                    title: AppStrings.get(lang, 'mappingExplanation'),
+                    content: corr.localizedExplanation(lang),
+                  ),
+                ],
+              ] else ...[
+                const SizedBox(height: AppSpacing.md),
                 _ChangeBlock(
                   icon: Icons.edit_note_rounded,
                   title: AppStrings.get(lang, 'wordingChanges'),

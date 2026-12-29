@@ -1,25 +1,1304 @@
 {
   "version": "2026.12.22-phase2c-verified-pilot",
   "concepts": {
-    "proc_fir_registration": {"acts": [{"act": "BNSS_2023", "sec": "173"}, {"act": "CRPC_1973", "sec": "154"}]},
-    "proc_zero_fir": {"acts": [{"act": "BNSS_2023", "sec": "173"}, {"act": "CRPC_1973", "sec": "154"}]},
-    "proc_arrest_procedure": {"acts": [{"act": "BNSS_2023", "sec": "35"}, {"act": "CRPC_1973", "sec": "41"}]},
-    "proc_notice_appearance": {"acts": [{"act": "BNSS_2023", "sec": "35"}, {"act": "CRPC_1973", "sec": "41A"}]},
-    "proc_bail_regular": {"acts": [{"act": "BNSS_2023", "sec": "480"}, {"act": "BNSS_2023", "sec": "482"}, {"act": "CRPC_1973", "sec": "437"}, {"act": "CRPC_1973", "sec": "438"}]},
-    "proc_remand_custody": {"acts": [{"act": "BNSS_2023", "sec": "187"}, {"act": "CRPC_1973", "sec": "167"}]},
-    "proc_search_seizure": {"acts": [{"act": "BNSS_2023", "sec": "105"}, {"act": "CRPC_1973", "sec": "100"}]},
-    "proc_summons_warrant": {"acts": [{"act": "BNSS_2023", "sec": "63"}, {"act": "BNSS_2023", "sec": "72"}, {"act": "CRPC_1973", "sec": "61"}, {"act": "CRPC_1973", "sec": "70"}]},
-    "proc_chargesheet": {"acts": [{"act": "BNSS_2023", "sec": "193"}, {"act": "CRPC_1973", "sec": "173"}]},
-    "proc_witness_exam": {"acts": [{"act": "BNSS_2023", "sec": "180"}, {"act": "BNSS_2023", "sec": "183"}, {"act": "CRPC_1973", "sec": "161"}, {"act": "CRPC_1973", "sec": "164"}]},
-    "proc_missing_person": {"acts": [{"act": "BNSS_2023", "sec": "173"}, {"act": "BNS_2023", "sec": "137"}]},
-    "proc_victim_assistance": {"acts": [{"act": "BNSS_2023", "sec": "396"}, {"act": "CRPC_1973", "sec": "357A"}]},
-    "evid_cctv_footage": {"acts": [{"act": "BSA_2023", "sec": "63"}, {"act": "IEA_1872", "sec": "65B"}]},
-    "evid_electronic_record": {"acts": [{"act": "BSA_2023", "sec": "63"}, {"act": "IEA_1872", "sec": "65B"}]},
-    "evid_digital_comms": {"acts": [{"act": "BSA_2023", "sec": "63"}, {"act": "IEA_1872", "sec": "65B"}]},
-    "evid_dying_declaration": {"acts": [{"act": "BSA_2023", "sec": "26"}, {"act": "IEA_1872", "sec": "32"}]},
-    "evid_confession_admission": {"acts": [{"act": "BSA_2023", "sec": "23"}, {"act": "IEA_1872", "sec": "25"}, {"act": "IEA_1872", "sec": "27"}]},
-    "evid_forensic_expert": {"acts": [{"act": "BSA_2023", "sec": "39"}, {"act": "IEA_1872", "sec": "45"}]},
-    "evid_documentary": {"acts": [{"act": "BSA_2023", "sec": "57"}, {"act": "IEA_1872", "sec": "62"}]},
-    "evid_chain_of_custody": {"acts": [{"act": "BSA_2023", "sec": "63"}, {"act": "BNSS_2023", "sec": "105"}]}
+    "proc_fir_registration": {
+      "acts": [
+        {
+          "act": "BNSS_2023",
+          "sec": "173"
+        },
+        {
+          "act": "CRPC_1973",
+          "sec": "154"
+        }
+      ]
+    },
+    "proc_zero_fir": {
+      "acts": [
+        {
+          "act": "BNSS_2023",
+          "sec": "173"
+        },
+        {
+          "act": "CRPC_1973",
+          "sec": "154"
+        }
+      ]
+    },
+    "proc_arrest_procedure": {
+      "acts": [
+        {
+          "act": "BNSS_2023",
+          "sec": "35"
+        },
+        {
+          "act": "CRPC_1973",
+          "sec": "41"
+        }
+      ]
+    },
+    "proc_notice_appearance": {
+      "acts": [
+        {
+          "act": "BNSS_2023",
+          "sec": "35"
+        },
+        {
+          "act": "CRPC_1973",
+          "sec": "41A"
+        }
+      ]
+    },
+    "proc_bail_regular": {
+      "acts": [
+        {
+          "act": "BNSS_2023",
+          "sec": "480"
+        },
+        {
+          "act": "BNSS_2023",
+          "sec": "482"
+        },
+        {
+          "act": "CRPC_1973",
+          "sec": "437"
+        },
+        {
+          "act": "CRPC_1973",
+          "sec": "438"
+        }
+      ]
+    },
+    "proc_remand_custody": {
+      "acts": [
+        {
+          "act": "BNSS_2023",
+          "sec": "187"
+        },
+        {
+          "act": "CRPC_1973",
+          "sec": "167"
+        }
+      ]
+    },
+    "proc_search_seizure": {
+      "acts": [
+        {
+          "act": "BNSS_2023",
+          "sec": "105"
+        },
+        {
+          "act": "CRPC_1973",
+          "sec": "100"
+        }
+      ]
+    },
+    "proc_summons_warrant": {
+      "acts": [
+        {
+          "act": "BNSS_2023",
+          "sec": "63"
+        },
+        {
+          "act": "BNSS_2023",
+          "sec": "72"
+        },
+        {
+          "act": "CRPC_1973",
+          "sec": "61"
+        },
+        {
+          "act": "CRPC_1973",
+          "sec": "70"
+        }
+      ]
+    },
+    "proc_chargesheet": {
+      "acts": [
+        {
+          "act": "BNSS_2023",
+          "sec": "193"
+        },
+        {
+          "act": "CRPC_1973",
+          "sec": "173"
+        }
+      ]
+    },
+    "proc_witness_exam": {
+      "acts": [
+        {
+          "act": "BNSS_2023",
+          "sec": "180"
+        },
+        {
+          "act": "BNSS_2023",
+          "sec": "183"
+        },
+        {
+          "act": "CRPC_1973",
+          "sec": "161"
+        },
+        {
+          "act": "CRPC_1973",
+          "sec": "164"
+        }
+      ]
+    },
+    "proc_missing_person": {
+      "acts": [
+        {
+          "act": "BNSS_2023",
+          "sec": "173"
+        },
+        {
+          "act": "BNS_2023",
+          "sec": "137"
+        }
+      ]
+    },
+    "proc_victim_assistance": {
+      "acts": [
+        {
+          "act": "BNSS_2023",
+          "sec": "396"
+        },
+        {
+          "act": "CRPC_1973",
+          "sec": "357A"
+        }
+      ]
+    },
+    "evid_cctv_footage": {
+      "acts": [
+        {
+          "act": "BSA_2023",
+          "sec": "63"
+        },
+        {
+          "act": "IEA_1872",
+          "sec": "65B"
+        }
+      ]
+    },
+    "evid_electronic_record": {
+      "acts": [
+        {
+          "act": "BSA_2023",
+          "sec": "63"
+        },
+        {
+          "act": "IEA_1872",
+          "sec": "65B"
+        }
+      ]
+    },
+    "evid_digital_comms": {
+      "acts": [
+        {
+          "act": "BSA_2023",
+          "sec": "63"
+        },
+        {
+          "act": "IEA_1872",
+          "sec": "65B"
+        }
+      ]
+    },
+    "evid_dying_declaration": {
+      "acts": [
+        {
+          "act": "BSA_2023",
+          "sec": "26"
+        },
+        {
+          "act": "IEA_1872",
+          "sec": "32"
+        }
+      ]
+    },
+    "evid_confession_admission": {
+      "acts": [
+        {
+          "act": "BSA_2023",
+          "sec": "23"
+        },
+        {
+          "act": "IEA_1872",
+          "sec": "25"
+        },
+        {
+          "act": "IEA_1872",
+          "sec": "27"
+        }
+      ]
+    },
+    "evid_forensic_expert": {
+      "acts": [
+        {
+          "act": "BSA_2023",
+          "sec": "39"
+        },
+        {
+          "act": "IEA_1872",
+          "sec": "45"
+        }
+      ]
+    },
+    "evid_documentary": {
+      "acts": [
+        {
+          "act": "BSA_2023",
+          "sec": "57"
+        },
+        {
+          "act": "IEA_1872",
+          "sec": "62"
+        }
+      ]
+    },
+    "evid_chain_of_custody": {
+      "acts": [
+        {
+          "act": "BSA_2023",
+          "sec": "63"
+        },
+        {
+          "act": "BNSS_2023",
+          "sec": "105"
+        }
+      ]
+    },
+    "proc_bail_anticipatory": {
+      "acts": [
+        {
+          "act": "BNSS_2023",
+          "sec": "482"
+        },
+        {
+          "act": "CRPC_1973",
+          "sec": "438"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "proc_bail_regular_only": {
+      "acts": [
+        {
+          "act": "BNSS_2023",
+          "sec": "480"
+        },
+        {
+          "act": "CRPC_1973",
+          "sec": "437"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "proc_inquest_death": {
+      "acts": [
+        {
+          "act": "BNSS_2023",
+          "sec": "194"
+        },
+        {
+          "act": "CRPC_1973",
+          "sec": "174"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "proc_proclaimed_absconder": {
+      "acts": [
+        {
+          "act": "BNSS_2023",
+          "sec": "84"
+        },
+        {
+          "act": "BNSS_2023",
+          "sec": "85"
+        },
+        {
+          "act": "BNSS_2023",
+          "sec": "335"
+        },
+        {
+          "act": "CRPC_1973",
+          "sec": "82"
+        },
+        {
+          "act": "CRPC_1973",
+          "sec": "83"
+        },
+        {
+          "act": "CRPC_1973",
+          "sec": "299"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "proc_medical_examination": {
+      "acts": [
+        {
+          "act": "BNSS_2023",
+          "sec": "51"
+        },
+        {
+          "act": "BNSS_2023",
+          "sec": "53"
+        },
+        {
+          "act": "BNSS_2023",
+          "sec": "184"
+        },
+        {
+          "act": "CRPC_1973",
+          "sec": "54"
+        },
+        {
+          "act": "CRPC_1973",
+          "sec": "164A"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "proc_custody_rights_24h": {
+      "acts": [
+        {
+          "act": "BNSS_2023",
+          "sec": "58"
+        },
+        {
+          "act": "BNSS_2023",
+          "sec": "38"
+        },
+        {
+          "act": "CRPC_1973",
+          "sec": "57"
+        },
+        {
+          "act": "CRPC_1973",
+          "sec": "41D"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "proc_land_peace_bond": {
+      "acts": [
+        {
+          "act": "BNSS_2023",
+          "sec": "164"
+        },
+        {
+          "act": "BNSS_2023",
+          "sec": "126"
+        },
+        {
+          "act": "CRPC_1973",
+          "sec": "145"
+        },
+        {
+          "act": "CRPC_1973",
+          "sec": "107"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "proc_case_diary": {
+      "acts": [
+        {
+          "act": "BNSS_2023",
+          "sec": "192"
+        },
+        {
+          "act": "CRPC_1973",
+          "sec": "172"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "proc_compounding_withdrawal": {
+      "acts": [
+        {
+          "act": "BNSS_2023",
+          "sec": "359"
+        },
+        {
+          "act": "BNSS_2023",
+          "sec": "360"
+        },
+        {
+          "act": "CRPC_1973",
+          "sec": "320"
+        },
+        {
+          "act": "CRPC_1973",
+          "sec": "321"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "proc_bank_property_attachment": {
+      "acts": [
+        {
+          "act": "BNSS_2023",
+          "sec": "107"
+        },
+        {
+          "act": "BNSS_2023",
+          "sec": "106"
+        },
+        {
+          "act": "CRPC_1973",
+          "sec": "102"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "evid_secondary_evidence": {
+      "acts": [
+        {
+          "act": "BSA_2023",
+          "sec": "60"
+        },
+        {
+          "act": "IEA_1872",
+          "sec": "65"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_foeticide_child": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "91"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "315"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_private_defence": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "34"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "96"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_public_nuisance": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "270"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "268"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_organized_crime": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "111"
+        },
+        {
+          "act": "BNS_2023",
+          "sec": "112"
+        },
+        {
+          "act": "BNS_2023",
+          "sec": "113"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_sovereignty_sedition": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "152"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "124A"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_false_promise_marriage": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "69"
+        },
+        {
+          "act": "BNS_2023",
+          "sec": "64"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "376"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_dacoity_specific": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "310"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "395"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_robbery_specific": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "309"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "392"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_house_theft_specific": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "305"
+        },
+        {
+          "act": "BNS_2023",
+          "sec": "331"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "380"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "457"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_stalking_specific": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "78"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "354D"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_voyeurism_specific": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "77"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "354C"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_confinement_specific": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "127"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "342"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_restraint_specific": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "126"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "341"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_rioting_specific": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "191"
+        },
+        {
+          "act": "BNS_2023",
+          "sec": "189"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "147"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_affray_specific": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "194"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "159"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "160"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_simple_hurt_specific": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "115"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "323"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_criminal_force_specific": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "131"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "352"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_grievous_hurt_specific": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "117"
+        },
+        {
+          "act": "BNS_2023",
+          "sec": "116"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "325"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_weapon_hurt_specific": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "118"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "324"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "326"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_dowry_cruelty_specific": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "85"
+        },
+        {
+          "act": "BNS_2023",
+          "sec": "86"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "498A"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_extortion_specific": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "308"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "384"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_evidence_destruction_specific": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "238"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "201"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_perjury_specific": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "227"
+        },
+        {
+          "act": "BNS_2023",
+          "sec": "229"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "193"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_harbouring_specific": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "249"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "212"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_religious_insult_specific": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "299"
+        },
+        {
+          "act": "BNS_2023",
+          "sec": "302"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "295A"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_defamation_specific": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "356"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "499"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "500"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_bigamy_specific": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "82"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "494"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_ransom_kidnapping_specific": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "140"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "364A"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_murder_punishment": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "103"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "302"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_acid_attack_specific": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "124"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "326A"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_arson_fire_specific": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "326"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "435"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "436"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_animal_mischief_specific": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "325"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "428"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_trespass_only": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "329"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "447"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "448"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_house_breaking": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "330"
+        },
+        {
+          "act": "BNS_2023",
+          "sec": "331"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "454"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "457"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_modesty_insult": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "79"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "509"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_impersonation_specific": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "319"
+        },
+        {
+          "act": "BNS_2023",
+          "sec": "204"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "419"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "170"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_public_mischief_rumour": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "353"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "505"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_forgery_specific": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "336"
+        },
+        {
+          "act": "BNS_2023",
+          "sec": "338"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "465"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "467"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "468"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_public_servant_assault_first": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "132"
+        },
+        {
+          "act": "BNS_2023",
+          "sec": "221"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "353"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "186"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_abetment_specific": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "45"
+        },
+        {
+          "act": "BNS_2023",
+          "sec": "49"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "109"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_snatching_only": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "304"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "379"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_theft_simple_only": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "303"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "379"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_kidnapping_simple_only": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "137"
+        },
+        {
+          "act": "BNS_2023",
+          "sec": "138"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "363"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "365"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "proc_witness_magistrate_statement": {
+      "acts": [
+        {
+          "act": "BNSS_2023",
+          "sec": "183"
+        },
+        {
+          "act": "CRPC_1973",
+          "sec": "164"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "proc_property_attachment_only": {
+      "acts": [
+        {
+          "act": "BNSS_2023",
+          "sec": "85"
+        },
+        {
+          "act": "CRPC_1973",
+          "sec": "83"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_deceitful_sexual_69": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "69"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_criminal_conspiracy_61": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "61"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "120B"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_stolen_property_specific": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "317"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "411"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_cheating_general_318": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "318"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "420"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_cyber_hacking_318": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "318"
+        },
+        {
+          "act": "BNS_2023",
+          "sec": "308"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "420"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_breach_trust_316": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "316"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "406"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "proc_victim_medical_exam_184": {
+      "acts": [
+        {
+          "act": "BNSS_2023",
+          "sec": "184"
+        },
+        {
+          "act": "CRPC_1973",
+          "sec": "164A"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "proc_custody_rights_38": {
+      "acts": [
+        {
+          "act": "BNSS_2023",
+          "sec": "38"
+        },
+        {
+          "act": "CRPC_1973",
+          "sec": "41D"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "proc_peace_bond_126": {
+      "acts": [
+        {
+          "act": "BNSS_2023",
+          "sec": "126"
+        },
+        {
+          "act": "CRPC_1973",
+          "sec": "107"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_kidnapping_137": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "137"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "363"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    },
+    "inc_child_rape_65": {
+      "acts": [
+        {
+          "act": "BNS_2023",
+          "sec": "65"
+        },
+        {
+          "act": "IPC_1860",
+          "sec": "376AB"
+        }
+      ],
+      "verification_status": "verified_db_curated"
+    }
   }
 }

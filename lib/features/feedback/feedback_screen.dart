@@ -106,7 +106,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
       ..writeln('Dear ChittorTech Development Team,')
       ..writeln()
       ..writeln(
-        'I would like to share the following feedback regarding the ChittorTech IPC BNS Guide application.',
+        'I would like to share the following feedback regarding the NyayaSetu by ChittorTech application.',
       )
       ..writeln()
       ..writeln('Feedback Category: $categoryLabel')
@@ -502,7 +502,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
                                   controller: _actCtrl,
                                   decoration: InputDecoration(
                                     labelText: AppStrings.get(lang, 'fbActNameLabel'),
-                                    hintText: 'IPC 1860 / BNS 2023',
+                                    hintText: isHi ? 'IPC 1860 / BNS 2023' : 'IPC 1860 / BNS 2023',
                                   ),
                                 ),
                                 const SizedBox(height: AppSpacing.xs),
@@ -510,7 +510,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
                                   controller: _sectionCtrl,
                                   decoration: InputDecoration(
                                     labelText: AppStrings.get(lang, 'fbSectionNumberLabel'),
-                                    hintText: 'e.g. 302 / 103(1)',
+                                    hintText: isHi ? 'जैसे 302 / 103(1)' : 'e.g. 302 / 103(1)',
                                   ),
                                 ),
                                 const SizedBox(height: AppSpacing.xs),
@@ -527,7 +527,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
                                   controller: _sourceRefCtrl,
                                   decoration: InputDecoration(
                                     labelText: AppStrings.get(lang, 'fbSourceRefLabel'),
-                                    hintText: 'India Code / Gazette / NCRB',
+                                    hintText: isHi ? 'इंडिया कोड / राजपत्र / NCRB' : 'India Code / Gazette / NCRB',
                                   ),
                                 ),
                               ],

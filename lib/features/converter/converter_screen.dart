@@ -304,7 +304,7 @@ class _ConverterScreenState extends ConsumerState<ConverterScreen> {
         titleSpacing: 4,
         centerTitle: false,
         leading: IconButton(
-          tooltip: 'Menu',
+          tooltip: AppStrings.get(lang, 'menuTooltip'),
           constraints: const BoxConstraints(
             minWidth: AppSpacing.minTouchTarget,
             minHeight: AppSpacing.minTouchTarget,
@@ -353,6 +353,7 @@ class _ConverterScreenState extends ConsumerState<ConverterScreen> {
                             Expanded(
                               child: _DualConverterBox(
                                 actTitle: domain.oldShort,
+                                hintText: AppStrings.get(lang, 'sectionNoHint'),
                                 controller: _leftController,
                                 onChanged: (val) {
                                   if (_isUpdatingFields) return;
@@ -385,6 +386,7 @@ class _ConverterScreenState extends ConsumerState<ConverterScreen> {
                             Expanded(
                               child: _DualConverterBox(
                                 actTitle: domain.newShort,
+                                hintText: AppStrings.get(lang, 'sectionNoHint'),
                                 controller: _rightController,
                                 onChanged: (val) {
                                   if (_isUpdatingFields) return;
@@ -506,11 +508,13 @@ class _ConverterScreenState extends ConsumerState<ConverterScreen> {
 class _DualConverterBox extends StatelessWidget {
   const _DualConverterBox({
     required this.actTitle,
+    required this.hintText,
     required this.controller,
     required this.onChanged,
   });
 
   final String actTitle;
+  final String hintText;
   final TextEditingController controller;
   final ValueChanged<String> onChanged;
 
@@ -537,7 +541,7 @@ class _DualConverterBox extends StatelessWidget {
           textInputAction: TextInputAction.search,
           style: theme.textTheme.bodyMedium?.copyWith(fontSize: 14),
           decoration: InputDecoration(
-            hintText: 'Section No.',
+            hintText: hintText,
             hintStyle: theme.textTheme.bodyMedium?.copyWith(
               color: tokens.textMuted,
               fontSize: 13,

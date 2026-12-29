@@ -56,43 +56,27 @@ class VerificationBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    if (status != VerificationStatus.verified) {
+      return const SizedBox.shrink();
+    }
 
-    final (label, fg, bg, icon) = switch (status) {
-      VerificationStatus.verified => (
-          AppStrings.get(lang, 'verifiedBadge'),
-          isDark ? AppColors.verifiedFgDark : AppColors.verifiedFgLight,
-          isDark ? AppColors.verifiedBgDark : AppColors.verifiedBgLight,
-          Icons.verified_outlined,
-        ),
-      VerificationStatus.pendingVerification => (
-          AppStrings.get(lang, 'pendingBadge'),
-          isDark ? AppColors.pendingFgDark : AppColors.pendingFgLight,
-          isDark ? AppColors.pendingBgDark : AppColors.pendingBgLight,
-          Icons.schedule_outlined,
-        ),
-      VerificationStatus.needsReview => (
-          AppStrings.get(lang, 'needsReviewBadge'),
-          isDark ? AppColors.cautionFgDark : AppColors.cautionFgLight,
-          isDark ? AppColors.cautionBgDark : AppColors.cautionBgLight,
-          Icons.rate_review_outlined,
-        ),
-    };
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final label = AppStrings.get(lang, 'verifiedBadge');
+    final fg = isDark ? AppColors.verifiedFgDark : AppColors.verifiedFgLight;
+    final bg = isDark ? AppColors.verifiedBgDark : AppColors.verifiedBgLight;
+    const icon = Icons.verified_outlined;
 
     if (compact) {
-      final compactFg = status == VerificationStatus.pendingVerification
-          ? Theme.of(context).colorScheme.onSurfaceVariant
-          : fg;
       return Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 13, color: compactFg),
+          Icon(icon, size: 13, color: fg),
           const SizedBox(width: 5),
           Flexible(
             child: Text(
               label,
               style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                    color: compactFg,
+                    color: fg,
                     fontWeight: FontWeight.w500,
                   ),
               maxLines: 1,

@@ -48,9 +48,13 @@ class LegalSection {
     this.effectiveTo,
     this.verificationNotes,
     this.punishmentSummary,
+    this.punishmentSummaryHi,
     this.cognizable,
+    this.cognizableHi,
     this.bailable,
+    this.bailableHi,
     this.triableBy,
+    this.triableByHi,
   });
 
   final String id;
@@ -84,9 +88,13 @@ class LegalSection {
   final String? effectiveTo;
   final String? verificationNotes;
   final String? punishmentSummary;
+  final String? punishmentSummaryHi;
   final String? cognizable;
+  final String? cognizableHi;
   final String? bailable;
+  final String? bailableHi;
   final String? triableBy;
+  final String? triableByHi;
 
   bool get isRepealed => repealStatus == 'repealed';
   bool get isCompatibilityId =>
@@ -159,6 +167,13 @@ class LegalSection {
 
   String localizedText(AppLanguage lang) {
     if (lang == AppLanguage.hi &&
+        hindiVerificationStatus != 'source_unavailable' &&
+        legalTextHi != null &&
+        legalTextHi!.trim().isNotEmpty &&
+        !legalTextHi!.startsWith('आधिकारिक हिंदी वैधानिक पाठ उपलब्ध नहीं')) {
+      return _cleanHtmlEntities(legalTextHi!);
+    }
+    if (lang == AppLanguage.hi &&
         actCode == 'IPC_1860' &&
         IpcHindiPreviewRepository.isEnabled) {
       final preview = IpcHindiPreviewRepository.getBySectionId(id);
@@ -166,15 +181,8 @@ class LegalSection {
         if (preview.hasHindiText) {
           return preview.legalTextHi;
         }
-        return '[अंग्रेजी मूल पाठ — आधिकारिक हिंदी पाठ लंबित]\n\n${_cleanHtmlEntities(legalTextEn)}';
+        return '[मूल अंग्रेज़ी वैधानिक पाठ]\n\n${_cleanHtmlEntities(legalTextEn)}';
       }
-    }
-    if (lang == AppLanguage.hi &&
-        hindiVerificationStatus != 'source_unavailable' &&
-        legalTextHi != null &&
-        legalTextHi!.trim().isNotEmpty &&
-        !legalTextHi!.startsWith('आधिकारिक हिंदी वैधानिक पाठ उपलब्ध नहीं')) {
-      return _cleanHtmlEntities(legalTextHi!);
     }
     return _cleanHtmlEntities(legalTextEn);
   }
@@ -201,7 +209,21 @@ class LegalSection {
     return chapterTitleEn;
   }
 
+  String? localizedPunishment(AppLanguage lang) {
+    if (lang == AppLanguage.hi &&
+        punishmentSummaryHi != null &&
+        punishmentSummaryHi!.trim().isNotEmpty) {
+      return _cleanHtmlEntities(punishmentSummaryHi!);
+    }
+    return punishmentSummary == null ? null : _cleanHtmlEntities(punishmentSummary!);
+  }
+
   String? localizedCognizable(AppLanguage lang) {
+    if (lang == AppLanguage.hi &&
+        cognizableHi != null &&
+        cognizableHi!.trim().isNotEmpty) {
+      return _cleanHtmlEntities(cognizableHi!);
+    }
     final raw = cognizable?.trim();
     if (raw == null || raw.isEmpty || lang != AppLanguage.hi) return raw;
     final lower = raw.toLowerCase();
@@ -213,6 +235,11 @@ class LegalSection {
   }
 
   String? localizedBailable(AppLanguage lang) {
+    if (lang == AppLanguage.hi &&
+        bailableHi != null &&
+        bailableHi!.trim().isNotEmpty) {
+      return _cleanHtmlEntities(bailableHi!);
+    }
     final raw = bailable?.trim();
     if (raw == null || raw.isEmpty || lang != AppLanguage.hi) return raw;
     final lower = raw.toLowerCase();
@@ -224,6 +251,11 @@ class LegalSection {
   }
 
   String? localizedTriableBy(AppLanguage lang) {
+    if (lang == AppLanguage.hi &&
+        triableByHi != null &&
+        triableByHi!.trim().isNotEmpty) {
+      return _cleanHtmlEntities(triableByHi!);
+    }
     final raw = triableBy?.trim();
     if (raw == null || raw.isEmpty || lang != AppLanguage.hi) return raw;
     return raw
@@ -265,9 +297,13 @@ class LegalSection {
       effectiveTo: map['effective_to'] as String?,
       verificationNotes: map['verification_notes'] as String?,
       punishmentSummary: map['punishment_summary'] as String?,
+      punishmentSummaryHi: map['punishment_summary_hi'] as String?,
       cognizable: map['cognizable'] as String?,
+      cognizableHi: map['cognizable_hi'] as String?,
       bailable: map['bailable'] as String?,
+      bailableHi: map['bailable_hi'] as String?,
       triableBy: map['triable_by'] as String?,
+      triableByHi: map['triable_by_hi'] as String?,
     );
   }
 }

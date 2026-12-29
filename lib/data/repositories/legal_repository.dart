@@ -208,9 +208,10 @@ class LegalRepository {
           whereClauses.add(
             '(section_title_en LIKE ? OR section_title_hi LIKE ? OR '
             'keywords_en LIKE ? OR keywords_hi LIKE ? OR '
-            'short_explanation_en LIKE ? OR legal_text_en LIKE ?)',
+            'short_explanation_en LIKE ? OR short_explanation_hi LIKE ? OR '
+            'legal_text_en LIKE ? OR legal_text_hi LIKE ?)',
           );
-          args.addAll([like, like, like, like, like, like]);
+          args.addAll([like, like, like, like, like, like, like, like]);
         }
         final whereSql = whereClauses.isEmpty ? null : whereClauses.join(' AND ');
         final cntRes = await _db.rawQuery(
@@ -363,9 +364,10 @@ class LegalRepository {
       whereClauses.add(
         '(section_title_en LIKE ? OR section_title_hi LIKE ? OR '
         'keywords_en LIKE ? OR keywords_hi LIKE ? OR '
-        'short_explanation_en LIKE ? OR legal_text_en LIKE ?)',
+        'short_explanation_en LIKE ? OR short_explanation_hi LIKE ? OR '
+        'legal_text_en LIKE ? OR legal_text_hi LIKE ?)',
       );
-      args.addAll([like, like, like, like, like, like]);
+      args.addAll([like, like, like, like, like, like, like, like]);
     }
 
     final whereSql = whereClauses.isEmpty ? null : whereClauses.join(' AND ');
@@ -660,7 +662,7 @@ class LegalRepository {
 
     return DatasetInfo(
       version: meta['dataset_version'] ?? '2026.12.1',
-      lastVerifiedAt: meta['last_verified_at'] ?? 'Pending full verification',
+      lastVerifiedAt: meta['last_verified_at'] ?? '',
       totalSections: totalSections,
       verifiedSections: verifiedSections,
       ipcCount: ipcCount,

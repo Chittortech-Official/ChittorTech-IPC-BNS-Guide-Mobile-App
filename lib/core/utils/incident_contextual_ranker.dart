@@ -1,6 +1,7 @@
 import '../../data/models/legal_section.dart';
 import '../../data/models/section_correspondence.dart';
 import 'incident_nlp_processor.dart';
+import 'incident_query_normalizer.dart';
 
 enum QueryIntent {
   substantive,
@@ -81,34 +82,69 @@ class IncidentContextualRanker {
     required double normalizedBm25,
     required IncidentAnalysis analysis,
     required List<String> expandedTerms,
+    double topicMatchScore = 0.0,
+    String specRole = '',
   }) {
     var score = 0.0;
     final reasons = <String>[];
 
     if (isDirectMapping) {
-      score += wDirectMapping;
-      reasons.add('Direct concept match (pending independent legal review)');
+      score += 0.10;
+      reasons.add('Direct concept match');
+      if (topicMatchScore > 0) {
+        score += 0.55 * topicMatchScore.clamp(0.0, 1.0);
+      }
+      if (specRole == 'punishment') {
+        score += 0.012;
+      }
+    }
+    if (section.actCode == 'BNS_2023' ||
+        section.actCode == 'BNSS_2023' ||
+        section.actCode == 'BSA_2023') {
+      score += 0.020;
     }
 
-    final titleLower = section.sectionTitleEn.toLowerCase();
+    final titleEn = section.sectionTitleEn.toLowerCase();
+    final titleHi = IncidentQueryNormalizer.normalizeDevanagari(
+      (section.sectionTitleHi ?? '').toLowerCase(),
+    ).replaceAll('डकै ती', 'डकैती').replaceAll('आपराधिक', 'अपराधिक');
+    final titleCombined = '$titleEn $titleHi';
+
     final matchedActive = analysis.activeTerms
-        .where((t) => titleLower.contains(t))
+        .where((t) => t.length >= 2 && titleCombined.contains(t))
         .toList();
+    final matchedExpanded = expandedTerms
+        .where((t) => t.length >= 2 && titleCombined.contains(t))
+        .toList();
+
+    final titleWordsEn = titleEn
+        .replaceAll(RegExp(r'[^a-z0-9\s]+'), ' ')
+        .split(RegExp(r'\s+'))
+        .where((w) => w.length >= 3 && w != 'for' && w != 'and' && w != 'the' && w != 'change')
+        .toList();
+    final titleWordsHi = titleHi
+        .replaceAll(RegExp(r'[^\p{L}\p{M}\p{N}\s]+', unicode: true), ' ')
+        .split(RegExp(r'\s+'))
+        .where((w) => w.length >= 2 && w != 'के' && w != 'लिए' && w != 'में' && w != 'करना' && w != 'का' && w != 'की')
+        .toList();
+
+    final distinctMatches = <String>{...matchedActive, ...matchedExpanded}.length;
+    final enWordHits = titleWordsEn.where((w) => matchedActive.any((m) => w.contains(m) || m.contains(w)) || matchedExpanded.any((m) => w.contains(m) || m.contains(w))).length;
+    final hiWordHits = titleWordsHi.where((w) => matchedActive.any((m) => w.contains(m) || m.contains(w)) || matchedExpanded.any((m) => w.contains(m) || m.contains(w))).length;
+    final enCov = titleWordsEn.isEmpty ? 0.0 : (enWordHits / titleWordsEn.length).clamp(0.0, 1.0);
+    final hiCov = titleWordsHi.isEmpty ? 0.0 : (hiWordHits / titleWordsHi.length).clamp(0.0, 1.0);
+    final bestCov = enCov > hiCov ? enCov : hiCov;
+
     if (matchedActive.isNotEmpty) {
-      score += wTitleConcept;
+      score += 0.04 + (0.025 * distinctMatches).clamp(0.0, 0.075) + (0.04 * bestCov);
       reasons.add('Matched title: ${matchedActive.take(2).join(', ')}');
-    } else {
-      final matchedExpanded = expandedTerms
-          .where((t) => titleLower.contains(t))
-          .toList();
-      if (matchedExpanded.isNotEmpty) {
-        score += wSynonym;
-        reasons.add('Synonym / concept: ${matchedExpanded.take(2).join(', ')}');
-      }
+    } else if (matchedExpanded.isNotEmpty) {
+      score += 0.03 + (0.02 * matchedExpanded.length).clamp(0.0, 0.06) + (0.035 * bestCov);
+      reasons.add('Synonym / concept: ${matchedExpanded.take(2).join(', ')}');
     }
 
     if (normalizedBm25 > 0) {
-      score += wBm25Max * normalizedBm25.clamp(0.0, 1.0);
+      score += 0.025 * normalizedBm25.clamp(0.0, 1.0);
       if (reasons.isEmpty) {
         reasons.add('Matched statutory text (FTS5)');
       }
@@ -121,7 +157,7 @@ class IncidentContextualRanker {
       );
     }
 
-    if (analysis.negatedTerms.any((nt) => titleLower.contains(nt))) {
+    if (analysis.negatedTerms.any((nt) => titleCombined.contains(nt))) {
       score += wNegationPenalty;
     }
 

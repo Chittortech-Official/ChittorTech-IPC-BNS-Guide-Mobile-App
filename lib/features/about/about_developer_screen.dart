@@ -133,8 +133,8 @@ class AboutDeveloperScreen extends ConsumerWidget {
                   tone: NoticeTone.gold,
                   icon: Icons.info_outline_rounded,
                   message: isHi
-                      ? 'ChittorTech IPC BNS Guide एक स्वतंत्र रूप से विकसित विधिक संदर्भ एप्लिकेशन है। यह भारत सरकार, न्यायपालिका या किसी पुलिस विभाग का आधिकारिक ऐप नहीं है।'
-                      : 'ChittorTech IPC BNS Guide is an independently developed legal-reference application. It is not an official government, judiciary, or police application.',
+                      ? 'न्यायसेतु बाय चित्तौड़टेक एक स्वतंत्र रूप से विकसित विधिक संदर्भ एप्लिकेशन है। यह भारत सरकार, न्यायपालिका या किसी पुलिस विभाग का आधिकारिक ऐप नहीं है।'
+                      : 'NyayaSetu by ChittorTech is an independently developed legal-reference application. It is not an official government, judiciary, or police application.',
                 ),
               ),
               const SizedBox(height: AppSpacing.sm),
@@ -165,13 +165,13 @@ class AboutDeveloperScreen extends ConsumerWidget {
               ),
               const SizedBox(height: AppSpacing.sm),
 
-              // 5. Purpose Behind IPC BNS Guide
+              // 5. Purpose Behind NyayaSetu
               StaggeredEntrance(
                 index: 4,
                 child: _SectionCard(
                   icon: Icons.gavel_outlined,
                   title: isHi
-                      ? 'IPC BNS Guide बनाने का उद्देश्य'
+                      ? 'न्यायसेतु बाय चित्तौड़टेक बनाने का उद्देश्य'
                       : 'Commitment to Accessible Legal Reference',
                   body: isHi
                       ? 'भारतीय न्याय संहिता (BNS) 2023 लागू होने के बाद IPC 1860 और BNS 2023 के बीच धाराओं की तुलना और त्वरित खोज की आवश्यकता को देखते हुए यह पूर्णतः ऑफ़लाइन, द्विभाषी संदर्भ ऐप तैयार किया गया है।'

@@ -173,7 +173,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         if (mounted && seq == _incidentSeq) {
           setState(() {
             _isIncidentSearching = false;
-            _incidentError = 'Unable to complete the search. Please try again.';
+            _incidentError = 'incidentSearchError';
           });
         }
       }
@@ -208,7 +208,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       if (mounted && seq == _incidentSeq) {
         setState(() {
           _isIncidentSearching = false;
-          _incidentError = 'Unable to complete the search. Please try again.';
+          _incidentError = 'incidentSearchError';
         });
       }
     }
@@ -269,7 +269,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         leadingWidth: 48,
         titleSpacing: 4,
         leading: IconButton(
-          tooltip: 'Menu',
+          tooltip: AppStrings.get(lang, 'menuTooltip'),
           constraints: const BoxConstraints(
             minWidth: AppSpacing.minTouchTarget,
             minHeight: AppSpacing.minTouchTarget,
@@ -516,7 +516,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               ),
               const SizedBox(height: 6),
               Text(
-                'Describe what happened in simple language or enter relevant keywords to find applicable legal provisions.',
+                AppStrings.get(lang, 'incidentSearchGuide'),
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: tokens.text,
                   height: 1.4,
@@ -541,7 +541,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Recent Searches',
+                AppStrings.get(lang, 'recentSearches'),
                 style: theme.textTheme.titleSmall?.copyWith(
                   color: tokens.navy,
                   fontWeight: FontWeight.w700,
@@ -552,7 +552,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   await _historyRepo.clearHistory();
                   await _loadHistory();
                 },
-                child: const Text('Clear'),
+                child: Text(AppStrings.get(lang, 'clear')),
               ),
             ],
           ),
@@ -598,31 +598,31 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         EmptyStateView(
           icon: Icons.error_outline_rounded,
           title: AppStrings.get(lang, 'noResultsTitle'),
-          subtitle: _incidentError!,
+          subtitle: AppStrings.get(lang, _incidentError!),
         )
       else if (_groupedResult == null || _groupedResult!.isEmpty)
-        const EmptyStateView(
+        EmptyStateView(
           icon: Icons.search_off_rounded,
-          title: 'No Relevant Legal Provisions Found',
-          subtitle: 'No relevant legal provisions found. Try different keywords or provide more details.',
+          title: AppStrings.get(lang, 'noRelevantProvisionsTitle'),
+          subtitle: AppStrings.get(lang, 'noRelevantProvisionsSubtitle'),
         )
       else ...[
         if (_groupedResult!.fuzzyCorrections.isNotEmpty)
           Padding(
             padding: const EdgeInsets.only(bottom: AppSpacing.xs),
             child: Text(
-              'Showing results for: ${_groupedResult!.fuzzyCorrections.map((c) => '${c.original} → ${c.corrected}').join(', ')}',
+              '${AppStrings.get(lang, 'showingResultsFor')}${_groupedResult!.fuzzyCorrections.map((c) => '${c.original} → ${c.corrected}').join(', ')}',
               style: theme.textTheme.bodySmall?.copyWith(color: tokens.navy),
             ),
           ),
-        ..._buildRankedGroup(context, lang, 'Most Relevant Provisions', _groupedResult!.mostRelevant, tokens.navy),
-        ..._buildRankedGroup(context, lang, 'Related Provisions', _groupedResult!.related, const Color(0xFF0F766E)),
-        ..._buildRankedGroup(context, lang, 'Procedural Provisions', _groupedResult!.procedural, const Color(0xFFB45309)),
-        ..._buildRankedGroup(context, lang, 'Evidence-Related Provisions', _groupedResult!.evidence, const Color(0xFF2563EB)),
+        ..._buildRankedGroup(context, lang, AppStrings.get(lang, 'mostRelevantProvisions'), _groupedResult!.mostRelevant, tokens.navy),
+        ..._buildRankedGroup(context, lang, AppStrings.get(lang, 'relatedProvisions'), _groupedResult!.related, const Color(0xFF0F766E)),
+        ..._buildRankedGroup(context, lang, AppStrings.get(lang, 'proceduralProvisions'), _groupedResult!.procedural, const Color(0xFFB45309)),
+        ..._buildRankedGroup(context, lang, AppStrings.get(lang, 'evidenceRelatedProvisions'), _groupedResult!.evidence, const Color(0xFF2563EB)),
         if (_groupedResult!.clarifications.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.sm),
           Text(
-            'Need more specific results? Refine context:',
+            AppStrings.get(lang, 'refineContextHint'),
             style: theme.textTheme.labelMedium?.copyWith(color: tokens.navy, fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: AppSpacing.xs),
@@ -700,7 +700,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'Why this matches: ${item.matchReasons.join(' • ')}',
+                      '${AppStrings.get(lang, 'whyThisMatches')}${item.matchReasons.map((r) => _localizeMatchReason(r, lang)).join(' • ')}',
                       style: theme.textTheme.bodySmall?.copyWith(color: accent, fontWeight: FontWeight.w500),
                     ),
                   ],
@@ -849,6 +849,159 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         }),
       ],
     ];
+  }
+
+  static const Map<String, String> _hiConceptTerms = {
+    'theft': 'चोरी',
+    'steal': 'चोरी',
+    'stolen': 'चोरी की संपत्ति',
+    'snatching': 'झपटमारी',
+    'robbery': 'लूट',
+    'dacoity': 'डकैती',
+    'murder': 'हत्या',
+    'homicide': 'मानव वध',
+    'death': 'मृत्यु',
+    'hurt': 'उपहति / चोट',
+    'grievous': 'गंभीर चोट',
+    'assault': 'हमला / मारपीट',
+    'force': 'बल प्रयोग',
+    'attack': 'हमला',
+    'weapon': 'हथियार',
+    'arms': 'आयुध',
+    'knife': 'चाकू',
+    'acid': 'अम्ल / तेजाब',
+    'chemical': 'रसायन',
+    'cheating': 'छल / धोखाधड़ी',
+    'fraud': 'धोखाधड़ी',
+    'dishonest': 'बेईमानी',
+    'forgery': 'कूटरचना',
+    'forged': 'कूट रचित',
+    'fake': 'जाली',
+    'counterfeit': 'कूटकरण / नकली',
+    'currency': 'मुद्रा',
+    'misappropriation': 'दुर्विनियोग',
+    'trust': 'न्यास',
+    'breach': 'भंग',
+    'intimidation': 'अभित्रास / धमकी',
+    'threat': 'धमकी',
+    'extortion': 'उद्दापन',
+    'kidnapping': 'व्यपहरण / अपहरण',
+    'abduction': 'अपहरण',
+    'ransom': 'फिरौती',
+    'confinement': 'सदोष परिरोध',
+    'restraint': 'सदोष अवरोध',
+    'wrongful': 'सदोष',
+    'rape': 'बलात्कार',
+    'sexual': 'लैंगिक',
+    'molestation': 'छेड़छाड़',
+    'modesty': 'लज्जा',
+    'woman': 'महिला',
+    'dowry': 'दहेज',
+    'cruelty': 'क्रूरता',
+    'bigamy': 'द्विविवाह',
+    'marriage': 'विवाह',
+    'trafficking': 'मानव तस्करी',
+    'defamation': 'मानहानि',
+    'reputation': 'प्रतिष्ठा',
+    'trespass': 'अतिचार',
+    'house': 'गृह',
+    'property': 'संपत्ति',
+    'mischief': 'रिष्टि / नुकसान',
+    'damage': 'क्षति',
+    'arson': 'आगजनी',
+    'fire': 'आग',
+    'rioting': 'बलवा',
+    'affray': 'दंगा',
+    'assembly': 'जमाव',
+    'conspiracy': 'षड्यंत्र',
+    'abetment': 'दुष्प्रेरण',
+    'suicide': 'आत्महत्या',
+    'evidence': 'साक्ष्य',
+    'proof': 'सबूत',
+    'witness': 'गवाह',
+    'statement': 'बयान',
+    'examination': 'परीक्षा',
+    'medical': 'चिकित्सीय',
+    'electronic': 'इलेक्ट्रॉनिक',
+    'record': 'अभिलेख',
+    'computer': 'कंप्यूटर',
+    'document': 'दस्तावेज',
+    'information': 'इत्तिला / सूचना',
+    'cognizable': 'संज्ञेय',
+    'report': 'रिपोर्ट',
+    'chargesheet': 'आरोप पत्र',
+    'investigation': 'अन्वेषण',
+    'arrest': 'गिरफ्तारी',
+    'custody': 'अभिरक्षा',
+    'detention': 'निरोध',
+    'bail': 'जमानत',
+    'anticipatory': 'अग्रिम',
+    'bond': 'मुचलका',
+    'surety': 'प्रतिभू',
+    'remand': 'रिमांड',
+    'warrant': 'वारंट',
+    'search': 'तलाशी',
+    'seizure': 'जब्ती',
+    'abscond': 'फरार',
+    'proclamation': 'उद्घोषणा',
+    'advocate': 'अधिवक्ता',
+    'public': 'लोक',
+    'servant': 'सेवक',
+    'rumour': 'अफवाह',
+    'minor': 'नाबालिग',
+    'child': 'शिशु / बालक',
+    'abandonment': 'परित्याग',
+    'miscarriage': 'गर्भपात',
+    'animal': 'पशु',
+    'crop': 'फसल',
+    'voyeurism': 'दृश्यरतिकता',
+    'privacy': 'एकांतता',
+  };
+
+  String _localizeReasonTerms(String rawTerms) {
+    return rawTerms
+        .split(',')
+        .map((part) {
+          final t = part.trim();
+          return _hiConceptTerms[t.toLowerCase()] ?? t;
+        })
+        .join(', ');
+  }
+
+  String _localizeMatchReason(String reason, AppLanguage lang) {
+    if (lang != AppLanguage.hi) return reason;
+    if (reason.startsWith('Direct concept match')) {
+      return 'प्रत्यक्ष अवधारणा मिलान';
+    }
+    if (reason.startsWith('Matched title: ')) {
+      final terms = _localizeReasonTerms(reason.substring('Matched title: '.length));
+      return 'शीर्षक से मिलान: $terms';
+    }
+    if (reason.startsWith('Synonym / concept: ')) {
+      final terms = _localizeReasonTerms(reason.substring('Synonym / concept: '.length));
+      return 'समानार्थी / अवधारणा: $terms';
+    }
+    if (reason == 'Matched statutory text (FTS5)') {
+      return 'वैधानिक पाठ से मिलान (FTS5)';
+    }
+    if (reason.startsWith('Fuzzy match: ')) {
+      return 'संभावित वर्तनी मिलान: ${reason.substring('Fuzzy match: '.length)}';
+    }
+    if (reason == 'Related statutory provision') {
+      return 'संबंधित वैधानिक प्रावधान';
+    }
+    final supportMatch = RegExp(r'^Supported by (\d+) legal concepts?$').firstMatch(reason);
+    if (supportMatch != null) {
+      return '${supportMatch.group(1)} विधिक अवधारणाओं द्वारा समर्थित';
+    }
+    if (reason.startsWith('Intent-aligned (')) {
+      return reason
+          .replaceFirst('Intent-aligned (procedure)', 'खोज संदर्भ के अनुरूप (प्रक्रिया)')
+          .replaceFirst('Intent-aligned (evidence)', 'खोज संदर्भ के अनुरूप (साक्ष्य)')
+          .replaceFirst('Intent-aligned (substantive)', 'खोज संदर्भ के अनुरूप (मूल विधि)')
+          .replaceFirst('Intent-aligned (mixed)', 'खोज संदर्भ के अनुरूप (मिश्रित)');
+    }
+    return reason;
   }
 }
 

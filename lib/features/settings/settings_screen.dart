@@ -44,7 +44,7 @@ class SettingsScreen extends ConsumerWidget {
         actions: [
           FilledButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Understood'),
+            child: const Text('OK'),
           ),
         ],
       ),
@@ -108,26 +108,35 @@ class SettingsScreen extends ConsumerWidget {
                   children: [
                     _SettingsRow(
                       leadingIcon: Icons.language_rounded,
-                      leadingColor: tokens.navy,
+                      leadingColor: lang == AppLanguage.en
+                          ? tokens.navy
+                          : tokens.textMuted,
                       title: 'English',
-                      subtitle: 'Active application language',
-                      trailing: Icon(
-                        Icons.check_circle_rounded,
-                        color: tokens.navy,
-                        size: 20,
-                      ),
+                      subtitle: lang == AppLanguage.en
+                          ? 'Active application language'
+                          : null,
+                      trailing: lang == AppLanguage.en
+                          ? Icon(
+                              Icons.check_circle_rounded,
+                              color: tokens.navy,
+                              size: 20,
+                            )
+                          : const Icon(Icons.radio_button_unchecked_rounded),
                       onTap: () => setAppLanguage(ref, AppLanguage.en),
                     ),
                     Divider(height: 1, indent: 56, color: tokens.border),
                     _SettingsRow(
                       leadingIcon: Icons.translate_rounded,
-                      leadingColor: IpcHindiPreviewRepository.isEnabled
+                      leadingColor: (IpcHindiPreviewRepository.isEnabled ||
+                              AppConstants.useStagingDataset)
                           ? (lang == AppLanguage.hi
                               ? Theme.of(context).colorScheme.primary
                               : tokens.textMuted)
                           : tokens.textMuted,
                       title: 'हिन्दी (Hindi)',
-                      trailing: IpcHindiPreviewRepository.isEnabled
+                      subtitle: lang == AppLanguage.hi ? 'सक्रिय ऐप भाषा' : null,
+                      trailing: (IpcHindiPreviewRepository.isEnabled ||
+                              AppConstants.useStagingDataset)
                           ? (lang == AppLanguage.hi
                               ? Icon(
                                   Icons.check_circle_rounded,
@@ -136,7 +145,8 @@ class SettingsScreen extends ConsumerWidget {
                               : const Icon(Icons.radio_button_unchecked_rounded))
                           : null,
                       onTap: () {
-                        if (IpcHindiPreviewRepository.isEnabled) {
+                        if (IpcHindiPreviewRepository.isEnabled ||
+                            AppConstants.useStagingDataset) {
                           setAppLanguage(ref, AppLanguage.hi);
                         } else {
                           _showHindiRestrictionDialog(context);
@@ -172,7 +182,7 @@ class SettingsScreen extends ConsumerWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  AppConstants.appName,
+                                  AppStrings.get(lang, 'appTitle'),
                                   style: theme.textTheme.titleSmall?.copyWith(
                                     color: tokens.navy,
                                     fontWeight: FontWeight.w700,
