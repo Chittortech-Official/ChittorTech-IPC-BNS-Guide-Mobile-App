@@ -4,7 +4,7 @@ class AppConstants {
 
   static const String appName = 'NyayaSetu by ChittorTech';
   static const String developerName = 'ChittorTech';
-  static const String appVersion = '1.0.0';
+  static const String appVersion = '1.4.0';
   static const int minSchemaVersion = 1;
   static const String officialLogoAsset = 'assets/branding/chittortech_ipc_bns_guide_logo.png';
 

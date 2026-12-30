@@ -127,31 +127,18 @@ class SettingsScreen extends ConsumerWidget {
                     Divider(height: 1, indent: 56, color: tokens.border),
                     _SettingsRow(
                       leadingIcon: Icons.translate_rounded,
-                      leadingColor: (IpcHindiPreviewRepository.isEnabled ||
-                              AppConstants.useStagingDataset)
-                          ? (lang == AppLanguage.hi
-                              ? Theme.of(context).colorScheme.primary
-                              : tokens.textMuted)
+                      leadingColor: lang == AppLanguage.hi
+                          ? Theme.of(context).colorScheme.primary
                           : tokens.textMuted,
                       title: 'हिन्दी (Hindi)',
                       subtitle: lang == AppLanguage.hi ? 'सक्रिय ऐप भाषा' : null,
-                      trailing: (IpcHindiPreviewRepository.isEnabled ||
-                              AppConstants.useStagingDataset)
-                          ? (lang == AppLanguage.hi
-                              ? Icon(
-                                  Icons.check_circle_rounded,
-                                  color: Theme.of(context).colorScheme.primary,
-                                )
-                              : const Icon(Icons.radio_button_unchecked_rounded))
-                          : null,
-                      onTap: () {
-                        if (IpcHindiPreviewRepository.isEnabled ||
-                            AppConstants.useStagingDataset) {
-                          setAppLanguage(ref, AppLanguage.hi);
-                        } else {
-                          _showHindiRestrictionDialog(context);
-                        }
-                      },
+                      trailing: lang == AppLanguage.hi
+                          ? Icon(
+                              Icons.check_circle_rounded,
+                              color: Theme.of(context).colorScheme.primary,
+                            )
+                          : const Icon(Icons.radio_button_unchecked_rounded),
+                      onTap: () => setAppLanguage(ref, AppLanguage.hi),
                     ),
                   ],
                 ),

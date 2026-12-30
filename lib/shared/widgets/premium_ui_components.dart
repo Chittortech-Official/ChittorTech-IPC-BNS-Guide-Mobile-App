@@ -548,9 +548,7 @@ class LegalDomainSelector extends ConsumerWidget {
     final theme = Theme.of(context);
     final dur = MotionKit.dur(context, const Duration(milliseconds: 220));
 
-    final visibleDomains = (lang == AppLanguage.hi && !AppConstants.useStagingDataset)
-        ? const [LegalDomain.offences]
-        : LegalDomain.values;
+    const visibleDomains = LegalDomain.values;
 
     return Container(
       padding: const EdgeInsets.all(3),

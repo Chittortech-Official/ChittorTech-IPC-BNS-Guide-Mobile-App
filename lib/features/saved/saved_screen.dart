@@ -33,9 +33,14 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
     final savedState = ref.watch(savedSectionsProvider);
     final tokens = context.tokens;
 
-    final allowedActs = isHi
-        ? {'IPC_1860', 'BNS_2023'}
-        : {'IPC_1860', 'BNS_2023', 'CrPC_1973', 'BNSS_2023', 'IEA_1872', 'BSA_2023'};
+    const allowedActs = {
+      'IPC_1860',
+      'BNS_2023',
+      'CRPC_1973',
+      'BNSS_2023',
+      'IEA_1872',
+      'BSA_2023',
+    };
 
     final uniqueBookmarks = <String, SavedBookmark>{};
     for (final b in savedState.bookmarks) {
