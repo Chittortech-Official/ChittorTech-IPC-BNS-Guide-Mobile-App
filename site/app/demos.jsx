@@ -88,7 +88,7 @@ export function Trust({t,open}){
   io.observe(el)
   return ()=>io.disconnect()
  },[])
- return <section className="trust"><div className="wrap"><div>
+  return <section id="privacy" className="trust"><div className="wrap"><div>
   <div ref={animRef} className={`privacy-animation${visible?' is-visible':''}`}>
    <svg width="240" height="175" viewBox="0 0 240 175" aria-hidden="true">
     <g fill="none" stroke="#b28a51" strokeWidth="0.7" opacity="0.55">
