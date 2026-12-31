@@ -218,7 +218,6 @@ export default function Page(){
     <dialog ref={policyRef} className="policy" aria-labelledby="policy-title" onClick={e=>{if(e.target===policyRef.current)policyRef.current.close()}}>
       <div><div className="policybar"><h3 id="policy-title">{t('Privacy policy','गोपनीयता नीति')}</h3><button onClick={switchLanguage}>{hi?'English':'हिंदी'}</button><button aria-label={close} onClick={()=>policyRef.current.close()}><X/></button></div>
       <div className="policybody">
-      <p className="note">{t('The published policy uses the former app name, ChittorTech IPC BNS Guide.','प्रकाशित नीति में ऐप का पुराना नाम, चित्तौड़टेक आईपीसी बीएनएस गाइड, दिया गया है। यह उसका हिंदी अनुवाद है।')}</p>
       {policy[hi?'hi':'en'].map((text,i)=>text.startsWith('## ')?<h4 key={i}>{text.slice(3)}</h4>:<p key={i}>{text.replace(/^- /,'')}</p>)}
       <a href={privacy+'PRIVACY_POLICY.md'} target="_blank" rel="noopener">{t('View original policy in English ↗','मूल नीति अंग्रेज़ी में पढ़ें ↗')}</a>
       </div></div>
