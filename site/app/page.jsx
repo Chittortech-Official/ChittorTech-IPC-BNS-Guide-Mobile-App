@@ -11,7 +11,6 @@ import { useGSAP } from '@gsap/react'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 const play = 'https://play.google.com/store/apps/details?id=com.chittortech.police_legal_assistant'
-const privacy = 'https://chittortech-official.github.io/ChittorTech-IPC-BNS-Guide-Mobile-App/'
 const icons = [Search, Columns2, Languages, BookOpen, WifiOff]
 
 function Bridge() {
@@ -219,7 +218,6 @@ export default function Page(){
       <div><div className="policybar"><h3 id="policy-title">{t('Privacy policy','गोपनीयता नीति')}</h3><button onClick={switchLanguage}>{hi?'English':'हिंदी'}</button><button aria-label={close} onClick={()=>policyRef.current.close()}><X/></button></div>
       <div className="policybody">
       {policy[hi?'hi':'en'].map((text,i)=>text.startsWith('## ')?<h4 key={i}>{text.slice(3)}</h4>:<p key={i}>{text.replace(/^- /,'')}</p>)}
-      <a href={privacy+'PRIVACY_POLICY.md'} target="_blank" rel="noopener">{t('View original policy in English ↗','मूल नीति अंग्रेज़ी में पढ़ें ↗')}</a>
       </div></div>
     </dialog>
     <dialog ref={dialog} aria-labelledby="qr-title" onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}>
