@@ -72,3 +72,4 @@ __pycache__/
 *.pyc
 *.tmp
 docs/hindi-localization/**/checkpoints/
+/temp/

@@ -97,10 +97,24 @@ export function LegalTimeline({ t, hi }) {
   return (
     <section ref={secRef} id="timeline" className={`timeline-section${visible ? ' is-visible' : ''}`} aria-labelledby="timeline-heading">
       <div className="wrap">
-        <p className="eyebrow">{t('CHRONOLOGY OF CRIMINAL LAW', 'आपराधिक कानून का कालक्रम')}</p>
-        <h2 id="timeline-heading">
-          {t('From legacy to', 'पुरानी व्यवस्था से')} <em>{t('a new era.', 'नए युग की ओर।')}</em>
-        </h2>
+        <div className="timeline-header">
+          <div>
+            <p className="eyebrow">{t('CHRONOLOGY OF CRIMINAL LAW', 'आपराधिक कानून का कालक्रम')}</p>
+            <h2 id="timeline-heading">
+              {t('From legacy to', 'पुरानी व्यवस्था से')} <em>{t('a new era.', 'नए युग की ओर।')}</em>
+            </h2>
+          </div>
+          <div className="timeline-art" aria-hidden="true">
+            <img
+              src="/01_rajasthan_high_court_jodhpur.webp"
+              alt=""
+              loading="lazy"
+              decoding="async"
+              width={1344}
+              height={756}
+            />
+          </div>
+        </div>
 
         <div className="timeline-track-wrap">
           <svg className="timeline-svg-h" viewBox="0 0 1000 4" fill="none" aria-hidden="true" preserveAspectRatio="none">

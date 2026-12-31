@@ -164,7 +164,9 @@ export function SectionComparison({ t, hi, onLayoutChange }) {
           </div>
         </div>
 
-        <div className="compare-controls">
+        <div className="compare-workspace">
+          <div className="compare-main">
+            <div className="compare-controls">
           <div className="compare-search-row">
             <div className="compare-input-wrap">
               <Search size={18} aria-hidden="true" />
@@ -341,12 +343,24 @@ export function SectionComparison({ t, hi, onLayoutChange }) {
           </nav>
         )}
 
-        <small className="caution compare-disclaimer">
-          {t(
-            'Verified correspondence dataset extracted from Nyaya Setu’s offline reference database (1,294 records). Wording and scope may differ; consult official Gazette / India Code publications before legal reliance.',
-            'यह मिलान न्याय सेतु के ऑफ़लाइन संदर्भ डेटाबेस (1,294 रिकॉर्ड) पर आधारित है। शब्द व दायरे अलग हो सकते हैं; कानूनी उपयोग से पहले आधिकारिक राजपत्र / इंडिया कोड अवश्य देखें।'
-          )}
-        </small>
+            <small className="caution compare-disclaimer">
+              {t(
+                'Verified correspondence dataset extracted from Nyaya Setu’s offline reference database (1,294 records). Wording and scope may differ; consult official Gazette / India Code publications before legal reliance.',
+                'यह मिलान न्याय सेतु के ऑफ़लाइन संदर्भ डेटाबेस (1,294 रिकॉर्ड) पर आधारित है। शब्द व दायरे अलग हो सकते हैं; कानूनी उपयोग से पहले आधिकारिक राजपत्र / इंडिया कोड अवश्य देखें।'
+              )}
+            </small>
+          </div>
+          <div className="compare-art" aria-hidden="true">
+            <img
+              src="/03_historic_parliament_sansad_bhavan.webp"
+              alt=""
+              loading="lazy"
+              decoding="async"
+              width={1344}
+              height={756}
+            />
+          </div>
+        </div>
       </div>
     </section>
   )
