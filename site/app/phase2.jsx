@@ -107,10 +107,11 @@ export function LegalTimeline({ t, hi }) {
           <div className="timeline-art">
             <img
               src="/01_rajasthan_high_court_jodhpur.webp"
-              alt={t(
-                'Architectural illustration of Rajasthan High Court, Jodhpur by ChittorTech AI & Creative Team',
-                'चित्तौड़टेक AI एवं रचनात्मक टीम द्वारा राजस्थान उच्च न्यायालय, जोधपुर का वास्तुकला चित्रण'
-              )}
+              alt={
+                hi
+                  ? 'चित्तौड़टेक AI एवं रचनात्मक टीम द्वारा राजस्थान उच्च न्यायालय, जोधपुर का वास्तुकला चित्रण'
+                  : 'Architectural illustration of Rajasthan High Court, Jodhpur by ChittorTech AI & Creative Team'
+              }
               loading="lazy"
               decoding="async"
               width={1344}
@@ -132,7 +133,7 @@ export function LegalTimeline({ t, hi }) {
             <line className="timeline-line-gold-v" x1="2" y1="290" x2="2" y2="382" stroke="#d5943f" strokeWidth="2.8" pathLength="100" />
           </svg>
 
-          <div className="timeline-nodes" role="tablist" aria-label={t('Legal milestones', 'कानूनी पड़ाव')}>
+          <div className="timeline-nodes" role="tablist" aria-label={hi ? 'कानूनी पड़ाव' : 'Legal milestones'}>
             {MILESTONES.map((m, idx) => (
               <button
                 key={m.year}
@@ -147,9 +148,9 @@ export function LegalTimeline({ t, hi }) {
                   <circle cx="12" cy="12" r="3.8" fill={m.isNew ? '#d5943f' : '#102944'} />
                 </svg>
                 <span className="timeline-node-copy">
-                  <span className="timeline-year">{hi ? m.yearHi : m.year}</span>
-                  <strong className="timeline-name">{hi ? m.titleHi : m.titleEn}</strong>
-                  <small className="timeline-tag">{hi ? m.shortHi : m.shortEn}</small>
+                  <span className="timeline-year">{t(m.year, m.yearHi)}</span>
+                  <strong className="timeline-name">{t(m.titleEn, m.titleHi)}</strong>
+                  <small className="timeline-tag">{t(m.shortEn, m.shortHi)}</small>
                 </span>
               </button>
             ))}
@@ -158,11 +159,11 @@ export function LegalTimeline({ t, hi }) {
 
         <div className={`timeline-detail${active.isNew ? ' is-era' : ''}`} role="tabpanel" aria-live="polite">
           <div className="timeline-detail-head">
-            <span className="timeline-detail-year">{hi ? active.yearHi : active.year}</span>
-            <h3>{hi ? active.titleHi : active.titleEn}</h3>
-            <small>{hi ? active.metaHi : active.metaEn}</small>
+            <span className="timeline-detail-year">{t(active.year, active.yearHi)}</span>
+            <h3>{t(active.titleEn, active.titleHi)}</h3>
+            <small>{t(active.metaEn, active.metaHi)}</small>
           </div>
-          <p>{hi ? active.descHi : active.descEn}</p>
+          <p>{t(active.descEn, active.descHi)}</p>
         </div>
       </div>
     </section>

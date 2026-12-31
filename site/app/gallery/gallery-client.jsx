@@ -1,35 +1,29 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import Link from 'next/link'
 import {
   ArrowDownToLine,
   ArrowLeft,
-  ArrowLeftRight,
   ChevronLeft,
   ChevronRight,
   ExternalLink,
-  Frame,
   Globe2,
-  HelpCircle,
-  Home,
-  Landmark,
-  Layers,
   MapPin,
   Maximize2,
   Menu,
-  Scale,
-  Search,
-  ShieldCheck,
   X,
 } from 'lucide-react'
 import policy from '../policy.json'
 import { SiteFooter } from '../demos'
+import { Bi, bi, useLanguage } from '../lang-context'
+import { MobileNavIcon } from '../mobile-nav-config'
 import { GALLERY_ITEMS } from './gallery-items'
 
 const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.chittortech.police_legal_assistant'
 
 export default function GalleryClient() {
-  const [hi, setHi] = useState(false)
+  const { hi, toggleLanguage } = useLanguage()
   const [menu, setMenu] = useState(false)
   const [lightboxIdx, setLightboxIdx] = useState(-1)
   const [closing, setClosing] = useState(false)
@@ -41,16 +35,12 @@ export default function GalleryClient() {
   const touchStartRef = useRef(null)
   const closeTimerRef = useRef(null)
 
-  const t = (en, hindi) => (hi ? hindi : en)
-  const closeLabel = t('Close', 'बंद करें')
+  const t = bi
+  const ts = (en, hindi) => (hi ? hindi : en)
+  const closeLabel = ts('Close', 'बंद करें')
 
-  useEffect(() => {
-    try {
-      setHi(localStorage.getItem('nyaya-v2-lang') === 'hi')
-    } catch {}
-  }, [])
-
-  useEffect(() => {
+  useLayoutEffect(() => {
+    document.documentElement.dataset.lang = hi ? 'hi' : 'en'
     document.documentElement.lang = hi ? 'hi' : 'en'
     document.title = hi
       ? 'भारतीय विधिक एवं संवैधानिक विरासत दीर्घा — न्याय सेतु | चित्तौड़टेक'
@@ -145,12 +135,8 @@ export default function GalleryClient() {
   }, [lightboxIdx, closeLightbox, stepLightbox])
 
   const switchLanguage = (keepMenu = false) => {
-    const next = !hi
-    setHi(next)
+    toggleLanguage()
     if (!keepMenu) setMenu(false)
-    try {
-      localStorage.setItem('nyaya-v2-lang', next ? 'hi' : 'en')
-    } catch {}
   }
 
   const openPolicy = () => {
@@ -163,22 +149,22 @@ export default function GalleryClient() {
     ['/#laws', t('Six laws', 'छह कानून')],
     ['/#incident', t('Try search', 'खोजें')],
     ['/#features', t('Features', 'सुविधाएँ')],
-    ['/faq/', t('FAQs', 'सवाल-जवाब')],
+    ['/faq', t('FAQs', 'सवाल-जवाब')],
   ]
 
   const mobileNav = [
-    ['/#home', t('Home', 'होम'), Home],
-    ['/#laws', t('Six Laws', 'छह कानून'), Scale],
-    ['/#incident', t('Try Search', 'खोजें'), Search],
-    ['/#compare', t('Compare Laws', 'कानून मिलान'), ArrowLeftRight],
-    ['/#features', t('Features', 'सुविधाएँ'), Layers],
-    ['/#privacy', t('Privacy', 'गोपनीयता'), ShieldCheck],
-    ['/#sources', t('Official Legal Sources', 'आधिकारिक कानूनी स्रोत'), Landmark],
-    ['/faq/', t('FAQs', 'सवाल-जवाब'), HelpCircle],
+    ['home', '/#home', t('Home', 'होम')],
+    ['laws', '/#laws', t('Six Laws', 'छह कानून')],
+    ['incident', '/#incident', t('Try Search', 'खोजें')],
+    ['compare', '/#compare', t('Compare Laws', 'कानून मिलान')],
+    ['features', '/#features', t('Features', 'सुविधाएँ')],
+    ['privacy', '/#privacy', t('Privacy', 'गोपनीयता')],
+    ['sources', '/#sources', t('Official Legal Sources', 'आधिकारिक कानूनी स्रोत')],
+    ['faq', '/faq', t('FAQs', 'सवाल-जवाब')],
   ]
 
   const brand = (
-    <a className="brand" href="/" aria-label={t('ChittorTech — Nyaya Setu Home', 'चित्तौड़टेक — न्याय सेतु मुख्य पृष्ठ')}>
+    <Link className="brand" href="/" aria-label={ts('ChittorTech — Nyaya Setu Home', 'चित्तौड़टेक — न्याय सेतु मुख्य पृष्ठ')}>
       <span className="logo">
         <img src="/ct-tab-192.png" alt="" width="52" height="52" />
       </span>
@@ -186,7 +172,7 @@ export default function GalleryClient() {
         {t('ChittorTech', 'चित्तौड़टेक')}
         <small>{t('Nyaya Setu', 'न्याय सेतु')}</small>
       </span>
-    </a>
+    </Link>
   )
 
   const activeItem = lightboxIdx >= 0 ? GALLERY_ITEMS[lightboxIdx] : null
@@ -194,7 +180,6 @@ export default function GalleryClient() {
   return (
     <div
       id="gallery-top"
-      lang={hi ? 'hi' : 'en'}
       onKeyDown={(e) => {
         if (e.key === 'Escape' && menu) {
           setMenu(false)
@@ -209,22 +194,25 @@ export default function GalleryClient() {
       <header>
         <div className="wrap bar">
           {brand}
-          <nav aria-label={t('Main navigation', 'मुख्य मेन्यू')} id="navigation">
+          <nav aria-label={ts('Main navigation', 'मुख्य मेन्यू')} id="navigation">
             {navItems.map(([href, label]) => (
-              <a key={href} href={href}>
+              <Link key={href} href={href}>
                 {label}
-              </a>
+              </Link>
             ))}
-            <a href="/gallery" aria-current="page">
+            <Link href="/gallery" aria-current="page">
               {t('Gallery', 'चित्र दीर्घा')}
-            </a>
+            </Link>
+            <Link href="/acknowledgements">
+              {t('Gratitude', 'आभार')}
+            </Link>
           </nav>
           <div className="actions">
-            <button type="button" className="language" onClick={() => switchLanguage(false)} lang={hi ? 'en' : 'hi'}>
+            <button type="button" className="language" onClick={() => switchLanguage(false)}>
               <Globe2 size={18} />
-              {hi ? 'English' : 'हिंदी'}
+              <Bi en="हिंदी" hi="English" />
             </button>
-            <a className="download" href={PLAY_URL} aria-label={t('Download app', 'ऐप डाउनलोड करें')}>
+            <a className="download" href={PLAY_URL} aria-label={ts('Download app', 'ऐप डाउनलोड करें')}>
               <ArrowDownToLine size={17} />
               <span>{t('Download app', 'ऐप डाउनलोड करें')}</span>
             </a>
@@ -234,7 +222,7 @@ export default function GalleryClient() {
               className="hamburger"
               aria-expanded={menu}
               aria-controls="mobile-navigation"
-              aria-label={menu ? closeLabel : t('Menu', 'मेन्यू')}
+              aria-label={menu ? closeLabel : ts('Menu', 'मेन्यू')}
               onClick={() => setMenu(!menu)}
             >
               {menu ? <X /> : <Menu />}
@@ -257,7 +245,7 @@ export default function GalleryClient() {
       <aside
         id="mobile-navigation"
         className={`mobile-drawer${menu ? ' open' : ''}`}
-        aria-label={t('Mobile navigation', 'मोबाइल मेन्यू')}
+        aria-label={ts('Mobile navigation', 'मोबाइल मेन्यू')}
         hidden={!menu}
       >
         <div className="mobile-drawer-head">
@@ -275,23 +263,27 @@ export default function GalleryClient() {
             <X size={22} />
           </button>
         </div>
-        <nav className="mobile-drawer-links" aria-label={t('Site sections', 'वेबसाइट अनुभाग')}>
-          {mobileNav.map(([href, label, Icon]) => (
-            <a key={href} href={href} onClick={() => setMenu(false)}>
-              <Icon size={18} strokeWidth={1.7} aria-hidden="true" />
+        <nav className="mobile-drawer-links" aria-label={ts('Site sections', 'वेबसाइट अनुभाग')}>
+          {mobileNav.map(([iconId, href, label]) => (
+            <Link key={href} href={href} onClick={() => setMenu(false)}>
+              <MobileNavIcon id={iconId} />
               <span>{label}</span>
-            </a>
+            </Link>
           ))}
-          <a href="/gallery" aria-current="page" onClick={() => setMenu(false)}>
-            <Frame size={18} strokeWidth={1.7} aria-hidden="true" />
+          <Link href="/gallery" aria-current="page" onClick={() => setMenu(false)}>
+            <MobileNavIcon id="gallery" />
             <span>{t('Gallery', 'चित्र दीर्घा')}</span>
-          </a>
+          </Link>
+          <Link href="/acknowledgements" onClick={() => setMenu(false)}>
+            <MobileNavIcon id="gratitude" />
+            <span>{t('Gratitude', 'आभार')}</span>
+          </Link>
         </nav>
         <div className="mobile-drawer-foot">
           <div className="mobile-drawer-actions">
-            <button type="button" className="language mobile-lang" onClick={() => switchLanguage(true)} lang={hi ? 'en' : 'hi'}>
+            <button type="button" className="language mobile-lang" onClick={() => switchLanguage(true)}>
               <Globe2 size={18} />
-              {hi ? 'English' : 'हिंदी'}
+              <Bi en="हिंदी" hi="English" />
             </button>
             <a className="download mobile-dl" href={PLAY_URL} onClick={() => setMenu(false)}>
               <ArrowDownToLine size={17} />
@@ -307,10 +299,10 @@ export default function GalleryClient() {
           <div className="wrap">
             <div className="gallery-hero-grid">
               <div>
-                <a className="gallery-back" href="/">
+                <Link className="gallery-back" href="/">
                   <ArrowLeft size={15} strokeWidth={2} aria-hidden="true" />
                   <span>{t('Back to Home', 'मुख्य पृष्ठ पर वापस जाएँ')}</span>
-                </a>
+                </Link>
                 <p className="eyebrow">{t('ARCHITECTURAL & HISTORICAL ARCHIVE', 'वास्तुकला एवं ऐतिहासिक संग्रह')}</p>
                 <h1>{t('Indian Legal & Constitutional Heritage', 'भारतीय विधिक एवं संवैधानिक विरासत')}</h1>
               </div>
@@ -341,7 +333,7 @@ export default function GalleryClient() {
           </div>
         </section>
 
-        <section className="gallery-collection" aria-label={t('Artwork collection', 'कलाकृति संग्रह')}>
+        <section className="gallery-collection" aria-label={ts('Artwork collection', 'कलाकृति संग्रह')}>
           <div className="wrap">
             <div className="gallery-grid">
               {GALLERY_ITEMS.map((item, idx) => (
@@ -349,12 +341,12 @@ export default function GalleryClient() {
                   <button
                     type="button"
                     className="gallery-thumb"
-                    aria-label={t(`Open fullscreen view: ${item.nameEn}`, `पूर्ण स्क्रीन में देखें: ${item.nameHi}`)}
+                    aria-label={ts(`Open fullscreen view: ${item.nameEn}`, `पूर्ण स्क्रीन में देखें: ${item.nameHi}`)}
                     onClick={(e) => openLightbox(idx, e.currentTarget)}
                   >
                     <img
                       src={item.src}
-                      alt={hi ? item.altHi : item.altEn}
+                      alt={ts(item.altEn, item.altHi)}
                       width={item.width}
                       height={item.height}
                       loading={idx < 2 ? 'eager' : 'lazy'}
@@ -369,23 +361,23 @@ export default function GalleryClient() {
                     <div className="gallery-kicker">
                       <span>
                         <MapPin size={13} strokeWidth={2} aria-hidden="true" />
-                        {hi ? item.placeHi : item.placeEn}
+                        {t(item.placeEn, item.placeHi)}
                       </span>
                       <span className="gallery-num">{String(idx + 1).padStart(2, '0')} / 08</span>
                     </div>
 
-                    <h2>{hi ? item.nameHi : item.nameEn}</h2>
-                    <p className="gallery-dates">{hi ? item.datesHi : item.datesEn}</p>
-                    <p className="gallery-intro">{hi ? item.introHi : item.introEn}</p>
+                    <h2>{t(item.nameEn, item.nameHi)}</h2>
+                    <p className="gallery-dates">{t(item.datesEn, item.datesHi)}</p>
+                    <p className="gallery-intro">{t(item.introEn, item.introHi)}</p>
 
                     <div className="gallery-significance">
                       <strong>{t('Legal & Constitutional Significance', 'विधिक एवं संवैधानिक महत्व')}</strong>
-                      <p>{hi ? item.significanceHi : item.significanceEn}</p>
+                      <p>{t(item.significanceEn, item.significanceHi)}</p>
                     </div>
 
                     <div className="gallery-card-foot">
                       <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer" className="gallery-source">
-                        <span>{t('Official Source:', 'आधिकारिक स्रोत:')} {hi ? item.sourceLabelHi : item.sourceLabelEn}</span>
+                        <span>{t('Official Source:', 'आधिकारिक स्रोत:')} {t(item.sourceLabelEn, item.sourceLabelHi)}</span>
                         <ExternalLink size={14} strokeWidth={1.8} aria-hidden="true" />
                       </a>
                       <small className="gallery-art-note">
@@ -400,7 +392,7 @@ export default function GalleryClient() {
         </section>
       </main>
 
-      <SiteFooter t={t} openPolicy={openPolicy} topHref="#gallery-top" brandHref="https://chittortech.in/" />
+      <SiteFooter t={t} hi={hi} openPolicy={openPolicy} topHref="#gallery-top" brandHref="https://chittortech.in/" />
 
       {activeItem && (
         <div
@@ -415,13 +407,13 @@ export default function GalleryClient() {
           <div className="lightbox-shell">
             <div className="lightbox-bar">
               <span className="lightbox-count">
-                {t(`${lightboxIdx + 1} of ${GALLERY_ITEMS.length}`, `${GALLERY_ITEMS.length} में से ${lightboxIdx + 1}`)} · {hi ? activeItem.placeHi : activeItem.placeEn}
+                {t(`${lightboxIdx + 1} of ${GALLERY_ITEMS.length}`, `${GALLERY_ITEMS.length} में से ${lightboxIdx + 1}`)} · {t(activeItem.placeEn, activeItem.placeHi)}
               </span>
               <div className="lightbox-actions">
                 <button
                   type="button"
                   className="lightbox-nav"
-                  aria-label={t('Previous artwork', 'पिछली कलाकृति')}
+                  aria-label={ts('Previous artwork', 'पिछली कलाकृति')}
                   onClick={() => stepLightbox(-1)}
                 >
                   <ChevronLeft size={19} />
@@ -429,7 +421,7 @@ export default function GalleryClient() {
                 <button
                   type="button"
                   className="lightbox-nav"
-                  aria-label={t('Next artwork', 'अगली कलाकृति')}
+                  aria-label={ts('Next artwork', 'अगली कलाकृति')}
                   onClick={() => stepLightbox(1)}
                 >
                   <ChevronRight size={19} />
@@ -445,19 +437,19 @@ export default function GalleryClient() {
                 <img
                   key={activeItem.id}
                   src={activeItem.src}
-                  alt={hi ? activeItem.altHi : activeItem.altEn}
+                  alt={ts(activeItem.altEn, activeItem.altHi)}
                   width={activeItem.width}
                   height={activeItem.height}
                 />
               </div>
 
               <div className="lightbox-caption">
-                <h3 id="lightbox-title">{hi ? activeItem.nameHi : activeItem.nameEn}</h3>
-                <p className="gallery-dates">{hi ? activeItem.datesHi : activeItem.datesEn}</p>
-                <p className="lightbox-desc">{hi ? activeItem.introHi : activeItem.introEn}</p>
+                <h3 id="lightbox-title">{t(activeItem.nameEn, activeItem.nameHi)}</h3>
+                <p className="gallery-dates">{t(activeItem.datesEn, activeItem.datesHi)}</p>
+                <p className="lightbox-desc">{t(activeItem.introEn, activeItem.introHi)}</p>
                 <div className="lightbox-meta-foot">
                   <a href={activeItem.sourceUrl} target="_blank" rel="noopener noreferrer" className="gallery-source">
-                    <span>{t('Official Source:', 'आधिकारिक स्रोत:')} {hi ? activeItem.sourceLabelHi : activeItem.sourceLabelEn}</span>
+                    <span>{t('Official Source:', 'आधिकारिक स्रोत:')} {t(activeItem.sourceLabelEn, activeItem.sourceLabelHi)}</span>
                     <ExternalLink size={14} strokeWidth={1.8} aria-hidden="true" />
                   </a>
                   <small className="gallery-art-note">
@@ -482,15 +474,19 @@ export default function GalleryClient() {
           <div className="policybar">
             <h3 id="policy-title">{t('Privacy policy', 'गोपनीयता नीति')}</h3>
             <button type="button" onClick={() => switchLanguage(false)}>
-              {hi ? 'English' : 'हिंदी'}
+              <Bi en="हिंदी" hi="English" />
             </button>
             <button type="button" aria-label={closeLabel} onClick={() => policyRef.current?.close()}>
               <X />
             </button>
           </div>
           <div className="policybody">
-            {policy[hi ? 'hi' : 'en'].map((text, i) =>
-              text.startsWith('## ') ? <h4 key={i}>{text.slice(3)}</h4> : <p key={i}>{text.replace(/^- /, '')}</p>
+            {policy.en.map((text, i) =>
+              text.startsWith('## ') ? (
+                <h4 key={i}>{t(text.slice(3), (policy.hi[i] || text).replace(/^## /, ''))}</h4>
+              ) : (
+                <p key={i}>{t(text.replace(/^- /, ''), (policy.hi[i] || text).replace(/^- /, ''))}</p>
+              )
             )}
           </div>
         </div>

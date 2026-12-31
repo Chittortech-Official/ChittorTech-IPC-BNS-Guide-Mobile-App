@@ -1,45 +1,35 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import Link from 'next/link'
 import {
   ArrowDownToLine,
   ArrowLeft,
-  ArrowLeftRight,
   ExternalLink,
-  Frame,
   Globe2,
-  HelpCircle,
-  Home,
-  Landmark,
-  Layers,
   Menu,
   Plus,
-  Scale,
-  Search,
-  ShieldCheck,
   X,
 } from 'lucide-react'
 import policy from '../policy.json'
 import { SiteFooter } from '../demos'
+import { Bi, bi, useLanguage } from '../lang-context'
+import { MobileNavIcon } from '../mobile-nav-config'
 import { FAQ_ITEMS, PLAY_URL } from '../seo-data'
 
 export default function FaqClient() {
-  const [hi, setHi] = useState(false)
+  const { hi, toggleLanguage } = useLanguage()
   const [menu, setMenu] = useState(false)
   const policyRef = useRef(null)
   const burgerRef = useRef(null)
   const drawerCloseRef = useRef(null)
 
-  const t = (en, hindi) => (hi ? hindi : en)
-  const closeLabel = t('Close', 'बंद करें')
+  const t = bi
+  const ts = (en, hindi) => (hi ? hindi : en)
+  const closeLabel = ts('Close', 'बंद करें')
 
-  useEffect(() => {
-    try {
-      setHi(localStorage.getItem('nyaya-v2-lang') === 'hi')
-    } catch {}
-  }, [])
-
-  useEffect(() => {
+  useLayoutEffect(() => {
+    document.documentElement.dataset.lang = hi ? 'hi' : 'en'
     document.documentElement.lang = hi ? 'hi' : 'en'
     document.title = hi
       ? 'अक्सर पूछे गए सवाल | न्याय सेतु — चित्तौड़टेक'
@@ -66,12 +56,8 @@ export default function FaqClient() {
   }, [menu])
 
   const switchLanguage = (keepMenu = false) => {
-    const next = !hi
-    setHi(next)
+    toggleLanguage()
     if (!keepMenu) setMenu(false)
-    try {
-      localStorage.setItem('nyaya-v2-lang', next ? 'hi' : 'en')
-    } catch {}
   }
 
   const openPolicy = () => {
@@ -87,17 +73,17 @@ export default function FaqClient() {
   ]
 
   const mobileNav = [
-    ['/#home', t('Home', 'होम'), Home],
-    ['/#laws', t('Six Laws', 'छह कानून'), Scale],
-    ['/#incident', t('Try Search', 'खोजें'), Search],
-    ['/#compare', t('Compare Laws', 'कानून मिलान'), ArrowLeftRight],
-    ['/#features', t('Features', 'सुविधाएँ'), Layers],
-    ['/#privacy', t('Privacy', 'गोपनीयता'), ShieldCheck],
-    ['/#sources', t('Official Legal Sources', 'आधिकारिक कानूनी स्रोत'), Landmark],
+    ['home', '/#home', t('Home', 'होम')],
+    ['laws', '/#laws', t('Six Laws', 'छह कानून')],
+    ['incident', '/#incident', t('Try Search', 'खोजें')],
+    ['compare', '/#compare', t('Compare Laws', 'कानून मिलान')],
+    ['features', '/#features', t('Features', 'सुविधाएँ')],
+    ['privacy', '/#privacy', t('Privacy', 'गोपनीयता')],
+    ['sources', '/#sources', t('Official Legal Sources', 'आधिकारिक कानूनी स्रोत')],
   ]
 
   const brand = (
-    <a className="brand" href="/" aria-label={t('ChittorTech — Nyaya Setu Home', 'चित्तौड़टेक — न्याय सेतु मुख्य पृष्ठ')}>
+    <Link className="brand" href="/" aria-label={ts('ChittorTech — Nyaya Setu Home', 'चित्तौड़टेक — न्याय सेतु मुख्य पृष्ठ')}>
       <span className="logo">
         <img src="/ct-tab-192.png" alt="" width="52" height="52" />
       </span>
@@ -105,13 +91,12 @@ export default function FaqClient() {
         {t('ChittorTech', 'चित्तौड़टेक')}
         <small>{t('Nyaya Setu', 'न्याय सेतु')}</small>
       </span>
-    </a>
+    </Link>
   )
 
   return (
     <div
       id="faq-top"
-      lang={hi ? 'hi' : 'en'}
       onKeyDown={(e) => {
         if (e.key === 'Escape' && menu) {
           setMenu(false)
@@ -126,23 +111,24 @@ export default function FaqClient() {
       <header>
         <div className="wrap bar">
           {brand}
-          <nav aria-label={t('Main navigation', 'मुख्य मेन्यू')} id="navigation">
+          <nav aria-label={ts('Main navigation', 'मुख्य मेन्यू')} id="navigation">
             {navItems.map(([href, label]) => (
-              <a key={href} href={href}>
+              <Link key={href} href={href}>
                 {label}
-              </a>
+              </Link>
             ))}
-            <a href="/faq/" aria-current="page">
+            <Link href="/faq" aria-current="page">
               {t('FAQs', 'सवाल-जवाब')}
-            </a>
-            <a href="/gallery">{t('Gallery', 'चित्र दीर्घा')}</a>
+            </Link>
+            <Link href="/gallery">{t('Gallery', 'चित्र दीर्घा')}</Link>
+            <Link href="/acknowledgements">{t('Gratitude', 'आभार')}</Link>
           </nav>
           <div className="actions">
-            <button type="button" className="language" onClick={() => switchLanguage(false)} lang={hi ? 'en' : 'hi'}>
+            <button type="button" className="language" onClick={() => switchLanguage(false)}>
               <Globe2 size={18} />
-              {hi ? 'English' : 'हिंदी'}
+              <Bi en="हिंदी" hi="English" />
             </button>
-            <a className="download" href={PLAY_URL} aria-label={t('Download app', 'ऐप डाउनलोड करें')}>
+            <a className="download" href={PLAY_URL} aria-label={ts('Download app', 'ऐप डाउनलोड करें')}>
               <ArrowDownToLine size={17} />
               <span>{t('Download app', 'ऐप डाउनलोड करें')}</span>
             </a>
@@ -152,7 +138,7 @@ export default function FaqClient() {
               className="hamburger"
               aria-expanded={menu}
               aria-controls="mobile-navigation"
-              aria-label={menu ? closeLabel : t('Menu', 'मेन्यू')}
+              aria-label={menu ? closeLabel : ts('Menu', 'मेन्यू')}
               onClick={() => setMenu(!menu)}
             >
               {menu ? <X /> : <Menu />}
@@ -175,7 +161,7 @@ export default function FaqClient() {
       <aside
         id="mobile-navigation"
         className={`mobile-drawer${menu ? ' open' : ''}`}
-        aria-label={t('Mobile navigation', 'मोबाइल मेन्यू')}
+        aria-label={ts('Mobile navigation', 'मोबाइल मेन्यू')}
         hidden={!menu}
       >
         <div className="mobile-drawer-head">
@@ -193,27 +179,31 @@ export default function FaqClient() {
             <X size={22} />
           </button>
         </div>
-        <nav className="mobile-drawer-links" aria-label={t('Site sections', 'वेबसाइट अनुभाग')}>
-          {mobileNav.map(([href, label, Icon]) => (
-            <a key={href} href={href} onClick={() => setMenu(false)}>
-              <Icon size={18} strokeWidth={1.7} aria-hidden="true" />
+        <nav className="mobile-drawer-links" aria-label={ts('Site sections', 'वेबसाइट अनुभाग')}>
+          {mobileNav.map(([iconId, href, label]) => (
+            <Link key={href} href={href} onClick={() => setMenu(false)}>
+              <MobileNavIcon id={iconId} />
               <span>{label}</span>
-            </a>
+            </Link>
           ))}
-          <a href="/faq/" aria-current="page" onClick={() => setMenu(false)}>
-            <HelpCircle size={18} strokeWidth={1.7} aria-hidden="true" />
+          <Link href="/faq" aria-current="page" onClick={() => setMenu(false)}>
+            <MobileNavIcon id="faq" />
             <span>{t('FAQs', 'सवाल-जवाब')}</span>
-          </a>
-          <a href="/gallery" onClick={() => setMenu(false)}>
-            <Frame size={18} strokeWidth={1.7} aria-hidden="true" />
+          </Link>
+          <Link href="/gallery" onClick={() => setMenu(false)}>
+            <MobileNavIcon id="gallery" />
             <span>{t('Gallery', 'चित्र दीर्घा')}</span>
-          </a>
+          </Link>
+          <Link href="/acknowledgements" onClick={() => setMenu(false)}>
+            <MobileNavIcon id="gratitude" />
+            <span>{t('Gratitude', 'आभार')}</span>
+          </Link>
         </nav>
         <div className="mobile-drawer-foot">
           <div className="mobile-drawer-actions">
-            <button type="button" className="language mobile-lang" onClick={() => switchLanguage(true)} lang={hi ? 'en' : 'hi'}>
+            <button type="button" className="language mobile-lang" onClick={() => switchLanguage(true)}>
               <Globe2 size={18} />
-              {hi ? 'English' : 'हिंदी'}
+              <Bi en="हिंदी" hi="English" />
             </button>
             <a className="download mobile-dl" href={PLAY_URL} onClick={() => setMenu(false)}>
               <ArrowDownToLine size={17} />
@@ -229,10 +219,10 @@ export default function FaqClient() {
           <div className="wrap">
             <div className="gallery-hero-grid">
               <div>
-                <a className="gallery-back" href="/">
+                <Link className="gallery-back" href="/">
                   <ArrowLeft size={15} strokeWidth={2} aria-hidden="true" />
                   <span>{t('Back to Home', 'मुख्य पृष्ठ पर वापस जाएँ')}</span>
-                </a>
+                </Link>
                 <p className="eyebrow">{t('COMMON QUESTIONS · HELP & LEGAL OVERVIEW', 'सामान्य प्रश्न · सहायता व विधिक जानकारी')}</p>
                 <h1>{t('Frequently Asked Questions', 'अक्सर पूछे जाने वाले सवाल')}</h1>
               </div>
@@ -257,16 +247,16 @@ export default function FaqClient() {
           </div>
         </section>
 
-        <section className="faq-collection" aria-label={t('Questions and answers', 'प्रश्न और उत्तर')}>
+        <section className="faq-collection" aria-label={ts('Questions and answers', 'प्रश्न और उत्तर')}>
           <div className="wrap faq-shell">
             <div className="faq-list">
               {FAQ_ITEMS.map((item, i) => (
                 <details key={i}>
                   <summary>
-                    <span>{hi ? item.qHi : item.qEn}</span>
+                    <span>{t(item.qEn, item.qHi)}</span>
                     <Plus size={20} aria-hidden="true" />
                   </summary>
-                  <p>{hi ? item.aHi : item.aEn}</p>
+                  <p>{t(item.aEn, item.aHi)}</p>
                 </details>
               ))}
             </div>
@@ -282,14 +272,14 @@ export default function FaqClient() {
               <a href="https://sansad.in/" target="_blank" rel="noopener noreferrer">
                 sansad.in <ExternalLink size={13} aria-hidden="true" />
               </a>
-              <a href="/#compare">{t('Compare Old & New Laws', 'पुराने व नए कानून मिलाएँ')}</a>
-              <a href="/gallery">{t('Constitutional Heritage Gallery', 'संवैधानिक विरासत दीर्घा')}</a>
+              <Link href="/#compare">{t('Compare Old & New Laws', 'पुराने व नए कानून मिलाएँ')}</Link>
+              <Link href="/gallery">{t('Constitutional Heritage Gallery', 'संवैधानिक विरासत दीर्घा')}</Link>
             </div>
           </div>
         </section>
       </main>
 
-      <SiteFooter t={t} openPolicy={openPolicy} topHref="#faq-top" brandHref="https://chittortech.in/" />
+      <SiteFooter t={t} hi={hi} openPolicy={openPolicy} topHref="#faq-top" brandHref="https://chittortech.in/" />
 
       <dialog
         ref={policyRef}
@@ -303,15 +293,19 @@ export default function FaqClient() {
           <div className="policybar">
             <h3 id="policy-title">{t('Privacy policy', 'गोपनीयता नीति')}</h3>
             <button type="button" onClick={() => switchLanguage(false)}>
-              {hi ? 'English' : 'हिंदी'}
+              <Bi en="हिंदी" hi="English" />
             </button>
             <button type="button" aria-label={closeLabel} onClick={() => policyRef.current?.close()}>
               <X />
             </button>
           </div>
           <div className="policybody">
-            {policy[hi ? 'hi' : 'en'].map((text, i) =>
-              text.startsWith('## ') ? <h4 key={i}>{text.slice(3)}</h4> : <p key={i}>{text.replace(/^- /, '')}</p>
+            {policy.en.map((text, i) =>
+              text.startsWith('## ') ? (
+                <h4 key={i}>{t(text.slice(3), (policy.hi[i] || text).replace(/^## /, ''))}</h4>
+              ) : (
+                <p key={i}>{t(text.replace(/^- /, ''), (policy.hi[i] || text).replace(/^- /, ''))}</p>
+              )
             )}
           </div>
         </div>

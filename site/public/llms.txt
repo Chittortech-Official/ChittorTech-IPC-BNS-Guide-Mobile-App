@@ -5,6 +5,7 @@
 - Canonical Website: https://nyayasetu.chittortech.in/
 - Frequently Asked Questions (FAQs): https://nyayasetu.chittortech.in/faq/
 - Heritage Artwork Gallery: https://nyayasetu.chittortech.in/gallery
+- Acknowledgements (Chittorgarh Police): https://nyayasetu.chittortech.in/acknowledgements/
 - Sitemap: https://nyayasetu.chittortech.in/sitemap.xml
 - Publisher & Developer: ChittorTech (https://chittortech.in/), Chittorgarh, Rajasthan, India
 - Contact: contact@chittortech.in

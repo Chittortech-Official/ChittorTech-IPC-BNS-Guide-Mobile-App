@@ -105,6 +105,7 @@ export function SectionComparison({ t, hi, onLayoutChange }) {
   }, [])
 
   const pair = PAIRS[pairIdx]
+  const ts = (en, hindi) => (hi ? hindi : en)
   const cleanQuery = query.replace(/^(sec(tion)?|धारा)\s*/i, '').trim().toLowerCase()
 
   const matches = useMemo(() => {
@@ -144,7 +145,7 @@ export function SectionComparison({ t, hi, onLayoutChange }) {
             </h2>
           </div>
 
-          <div className="compare-tabs" role="tablist" aria-label={t('Select law comparison pair', 'कानून मिलान चुनें')}>
+          <div className="compare-tabs" role="tablist" aria-label={ts('Select law comparison pair', 'कानून मिलान चुनें')}>
             {PAIRS.map((p) => (
               <button
                 key={p.id}
@@ -172,6 +173,7 @@ export function SectionComparison({ t, hi, onLayoutChange }) {
               <Search size={18} aria-hidden="true" />
               <input
                 type="search"
+                className="bi-en"
                 value={query}
                 maxLength={80}
                 onFocus={loadDataset}
@@ -180,17 +182,29 @@ export function SectionComparison({ t, hi, onLayoutChange }) {
                   setPage(0)
                   loadDataset()
                 }}
-                aria-label={t('Search by section number or legal keyword', 'धारा संख्या या कानूनी शब्द से खोजें')}
-                placeholder={t(
-                  `Search ${pair.oldShort} / ${pair.newShort} section or keyword (e.g. ${pair.samples[0]}, theft)`,
-                  `${pair.oldShort} / ${pair.newShort} धारा संख्या या शब्द लिखें (जैसे ${pair.samples[0]}, चोरी)`
-                )}
+                aria-label={ts('Search by section number or legal keyword', 'धारा संख्या या कानूनी शब्द से खोजें')}
+                placeholder={`Search ${pair.oldShort} / ${pair.newShort} section or keyword (e.g. ${pair.samples[0]}, theft)`}
+              />
+              <input
+                type="search"
+                className="bi-hi"
+                lang="hi"
+                value={query}
+                maxLength={80}
+                onFocus={loadDataset}
+                onChange={(e) => {
+                  setQuery(e.target.value)
+                  setPage(0)
+                  loadDataset()
+                }}
+                aria-label={ts('Search by section number or legal keyword', 'धारा संख्या या कानूनी शब्द से खोजें')}
+                placeholder={`${pair.oldShort} / ${pair.newShort} धारा संख्या या शब्द लिखें (जैसे ${pair.samples[0]}, चोरी)`}
               />
               {query && (
                 <button
                   type="button"
                   className="compare-clear"
-                  aria-label={t('Clear search', 'खोज साफ़ करें')}
+                  aria-label={ts('Clear search', 'खोज साफ़ करें')}
                   onClick={() => {
                     setQuery('')
                     setPage(0)
@@ -260,18 +274,17 @@ export function SectionComparison({ t, hi, onLayoutChange }) {
             {visibleMatches.map((r, idx) => {
               const [, sNum, sEn, sHi, tNum, tEn, tHi, mType, expEn, expHi] = r
               const badge = TYPE_LABELS[mType] || [mType, mType]
-              const exp = hi ? expHi || expEn : expEn
               return (
                 <article className="compare-card" key={`${sNum}-${tNum}-${mType}-${idx}`}>
                   <div className="compare-grid">
                     <div className={`compare-side${!sNum ? ' is-missing' : ''}`}>
                       <small>
-                        {pair.oldShort} · {pair.oldYear} · {hi ? pair.oldNameHi : pair.oldNameEn}
+                        {pair.oldShort} · {pair.oldYear} · {t(pair.oldNameEn, pair.oldNameHi)}
                       </small>
                       {sNum ? (
                         <>
                           <strong>{t(`Section ${sNum}`, `धारा ${sNum}`)}</strong>
-                          <p>{hi ? sHi || sEn : sEn}</p>
+                          <p>{t(sEn, sHi || sEn)}</p>
                         </>
                       ) : (
                         <>
@@ -288,12 +301,12 @@ export function SectionComparison({ t, hi, onLayoutChange }) {
 
                     <div className={`compare-side${!tNum ? ' is-missing' : ''}`}>
                       <small>
-                        {pair.newShort} · {pair.newYear} · {hi ? pair.newNameHi : pair.newNameEn}
+                        {pair.newShort} · {pair.newYear} · {t(pair.newNameEn, pair.newNameHi)}
                       </small>
                       {tNum ? (
                         <>
                           <strong>{t(`Section ${tNum}`, `धारा ${tNum}`)}</strong>
-                          <p>{hi ? tHi || tEn : tEn}</p>
+                          <p>{t(tEn, tHi || tEn)}</p>
                         </>
                       ) : (
                         <>
@@ -303,7 +316,7 @@ export function SectionComparison({ t, hi, onLayoutChange }) {
                       )}
                     </div>
                   </div>
-                  {exp && <p className="compare-note">{exp}</p>}
+                  {(expEn || expHi) && <p className="compare-note">{t(expEn || expHi, expHi || expEn)}</p>}
                 </article>
               )
             })}
@@ -311,12 +324,12 @@ export function SectionComparison({ t, hi, onLayoutChange }) {
         )}
 
         {matches.length > perPage && (
-          <nav className="compare-pagination" aria-label={t('Comparison results pagination', 'तुलना परिणाम पृष्ठ')}>
+          <nav className="compare-pagination" aria-label={ts('Comparison results pagination', 'तुलना परिणाम पृष्ठ')}>
             <button
               type="button"
               className="compare-page-btn"
               disabled={safePage === 0}
-              aria-label={t('Previous result', 'पिछला मिलान')}
+              aria-label={ts('Previous result', 'पिछला मिलान')}
               onClick={() => setPage((p) => Math.max(0, p - 1))}
             >
               <ChevronLeft size={17} strokeWidth={1.8} aria-hidden="true" />
@@ -334,7 +347,7 @@ export function SectionComparison({ t, hi, onLayoutChange }) {
               type="button"
               className="compare-page-btn"
               disabled={safePage >= totalPages - 1}
-              aria-label={t('Next result', 'अगला मिलान')}
+              aria-label={ts('Next result', 'अगला मिलान')}
               onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
             >
               <span className="compare-page-label">{t('Next', 'अगला')}</span>
@@ -353,7 +366,7 @@ export function SectionComparison({ t, hi, onLayoutChange }) {
           <div className="compare-art">
             <img
               src="/03_historic_parliament_sansad_bhavan.webp"
-              alt={t(
+              alt={ts(
                 'Architectural illustration of Historic Parliament House (Samvidhan Sadan) by ChittorTech AI & Creative Team',
                 'चित्तौड़टेक AI एवं रचनात्मक टीम द्वारा ऐतिहासिक संसद भवन (संविधान सदन) का वास्तुकला चित्रण'
               )}
