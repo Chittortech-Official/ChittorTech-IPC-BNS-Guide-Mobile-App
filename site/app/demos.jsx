@@ -1,6 +1,6 @@
 'use client'
 import {useState,useRef,useEffect} from 'react'
-import {ArrowLeftRight,Search,WifiOff,UserRoundCheck,Copy,Mail,Flag,ExternalLink,Check} from 'lucide-react'
+import {ArrowLeftRight,ArrowUp,Search,WifiOff,UserRoundCheck,Copy,Mail,Flag,ExternalLink,Check} from 'lucide-react'
 import gsap from 'gsap'
 import {useGSAP} from '@gsap/react'
 import {ScrollTrigger} from 'gsap/ScrollTrigger'
@@ -110,13 +110,62 @@ export function Trust({t,open}){
 }
 const url='https://nyayasetu.chittortech.in/'
 const play='https://play.google.com/store/apps/details?id=com.chittortech.police_legal_assistant'
+function IndiaFlag(){
+ return <svg className="india-flag" width="36" height="24" viewBox="0 0 27 18" aria-hidden="true">
+  <rect width="27" height="6" y="0" fill="#FF9933"/>
+  <rect width="27" height="6" y="6" fill="#FFFFFF"/>
+  <rect width="27" height="6" y="12" fill="#138808"/>
+  <circle cx="13.5" cy="9" r="2.1" fill="none" stroke="#000080" strokeWidth="0.45"/>
+  <circle cx="13.5" cy="9" r="0.35" fill="#000080"/>
+  {Array.from({length:12},(_,i)=>{
+   const deg=i*15
+   return <line key={i} x1="13.5" y1="6.95" x2="13.5" y2="11.05" stroke="#000080" strokeWidth="0.24" transform={`rotate(${deg} 13.5 9)`}/>
+  })}
+  <rect x="0.2" y="0.2" width="26.6" height="17.6" rx="1.2" fill="none" stroke="#102840" strokeOpacity="0.22" strokeWidth="0.4"/>
+ </svg>
+}
+
 export function Outreach({t}){
+ return <div className="footer-identity">
+  <IndiaFlag/>
+  <strong className="footer-made-title">{t('Made in Chittorgarh. Built for India.','चित्तौड़गढ़ में निर्मित। भारत के लिए समर्पित।')}</strong>
+  <p className="footer-tagline">{t('Indian Innovation · Legal Awareness · Digital Empowerment','भारतीय नवाचार · विधिक जागरूकता · डिजिटल सशक्तिकरण')}</p>
+ </div>
+}
+
+export function SiteFooter({t,openPolicy,topHref='#home',brandHref='https://chittortech.in/'}){
+ const [year,setYear]=useState(2026)
  const [status,setStatus]=useState(0)
  const [share,setShare]=useState(play)
- useEffect(()=>{if(location.hostname===new URL(url).hostname)setShare(url)},[])
- return <div className="outreach"><strong>{t('Made in Chittorgarh. Built for India.','चित्तौड़गढ़ में निर्मित। भारत को समर्पित।')}</strong>
- <div>
- <button type="button" onClick={async()=>{try{await navigator.clipboard.writeText(share);setStatus(1)}catch{setStatus(2)}}}>{status===1?<Check/>:<Copy/>}{status===1?t('Copied','कॉपी हो गया'):t('Copy link','लिंक कॉपी करें')}</button>
- <a href="mailto:contact@chittortech.in"><Mail/>{t('Contact','संपर्क')}</a><a href={'mailto:contact@chittortech.in?subject='+encodeURIComponent(t('Nyaya Setu correction','न्याय सेतु में सुधार'))+'&body='+encodeURIComponent(t('Act and section number: \nSuggested correction: \nSource: ','कानून और धारा संख्या: \nसुझाया गया सुधार: \nस्रोत: '))}><Flag/>{t('Report an error','त्रुटि बताएँ')}</a></div>
- {status===2&&<input aria-label={t('Link','लिंक')} value={share} readOnly onFocus={e=>e.target.select()}/>}</div>
+ useEffect(()=>{
+  setYear(new Date().getFullYear())
+  if(location.hostname===new URL(url).hostname)setShare(url)
+ },[])
+ return <footer className="site-footer"><div className="wrap">
+ <Outreach t={t}/>
+ <div className="bottom footer-main">
+  <a className="brand" href={brandHref} aria-label={t('ChittorTech — Nyaya Setu','चित्तौड़टेक — न्याय सेतु')}>
+   <span className="logo"><img src="/ct-tab-192.png" alt="" width="52" height="52"/></span>
+   <span>{t('ChittorTech','चित्तौड़टेक')}<small>{t('Nyaya Setu','न्याय सेतु')}</small></span>
+  </a>
+  <div className="footer-columns">
+   <nav className="footer-links" aria-label={t('Footer links','फ़ुटर लिंक')}>
+    <a href="https://chittortech.in/" target="_blank" rel="noopener noreferrer">{t('chittortech.in','chittortech.in')}</a>
+    <button type="button" className="privacy" onClick={openPolicy}>{t('Privacy policy','गोपनीयता नीति')}</button>
+    <a href={play} target="_blank" rel="noopener noreferrer">{t('Google Play','गूगल प्ले')}</a>
+   </nav>
+   <div className="outreach-actions">
+    <button type="button" onClick={async()=>{try{await navigator.clipboard.writeText(share);setStatus(1)}catch{setStatus(2)}}}>{status===1?<Check size={15}/>:<Copy size={15}/>}{status===1?t('Copied','कॉपी हो गया'):t('Copy link','लिंक कॉपी करें')}</button>
+    <a href="mailto:contact@chittortech.in"><Mail size={15}/>{t('Contact','संपर्क')}</a>
+    <a href={'mailto:contact@chittortech.in?subject='+encodeURIComponent(t('Nyaya Setu correction','न्याय सेतु में सुधार'))+'&body='+encodeURIComponent(t('Act and section number: \nSuggested correction: \nSource: ','कानून और धारा संख्या: \nसुझाया गया सुधार: \nस्रोत: '))}><Flag size={15}/>{t('Report an error','त्रुटि बताएँ')}</a>
+    <a className="top" href={topHref} aria-label={t('Back to top','ऊपर जाएँ')}><ArrowUp size={15}/><span>{t('Back to top','ऊपर जाएँ')}</span></a>
+   </div>
+   {status===2&&<input className="footer-copy-input" aria-label={t('Link','लिंक')} value={share} readOnly onFocus={e=>e.target.select()}/>}
+  </div>
+ </div>
+ <div className="footer-legal">
+  <p>{t('Independent educational resource by ChittorTech. No government affiliation or endorsement. For general information only. Consult a qualified lawyer for legal advice.','चित्तौड़टेक का स्वतंत्र शैक्षिक संसाधन। कोई सरकारी संबद्धता या समर्थन नहीं है। केवल सामान्य जानकारी के लिए। कानूनी सलाह के लिए योग्य वकील से संपर्क करें।')}</p>
+  <small className="footer-copy">© {year} {t('ChittorTech. All rights reserved.','चित्तौड़टेक। सर्वाधिकार सुरक्षित।')}</small>
+ </div>
+ </div></footer>
 }

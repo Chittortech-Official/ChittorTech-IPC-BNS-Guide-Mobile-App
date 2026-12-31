@@ -1,29 +1,37 @@
 # Nyaya Setu by ChittorTech
 
-> Independent, free, ad-free, offline-first Android legal reference application covering six Indian criminal and evidence statutes in English and Hindi.
+> Independent, free, ad-free, offline-first Android legal reference application and bilingual educational platform covering six Indian criminal and evidence statutes in English and Hindi, plus an illustrated Indian legal and constitutional heritage archive.
 
 - Canonical Website: https://nyayasetu.chittortech.in/
-- Publisher: ChittorTech (https://chittortech.in/)
+- Frequently Asked Questions (FAQs): https://nyayasetu.chittortech.in/faq/
+- Heritage Artwork Gallery: https://nyayasetu.chittortech.in/gallery
+- Sitemap: https://nyayasetu.chittortech.in/sitemap.xml
+- Publisher & Developer: ChittorTech (https://chittortech.in/), Chittorgarh, Rajasthan, India
+- Contact: contact@chittortech.in
 - Google Play Store: https://play.google.com/store/apps/details?id=com.chittortech.police_legal_assistant
 - Android Package ID: com.chittortech.police_legal_assistant
-- Contact: contact@chittortech.in
-- Platform Availability: Android (iOS coming soon)
-- Pricing: Free to download and use, with zero advertisements
+- Last Verified Update: 2026-12-31
 
-## Covered Indian Statutes (2,364 Sections, 1,294 Mapping Records)
-- Offences & Penalties: Indian Penal Code, 1860 (IPC) <-> Bharatiya Nyaya Sanhita, 2023 (BNS)
-- Criminal Procedure: Code of Criminal Procedure, 1973 (CrPC) <-> Bharatiya Nagarik Suraksha Sanhita, 2023 (BNSS)
-- Evidence: Indian Evidence Act, 1872 (IEA) <-> Bharatiya Sakshya Adhiniyam, 2023 (BSA)
+## Covered Indian Statutes (2,364 Statutory Sections, 1,294 Correspondence Mappings)
+- Substantive Criminal Law: Indian Penal Code, 1860 (IPC) <-> Bharatiya Nyaya Sanhita, 2023 (BNS, Act 45 of 2023)
+- Criminal Procedure: Code of Criminal Procedure, 1973 (CrPC) <-> Bharatiya Nagarik Suraksha Sanhita, 2023 (BNSS, Act 46 of 2023)
+- Law of Evidence: Indian Evidence Act, 1872 (IEA) <-> Bharatiya Sakshya Adhiniyam, 2023 (BSA, Act 47 of 2023)
+- Commencement Date: 1 July 2024 (MHA Gazette Notification S.O. 850(E), 23 Feb 2024, subject to statutory exceptions including Section 106(2) of BNS at commencement)
 
-## Key Capabilities
-- Offline access: Entire bundled legal library works on-device without internet access.
-- Bilingual support: Search and read statutory provisions in English and Hindi.
-- Section mapping: Look up corresponding provisions across legacy (IPC, CrPC, IEA) and new (BNS, BNSS, BSA) codes.
-- Incident search: Find potentially relevant legal sections starting from plain-language incident descriptions.
-- Privacy-first: No user account required, no analytics trackers, no ads.
+## Core Questions & Educational Summaries (AEO)
+- IPC vs BNS: BNS reorganises the 511-section IPC structure into 358 updated provisions, adding offences such as organised crime, snatching, and community service penalties. Section-to-section mapping includes one-to-one, one-to-many, many-to-one, partial, and omitted provisions.
+- Bilingual Lookup: Users can search 1,294 verified IPC-BNS, CrPC-BNSS, and IEA-BSA section correspondences online and read full English and Hindi texts offline in the Android app.
+- Constitutional Heritage Gallery (/gallery): Features 8 AI-assisted architectural and historical illustrations created by ChittorTech's AI & Creative Team (Supreme Court of India — two views, Constitution of India Handwritten Manuscript, Samvidhan Sadan, New Parliament Building, Bombay High Court, Allahabad High Court, and Rajasthan High Court Jodhpur) paired with historical dates and primary source citations.
 
-## Legal Notice & Authoritative Sources
-- ChittorTech is an independent developer and has no government, ministry, or police affiliation or endorsement.
-- Statutory texts compiled from public Government of India sources including India Code (https://www.indiacode.nic.in/), the Gazette of India, Ministry of Home Affairs, and the Legislative Department.
-- Informational reference only, not a substitute for qualified legal advice. Always verify operative provisions against official publications.
+## Independence & Attribution Declaration
+Nyaya Setu is an independent educational initiative by ChittorTech. It is not affiliated with, authorized by, or endorsed by the Government of India, Parliament of India, Supreme Court of India, or any judicial institution.
 
+## Authoritative Primary Sources Cited
+- India Code (Central Acts): https://www.indiacode.nic.in/
+- Gazette of India: https://egazette.gov.in/
+- Ministry of Home Affairs: https://www.mha.gov.in/
+- Supreme Court of India: https://www.sci.gov.in/
+- Parliament of India (Digital Sansad): https://sansad.in/
+- Bombay High Court: https://bombayhighcourt.gov.in/
+- Allahabad High Court: https://www.allahabadhighcourt.in/
+- Rajasthan High Court: https://hcraj.nic.in/

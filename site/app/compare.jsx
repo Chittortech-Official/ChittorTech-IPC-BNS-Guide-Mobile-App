@@ -350,10 +350,13 @@ export function SectionComparison({ t, hi, onLayoutChange }) {
               )}
             </small>
           </div>
-          <div className="compare-art" aria-hidden="true">
+          <div className="compare-art">
             <img
               src="/03_historic_parliament_sansad_bhavan.webp"
-              alt=""
+              alt={t(
+                'Architectural illustration of Historic Parliament House (Samvidhan Sadan) by ChittorTech AI & Creative Team',
+                'चित्तौड़टेक AI एवं रचनात्मक टीम द्वारा ऐतिहासिक संसद भवन (संविधान सदन) का वास्तुकला चित्रण'
+              )}
               loading="lazy"
               decoding="async"
               width={1344}

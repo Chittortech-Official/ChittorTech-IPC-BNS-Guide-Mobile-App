@@ -1,7 +1,71 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://nyayasetu.chittortech.in/</loc>
     <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://nyayasetu.chittortech.in/court.webp</image:loc>
+      <image:title>Supreme Court of India Illustration — Nyaya Setu</image:title>
+      <image:caption>Hand-etched watercolor artistic illustration of the Supreme Court of India created by ChittorTech AI and Creative Team.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://nyayasetu.chittortech.in/03_historic_parliament_sansad_bhavan.webp</image:loc>
+      <image:title>Historic Parliament of India (Samvidhan Sadan) Illustration</image:title>
+      <image:caption>Artistic illustration of Samvidhan Sadan for IPC to BNS and CrPC to BNSS criminal law comparison.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://nyayasetu.chittortech.in/01_rajasthan_high_court_jodhpur.webp</image:loc>
+      <image:title>Rajasthan High Court Jodhpur Illustration</image:title>
+      <image:caption>Artistic illustration of the Rajasthan High Court in Jodhpur accompanying the chronology of Indian criminal laws.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nyayasetu.chittortech.in/faq/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://nyayasetu.chittortech.in/gallery</loc>
+    <lastmod>2026-12-31</lastmod>
+    <image:image>
+      <image:loc>https://nyayasetu.chittortech.in/heritage/01_supreme_court_original_gallery.webp</image:loc>
+      <image:title>Supreme Court of India — Original Illustration</image:title>
+      <image:caption>Supreme Court of India, Tilak Marg, New Delhi — AI-assisted architectural illustration by ChittorTech.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://nyayasetu.chittortech.in/heritage/02_supreme_court_majestic_perspective.webp</image:loc>
+      <image:title>Supreme Court of India — Forecourt Perspective</image:title>
+      <image:caption>Forecourt colonnade perspective of the Supreme Court of India, New Delhi.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://nyayasetu.chittortech.in/heritage/06_constitution_of_india_manuscript.webp</image:loc>
+      <image:title>Constitution of India — Original Handwritten Manuscript</image:title>
+      <image:caption>Artistic interpretation of the illuminated handwritten Constitution of India manuscript at Parliament Library, New Delhi.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://nyayasetu.chittortech.in/heritage/03_samvidhan_sadan_gallery.webp</image:loc>
+      <image:title>Historic Parliament of India — Samvidhan Sadan</image:title>
+      <image:caption>Samvidhan Sadan circular colonnade, New Delhi — historic seat of the Constituent Assembly and Parliament.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://nyayasetu.chittortech.in/heritage/05_new_parliament_of_india.webp</image:loc>
+      <image:title>New Parliament of India (Sansad Bhavan)</image:title>
+      <image:caption>New Parliament Building, New Delhi — inaugurated 28 May 2023.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://nyayasetu.chittortech.in/heritage/07_bombay_high_court_mumbai.webp</image:loc>
+      <image:title>Bombay High Court, Mumbai</image:title>
+      <image:caption>Gothic Revival architectural heritage building of the Bombay High Court, Mumbai, Maharashtra.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://nyayasetu.chittortech.in/heritage/08_allahabad_high_court_prayagraj.webp</image:loc>
+      <image:title>Allahabad High Court, Prayagraj</image:title>
+      <image:caption>Classical sandstone colonnade of the High Court of Judicature at Allahabad, Prayagraj, Uttar Pradesh.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://nyayasetu.chittortech.in/heritage/04_rajasthan_high_court_gallery.webp</image:loc>
+      <image:title>Rajasthan High Court, Jodhpur</image:title>
+      <image:caption>Jhalamand sandstone architectural complex of the Rajasthan High Court, Jodhpur.</image:caption>
+    </image:image>
   </url>
 </urlset>

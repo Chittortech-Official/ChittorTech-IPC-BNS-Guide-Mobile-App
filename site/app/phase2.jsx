@@ -104,10 +104,13 @@ export function LegalTimeline({ t, hi }) {
               {t('From legacy to', 'पुरानी व्यवस्था से')} <em>{t('a new era.', 'नए युग की ओर।')}</em>
             </h2>
           </div>
-          <div className="timeline-art" aria-hidden="true">
+          <div className="timeline-art">
             <img
               src="/01_rajasthan_high_court_jodhpur.webp"
-              alt=""
+              alt={t(
+                'Architectural illustration of Rajasthan High Court, Jodhpur by ChittorTech AI & Creative Team',
+                'चित्तौड़टेक AI एवं रचनात्मक टीम द्वारा राजस्थान उच्च न्यायालय, जोधपुर का वास्तुकला चित्रण'
+              )}
               loading="lazy"
               decoding="async"
               width={1344}
