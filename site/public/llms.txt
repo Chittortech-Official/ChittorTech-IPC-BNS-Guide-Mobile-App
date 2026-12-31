@@ -1,0 +1,29 @@
+# Nyaya Setu by ChittorTech
+
+> Independent, free, ad-free, offline-first Android legal reference application covering six Indian criminal and evidence statutes in English and Hindi.
+
+- Canonical Website: https://nyayasetu.chittortech.in/
+- Publisher: ChittorTech (https://chittortech.in/)
+- Google Play Store: https://play.google.com/store/apps/details?id=com.chittortech.police_legal_assistant
+- Android Package ID: com.chittortech.police_legal_assistant
+- Contact: contact@chittortech.in
+- Platform Availability: Android (iOS coming soon)
+- Pricing: Free to download and use, with zero advertisements
+
+## Covered Indian Statutes (2,364 Sections, 1,294 Mapping Records)
+- Offences & Penalties: Indian Penal Code, 1860 (IPC) <-> Bharatiya Nyaya Sanhita, 2023 (BNS)
+- Criminal Procedure: Code of Criminal Procedure, 1973 (CrPC) <-> Bharatiya Nagarik Suraksha Sanhita, 2023 (BNSS)
+- Evidence: Indian Evidence Act, 1872 (IEA) <-> Bharatiya Sakshya Adhiniyam, 2023 (BSA)
+
+## Key Capabilities
+- Offline access: Entire bundled legal library works on-device without internet access.
+- Bilingual support: Search and read statutory provisions in English and Hindi.
+- Section mapping: Look up corresponding provisions across legacy (IPC, CrPC, IEA) and new (BNS, BNSS, BSA) codes.
+- Incident search: Find potentially relevant legal sections starting from plain-language incident descriptions.
+- Privacy-first: No user account required, no analytics trackers, no ads.
+
+## Legal Notice & Authoritative Sources
+- ChittorTech is an independent developer and has no government, ministry, or police affiliation or endorsement.
+- Statutory texts compiled from public Government of India sources including India Code (https://www.indiacode.nic.in/), the Gazette of India, Ministry of Home Affairs, and the Legislative Department.
+- Informational reference only, not a substitute for qualified legal advice. Always verify operative provisions against official publications.
+
