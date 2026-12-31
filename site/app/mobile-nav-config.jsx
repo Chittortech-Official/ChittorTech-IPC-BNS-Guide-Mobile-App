@@ -3,20 +3,20 @@
 import {
   ArrowLeftRight,
   CircleHelp,
+  Globe2,
   HeartHandshake,
   House,
   Images,
   Landmark,
   Layers,
   Scale,
-  Search,
   ShieldCheck,
 } from 'lucide-react'
 
 export const MOBILE_NAV_ITEMS = {
   home: { Icon: House, fg: '#A45330', bg: '#F1E5D7' },
   laws: { Icon: Scale, fg: '#24578D', bg: '#E6EDF7' },
-  incident: { Icon: Search, fg: '#147C80', bg: '#E0EFEC' },
+  impact: { Icon: Globe2, fg: '#2D6A4F', bg: '#E3EFE6' },
   compare: { Icon: ArrowLeftRight, fg: '#7950A0', bg: '#EEE6F5' },
   features: { Icon: Layers, fg: '#A36A19', bg: '#F5EAD3' },
   privacy: { Icon: ShieldCheck, fg: '#33794B', bg: '#E3EFE2' },
@@ -36,4 +36,3 @@ export function MobileNavIcon({ id }) {
     </span>
   )
 }
-

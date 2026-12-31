@@ -200,8 +200,8 @@ export function Trust({t,open}){
 }
 const url='https://nyayasetu.chittortech.in/'
 const play='https://play.google.com/store/apps/details?id=com.chittortech.police_legal_assistant'
-function IndiaFlag(){
- return <svg className="india-flag" width="36" height="24" viewBox="0 0 27 18" aria-hidden="true">
+export function IndiaFlag({ className = 'india-flag', width = 36, height = 24 }){
+ return <svg className={className} width={width} height={height} viewBox="0 0 27 18" aria-hidden="true">
   <rect width="27" height="6" y="0" fill="#FF9933"/>
   <rect width="27" height="6" y="6" fill="#FFFFFF"/>
   <rect width="27" height="6" y="12" fill="#138808"/>

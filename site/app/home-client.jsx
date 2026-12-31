@@ -214,15 +214,15 @@ export default function HomeClient() {
   const t = bi
   const ts = (en, hindi) => hi ? hindi : en
   const close = ts('Close', 'बंद करें')
-  const nav = [['home', t('Home', 'होम')], ['laws', t('Six laws', 'छह कानून')], ['incident', t('Try search', 'खोजें')], ['features', t('Features', 'सुविधाएँ')]]
+  const nav = [['#home', 'home', t('Home', 'होम')], ['#laws', 'laws', t('Six laws', 'छह कानून')], ['/impact', null, t('Impact', 'प्रभाव')], ['#features', 'features', t('Features', 'सुविधाएँ')]]
   const mobileNav = [
-    ['home', t('Home', 'होम')],
-    ['laws', t('Six Laws', 'छह कानून')],
-    ['incident', t('Try Search', 'खोजें')],
-    ['compare', t('Compare Laws', 'कानून मिलान')],
-    ['features', t('Features', 'सुविधाएँ')],
-    ['privacy', t('Privacy', 'गोपनीयता')],
-    ['sources', t('Official Legal Sources', 'आधिकारिक कानूनी स्रोत')],
+    ['home', '#home', t('Home', 'होम')],
+    ['laws', '#laws', t('Six Laws', 'छह कानून')],
+    ['impact', '/impact', t('National Impact', 'राष्ट्रीय प्रभाव')],
+    ['compare', '#compare', t('Compare Laws', 'कानून मिलान')],
+    ['features', '#features', t('Features', 'सुविधाएँ')],
+    ['privacy', '#privacy', t('Privacy', 'गोपनीयता')],
+    ['sources', '#sources', t('Official Legal Sources', 'आधिकारिक कानूनी स्रोत')],
   ]
   const brand = <a className="brand" href="https://chittortech.in/" aria-label={ts("ChittorTech", "चित्तौड़टेक")}>
     <span className="logo"><img src="/ct-tab-192.png" alt="" width="52" height="52" /></span>
@@ -245,7 +245,7 @@ export default function HomeClient() {
     <a className="skip" href="#main">{t('Skip to content', 'मुख्य सामग्री पर जाएँ')}</a>
     <div className="progress" /><header><div className="wrap bar">
       {brand}
-      <nav aria-label={ts("Main navigation", "मुख्य मेन्यू")} id="navigation">{nav.map(([id, label]) => <a key={id} aria-current={section === id ? 'location' : undefined} href={'#' + id}>{label}</a>)}<Link href="/faq">{t('FAQs', 'सवाल-जवाब')}</Link><Link href="/gallery">{t('Gallery', 'चित्र दीर्घा')}</Link><Link href="/acknowledgements">{t('Gratitude', 'आभार')}</Link></nav>
+      <nav aria-label={ts("Main navigation", "मुख्य मेन्यू")} id="navigation">{nav.map(([href, id, label]) => id ? <a key={href} aria-current={section === id ? 'location' : undefined} href={href}>{label}</a> : <Link key={href} href={href}>{label}</Link>)}<Link href="/faq">{t('FAQs', 'सवाल-जवाब')}</Link><Link href="/gallery">{t('Gallery', 'चित्र दीर्घा')}</Link><Link href="/acknowledgements">{t('Gratitude', 'आभार')}</Link></nav>
       <div className="actions">
         <button type="button" className="language" onClick={() => switchLanguage(false)}><Globe2 size={18} /><Bi en="हिंदी" hi="English" /></button>
         <a className="download" href={play} aria-label={ts('Download app', 'ऐप डाउनलोड करें')}><ArrowDownToLine size={17} /><span>{t('Download app', 'ऐप डाउनलोड करें')}</span></a>
@@ -259,7 +259,7 @@ export default function HomeClient() {
         <button ref={drawerCloseRef} type="button" className="mobile-drawer-close" aria-label={close} onClick={() => { setMenu(false); burgerRef.current?.focus() }}><X size={22} /></button>
       </div>
       <nav className="mobile-drawer-links" aria-label={ts('Site sections', 'वेबसाइट अनुभाग')}>
-        {mobileNav.map(([id, label]) => <a key={id} href={'#' + id} aria-current={section === id ? 'location' : undefined} onClick={() => setMenu(false)}><MobileNavIcon id={id} /><span>{label}</span></a>)}
+        {mobileNav.map(([iconId, href, label]) => href.startsWith('#') ? <a key={href} href={href} aria-current={section === iconId ? 'location' : undefined} onClick={() => setMenu(false)}><MobileNavIcon id={iconId} /><span>{label}</span></a> : <Link key={href} href={href} onClick={() => setMenu(false)}><MobileNavIcon id={iconId} /><span>{label}</span></Link>)}
         <Link href="/faq" onClick={() => setMenu(false)}><MobileNavIcon id="faq" /><span>{t('FAQs', 'सवाल-जवाब')}</span></Link>
         <Link href="/gallery" onClick={() => setMenu(false)}><MobileNavIcon id="gallery" /><span>{t('Gallery', 'चित्र दीर्घा')}</span></Link>
         <Link href="/acknowledgements" onClick={() => setMenu(false)}><MobileNavIcon id="gratitude" /><span>{t('Gratitude', 'आभार')}</span></Link>

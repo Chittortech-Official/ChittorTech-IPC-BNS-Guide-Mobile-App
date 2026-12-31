@@ -173,7 +173,7 @@ export default function AcknowledgementsClient() {
   const navItems = [
     ['/#home', t('Home', 'होम')],
     ['/#laws', t('Six laws', 'छह कानून')],
-    ['/#incident', t('Try search', 'खोजें')],
+    ['/impact', t('Impact', 'प्रभाव')],
     ['/#features', t('Features', 'सुविधाएँ')],
     ['/faq', t('FAQs', 'सवाल-जवाब')],
   ]
@@ -181,7 +181,7 @@ export default function AcknowledgementsClient() {
   const mobileNav = [
     ['home', '/#home', t('Home', 'होम')],
     ['laws', '/#laws', t('Six Laws', 'छह कानून')],
-    ['incident', '/#incident', t('Try Search', 'खोजें')],
+    ['impact', '/impact', t('National Impact', 'राष्ट्रीय प्रभाव')],
     ['compare', '/#compare', t('Compare Laws', 'कानून मिलान')],
     ['features', '/#features', t('Features', 'सुविधाएँ')],
     ['privacy', '/#privacy', t('Privacy', 'गोपनीयता')],
