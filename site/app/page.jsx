@@ -6,7 +6,7 @@ import {LegalTimeline,AudienceSection} from './phase2'
 import {WifiOff} from 'lucide-react'
 import policy from './policy.json'
 import { useEffect, useRef, useState } from 'react'
-import { ArrowDownToLine, ArrowLeftRight, ArrowUp, HelpCircle, Home, Landmark, Layers, Menu, Plus, QrCode, ArrowRight, BookOpen, Scale, Search, Columns2, Globe2, Languages, ShieldCheck, X } from 'lucide-react'
+import { ArrowDownToLine, ArrowLeftRight, ArrowUp, Frame, HelpCircle, Home, Landmark, Layers, Menu, Plus, QrCode, ArrowRight, BookOpen, Scale, Search, Columns2, Globe2, Languages, ShieldCheck, X } from 'lucide-react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
@@ -244,7 +244,7 @@ export default function Page(){
     <a className="skip" href="#main">{t('Skip to content','मुख्य सामग्री पर जाएँ')}</a>
     <div className="progress"/><header><div className="wrap bar">
       {brand}
-      <nav aria-label={t("Main navigation","मुख्य मेन्यू")} id="navigation">{nav.map(([id,label])=><a key={id} aria-current={section===id?'location':undefined} href={'#'+id}>{label}</a>)}</nav>
+      <nav aria-label={t("Main navigation","मुख्य मेन्यू")} id="navigation">{nav.map(([id,label])=><a key={id} aria-current={section===id?'location':undefined} href={'#'+id}>{label}</a>)}<a href="/gallery">{t('Gallery','चित्र दीर्घा')}</a></nav>
       <div className="actions">
         <button type="button" className="language" onClick={()=>switchLanguage(false)} lang={hi?'en':'hi'}><Globe2 size={18}/>{hi?'English':'हिंदी'}</button>
         <a className="download" href={play} aria-label={t('Download app','ऐप डाउनलोड करें')}><ArrowDownToLine size={17}/><span>{t('Download app','ऐप डाउनलोड करें')}</span></a>
@@ -259,6 +259,7 @@ export default function Page(){
       </div>
       <nav className="mobile-drawer-links" aria-label={t('Site sections','वेबसाइट अनुभाग')}>
         {mobileNav.map(([id,label,Icon])=><a key={id} href={'#'+id} aria-current={section===id?'location':undefined} onClick={()=>setMenu(false)}><Icon size={18} strokeWidth={1.7} aria-hidden="true"/><span>{label}</span></a>)}
+        <a href="/gallery" onClick={()=>setMenu(false)}><Frame size={18} strokeWidth={1.7} aria-hidden="true"/><span>{t('Gallery','चित्र दीर्घा')}</span></a>
       </nav>
       <div className="mobile-drawer-foot">
         <div className="mobile-drawer-actions">
