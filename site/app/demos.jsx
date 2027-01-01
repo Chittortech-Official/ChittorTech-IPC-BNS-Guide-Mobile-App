@@ -1,5 +1,6 @@
 'use client'
 import {useState,useRef,useEffect} from 'react'
+import Link from 'next/link'
 import {ArrowLeftRight,ArrowUp,Search,WifiOff,UserRoundCheck,Copy,Mail,Flag,ExternalLink,Check} from 'lucide-react'
 import gsap from 'gsap'
 import {useGSAP} from '@gsap/react'
@@ -241,7 +242,7 @@ export function SiteFooter({t,hi=false,openPolicy,topHref='#home',brandHref='htt
   <div className="footer-columns">
    <nav className="footer-links" aria-label={hi?'फ़ुटर लिंक':'Footer links'}>
     <a href="https://chittortech.in/" target="_blank" rel="noopener noreferrer">{t('chittortech.in','chittortech.in')}</a>
-    <button type="button" className="privacy" onClick={openPolicy}>{t('Privacy policy','गोपनीयता नीति')}</button>
+    <Link className="privacy" href="/privacy-policy">{t('Privacy policy','गोपनीयता नीति')}</Link>
     <a href={play} target="_blank" rel="noopener noreferrer">{t('Google Play','गूगल प्ले')}</a>
    </nav>
    <div className="outreach-actions">

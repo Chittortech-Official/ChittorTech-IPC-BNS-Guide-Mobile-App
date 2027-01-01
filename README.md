@@ -1,17 +1,8 @@
-# chittortech_police_legal_assistant
+# NyayaSetu by ChittorTech
 
-A new Flutter project.
+Offline-first Indian criminal law reference covering **IPC 1860**, **BNS 2023**, **CrPC 1973**, **BNSS 2023**, **IEA 1872**, and **BSA 2023** (`com.chittortech.police_legal_assistant`).
 
-## Getting Started
-
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- **Official Website:** https://nyayasetu.chittortech.in
+- **Official Privacy Policy:** https://nyayasetu.chittortech.in/privacy-policy
+- **Developer Website:** https://chittortech.in
+- **Contact:** contact@chittortech.in
