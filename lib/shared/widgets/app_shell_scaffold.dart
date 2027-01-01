@@ -231,41 +231,22 @@ class _ChittorTechDrawer extends StatelessWidget {
       child: SafeArea(
         child: Column(
           children: [
-            // Clean heritage drawer header with ChittorTech logo & ivory frame
+            // Heritage drawer header featuring Logo-5 (no duplicate branding)
             Container(
               width: double.infinity,
               color: tokens.bg,
-              padding: const EdgeInsets.fromLTRB(20, 22, 20, 18),
+              padding: const EdgeInsets.fromLTRB(20, 14, 20, 14),
               child: Column(
                 children: [
-                  Container(
-                    padding: const EdgeInsets.all(6),
-                    decoration: BoxDecoration(
-                      color: tokens.surface,
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: tokens.borderStrong),
-                    ),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(12),
-                      child: Image.asset(
-                        AppConstants.officialLogoAsset,
-                        width: 64,
-                        height: 64,
-                        fit: BoxFit.contain,
-                        semanticLabel: AppConstants.appName,
-                      ),
-                    ),
+                  Image.asset(
+                    AppConstants.drawerLogoAsset,
+                    width: 148,
+                    height: 148,
+                    fit: BoxFit.contain,
+                    filterQuality: FilterQuality.high,
+                    semanticLabel: AppStrings.get(lang, 'appTitle'),
                   ),
-                  const SizedBox(height: 12),
-                  Text(
-                    AppStrings.get(lang, 'appTitle'),
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.titleLarge?.copyWith(
-                      color: tokens.navy,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: 6),
                   Text(
                     AppStrings.get(lang, 'statutoryTagline'),
                     textAlign: TextAlign.center,

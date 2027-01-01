@@ -8,6 +8,7 @@ class AppConstants {
   static const int minSchemaVersion = 1;
   static const String officialLogoAsset = 'assets/branding/chittortech_brand_mark.png';
   static const String brandWordmarkAsset = 'assets/branding/chittortech_logo.png';
+  static const String drawerLogoAsset = 'assets/branding/nyaya_setu_drawer_logo.webp';
   static const String legacyLogoAsset = 'assets/branding/chittortech_ipc_bns_guide_logo.png';
   static const String rajasthanPoliceEmblemAsset = 'assets/branding/rajasthan_police_emblem.png';
 
