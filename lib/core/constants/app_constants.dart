@@ -6,7 +6,14 @@ class AppConstants {
   static const String developerName = 'ChittorTech';
   static const String appVersion = '1.4.0';
   static const int minSchemaVersion = 1;
-  static const String officialLogoAsset = 'assets/branding/chittortech_ipc_bns_guide_logo.png';
+  static const String officialLogoAsset = 'assets/branding/chittortech_brand_mark.png';
+  static const String brandWordmarkAsset = 'assets/branding/chittortech_logo.png';
+  static const String legacyLogoAsset = 'assets/branding/chittortech_ipc_bns_guide_logo.png';
+
+  // Heritage illustration assets (offline bundled, mobile-optimized WebP)
+  static const String courtIllustrationAsset = 'assets/illustrations/court.webp';
+  static const String fortIllustrationAsset = 'assets/illustrations/fort.webp';
+  static const String bookIllustrationAsset = 'assets/illustrations/book.webp';
 
   /// Bharatiya Nyaya Sanhita, 2023 commencement date.
   static const String bnsCommencementDate = '2024-07-01';

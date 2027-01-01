@@ -6,6 +6,8 @@ import '../../features/comparison/notable_changes_screen.dart';
 import '../../features/converter/converter_screen.dart';
 import '../../features/converter/section_detail_screen.dart';
 import '../../features/feedback/feedback_screen.dart';
+import '../../features/gallery/heritage_gallery_screen.dart';
+import '../../features/gratitude/gratitude_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/saved/saved_screen.dart';
 import '../../features/settings/settings_screen.dart';
@@ -84,9 +86,16 @@ final appRouter = GoRouter(
       builder: (context, state) => const UserGuideScreen(),
     ),
     GoRoute(
+      path: '/gratitude',
+      builder: (context, state) => const GratitudeScreen(),
+    ),
+    GoRoute(
       path: '/guidance-acknowledgements',
-      builder: (context, state) =>
-          const UserGuideScreen(isAcknowledgements: true),
+      builder: (context, state) => const GratitudeScreen(),
+    ),
+    GoRoute(
+      path: '/gallery',
+      builder: (context, state) => const HeritageGalleryScreen(),
     ),
   ],
 );

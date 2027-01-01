@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/constants/legal_domain.dart';
-import '../../core/constants/app_constants.dart';
 import '../../core/l10n/app_strings.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_tokens.dart';
@@ -72,9 +71,9 @@ class NoticeBanner extends StatelessWidget {
     final tokens = context.tokens;
     final theme = Theme.of(context);
     final (border, bg, fg) = switch (tone) {
-      NoticeTone.gold => (tokens.gold, const Color(0xFFFBF5E6), tokens.text),
-      NoticeTone.green => (tokens.bns, const Color(0xFFEAF5EF), tokens.text),
-      NoticeTone.red => (tokens.danger, tokens.dangerBg, const Color(0xFF6F1812)),
+      NoticeTone.gold => (tokens.gold, tokens.parchment, tokens.text),
+      NoticeTone.green => (tokens.bns, tokens.bnsBg, tokens.text),
+      NoticeTone.red => (tokens.danger, tokens.dangerBg, tokens.danger),
     };
 
     final content = ClipRRect(
@@ -213,7 +212,7 @@ class _ElevatedSearchFieldState extends State<ElevatedSearchField> {
         color: tokens.surface,
         borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
         border: Border.all(
-          color: _focused ? tokens.navy2 : tokens.border,
+          color: _focused ? tokens.forest : tokens.border,
           width: _focused ? 2.0 : 1.5,
         ),
       ),
@@ -247,7 +246,7 @@ class _ElevatedSearchFieldState extends State<ElevatedSearchField> {
                   icon: Icon(
                     widget.isListening ? Icons.mic_rounded : Icons.mic_none_rounded,
                     size: 22,
-                    color: widget.isListening ? const Color(0xFFDC2626) : tokens.navy,
+                    color: widget.isListening ? tokens.danger : tokens.forest,
                   ),
                 ),
             ],
@@ -299,8 +298,9 @@ class SegmentedControlBar<T> extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
-        color: const Color(0xFFE6E9F1),
+        color: tokens.parchment,
         borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
+        border: Border.all(color: tokens.border),
       ),
       child: Row(
         children: options.map((opt) {
@@ -320,16 +320,16 @@ class SegmentedControlBar<T> extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: isSelected ? tokens.surface : Colors.transparent,
                     borderRadius: BorderRadius.circular(AppSpacing.radiusChip),
-                    boxShadow: isSelected
-                        ? const [BoxShadow(color: Color(0x18000000), blurRadius: 2, offset: Offset(0, 1))]
-                        : const [],
+                    border: isSelected
+                        ? Border.all(color: tokens.borderStrong, width: 0.8)
+                        : null,
                   ),
                   child: Center(
                     child: Text(
                       opt.label,
                       textAlign: TextAlign.center,
                       style: theme.textTheme.bodySmall?.copyWith(
-                        color: isSelected ? tokens.navy : tokens.textMuted,
+                        color: isSelected ? tokens.forest : tokens.textMuted,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -382,10 +382,10 @@ class SingleRowFilterBar<T> extends StatelessWidget {
                   constraints: const BoxConstraints(minHeight: AppSpacing.minTouchTarget),
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                   decoration: BoxDecoration(
-                    color: isSelected ? tokens.navy : tokens.surface,
+                    color: isSelected ? tokens.forest : tokens.surface,
                     borderRadius: BorderRadius.circular(AppSpacing.radiusChip),
                     border: Border.all(
-                      color: isSelected ? tokens.navy : tokens.border,
+                      color: isSelected ? tokens.forest : tokens.border,
                     ),
                   ),
                   child: Center(
@@ -432,14 +432,14 @@ class ComparisonConnector extends StatelessWidget {
               margin: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
               decoration: BoxDecoration(
-                color: tokens.bg,
+                color: tokens.parchment,
                 borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
-                border: Border.all(color: tokens.border),
+                border: Border.all(color: tokens.borderStrong),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.arrow_downward_rounded, size: 15, color: tokens.textMuted),
+                  Icon(Icons.arrow_downward_rounded, size: 15, color: tokens.navy),
                   const SizedBox(width: 5),
                   Flexible(
                     child: Text(
@@ -553,7 +553,7 @@ class LegalDomainSelector extends ConsumerWidget {
     return Container(
       padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
-        color: tokens.bg,
+        color: tokens.parchment,
         borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
         border: Border.all(color: tokens.border),
       ),
@@ -575,7 +575,7 @@ class LegalDomainSelector extends ConsumerWidget {
                 child: AnimatedContainer(
                   duration: dur,
                   curve: MotionKit.easeOutCubic,
-                  constraints: const BoxConstraints(minHeight: 40),
+                  constraints: const BoxConstraints(minHeight: 42),
                   padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 5),
                   decoration: BoxDecoration(
                     color: selected ? tokens.navy : Colors.transparent,
@@ -600,7 +600,9 @@ class LegalDomainSelector extends ConsumerWidget {
                           style: theme.textTheme.labelSmall?.copyWith(
                             fontSize: 10,
                             fontWeight: FontWeight.w600,
-                            color: selected ? const Color(0xFFDDE6FF) : tokens.textMuted,
+                            color: selected
+                                ? tokens.parchment
+                                : tokens.textMuted,
                           ),
                         ),
                       ],

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'app_colors.dart';
 
-/// Claude UI/UX Handover Design Tokens (Light Mode Only).
-/// Source of truth: design-tokens.json.
+/// NyayaSetu by ChittorTech — Semantic Heritage Design Tokens (Light Mode Only).
 @immutable
 class AppTokens extends ThemeExtension<AppTokens> {
   const AppTokens({
@@ -21,6 +21,13 @@ class AppTokens extends ThemeExtension<AppTokens> {
     required this.cautionBg,
     required this.danger,
     required this.dangerBg,
+    this.forest = AppColors.forestGreen,
+    this.forestBg = AppColors.softForestGreen,
+    this.parchment = AppColors.warmParchment,
+    this.terracotta = AppColors.terracotta,
+    this.goldText = AppColors.accessibleGoldText,
+    this.borderStrong = AppColors.strongHeritageBorder,
+    this.navyBg = AppColors.navyContainer,
   });
 
   final Color navy;
@@ -40,23 +47,39 @@ class AppTokens extends ThemeExtension<AppTokens> {
   final Color danger;
   final Color dangerBg;
 
+  // Phase 2A Heritage Extension Tokens
+  final Color forest;
+  final Color forestBg;
+  final Color parchment;
+  final Color terracotta;
+  final Color goldText;
+  final Color borderStrong;
+  final Color navyBg;
+
   static const light = AppTokens(
-    navy: Color(0xFF0B1F4B),
-    navy2: Color(0xFF16336F),
-    gold: Color(0xFFB8872B),
-    bg: Color(0xFFF4F6FA),
-    surface: Color(0xFFFFFFFF),
-    border: Color(0xFFDDE1EA),
-    text: Color(0xFF131A2E),
-    textMuted: Color(0xFF586280),
-    ipc: Color(0xFF1F4FBF),
-    ipcBg: Color(0xFFE6EDFC),
-    bns: Color(0xFF0E7A4F),
-    bnsBg: Color(0xFFE3F4EC),
-    caution: Color(0xFF8F5400),
-    cautionBg: Color(0xFFFDF1D8),
-    danger: Color(0xFFB3261E),
-    dangerBg: Color(0xFFFBE9E7),
+    navy: AppColors.royalNavy,
+    navy2: AppColors.royalNavyHover,
+    gold: AppColors.antiqueGold,
+    bg: AppColors.heritageIvory,
+    surface: AppColors.creamSurface,
+    border: AppColors.warmBorder,
+    text: AppColors.primaryText,
+    textMuted: AppColors.secondaryText,
+    ipc: AppColors.royalNavy,
+    ipcBg: AppColors.navyContainer,
+    bns: AppColors.forestGreen,
+    bnsBg: AppColors.softForestGreen,
+    caution: AppColors.accessibleGoldText,
+    cautionBg: AppColors.warmParchment,
+    danger: AppColors.danger,
+    dangerBg: AppColors.dangerBackground,
+    forest: AppColors.forestGreen,
+    forestBg: AppColors.softForestGreen,
+    parchment: AppColors.warmParchment,
+    terracotta: AppColors.terracotta,
+    goldText: AppColors.accessibleGoldText,
+    borderStrong: AppColors.strongHeritageBorder,
+    navyBg: AppColors.navyContainer,
   );
 
   @override
@@ -77,6 +100,13 @@ class AppTokens extends ThemeExtension<AppTokens> {
     Color? cautionBg,
     Color? danger,
     Color? dangerBg,
+    Color? forest,
+    Color? forestBg,
+    Color? parchment,
+    Color? terracotta,
+    Color? goldText,
+    Color? borderStrong,
+    Color? navyBg,
   }) {
     return AppTokens(
       navy: navy ?? this.navy,
@@ -95,6 +125,13 @@ class AppTokens extends ThemeExtension<AppTokens> {
       cautionBg: cautionBg ?? this.cautionBg,
       danger: danger ?? this.danger,
       dangerBg: dangerBg ?? this.dangerBg,
+      forest: forest ?? this.forest,
+      forestBg: forestBg ?? this.forestBg,
+      parchment: parchment ?? this.parchment,
+      terracotta: terracotta ?? this.terracotta,
+      goldText: goldText ?? this.goldText,
+      borderStrong: borderStrong ?? this.borderStrong,
+      navyBg: navyBg ?? this.navyBg,
     );
   }
 
@@ -118,6 +155,13 @@ class AppTokens extends ThemeExtension<AppTokens> {
       cautionBg: Color.lerp(cautionBg, other.cautionBg, t)!,
       danger: Color.lerp(danger, other.danger, t)!,
       dangerBg: Color.lerp(dangerBg, other.dangerBg, t)!,
+      forest: Color.lerp(forest, other.forest, t)!,
+      forestBg: Color.lerp(forestBg, other.forestBg, t)!,
+      parchment: Color.lerp(parchment, other.parchment, t)!,
+      terracotta: Color.lerp(terracotta, other.terracotta, t)!,
+      goldText: Color.lerp(goldText, other.goldText, t)!,
+      borderStrong: Color.lerp(borderStrong, other.borderStrong, t)!,
+      navyBg: Color.lerp(navyBg, other.navyBg, t)!,
     );
   }
 }
@@ -126,4 +170,3 @@ extension AppTokensX on BuildContext {
   AppTokens get tokens =>
       Theme.of(this).extension<AppTokens>() ?? AppTokens.light;
 }
-

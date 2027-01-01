@@ -134,8 +134,14 @@ class _NotableChangesScreenState extends ConsumerState<NotableChangesScreen> {
           domain.changesTitle(lang),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
+          style: theme.textTheme.titleLarge?.copyWith(
+            color: Colors.white,
+            fontWeight: FontWeight.w600,
+          ),
         ),
+        actions: const [
+          LanguageSwitcherAction(),
+        ],
       ),
       body: Center(
         child: ConstrainedBox(
@@ -155,28 +161,35 @@ class _NotableChangesScreenState extends ConsumerState<NotableChangesScreen> {
                     bottom: BorderSide(color: tokens.border, width: 1.0),
                   ),
                 ),
-                child: SingleRowFilterBar<MappingType?>(
-                  options: [
-                    FilterOption(value: null, label: AppStrings.get(lang, 'filterAll')),
-                    FilterOption(
-                      value: MappingType.oneToMany,
-                      label: MappingType.oneToMany.label(lang),
-                    ),
-                    FilterOption(
-                      value: MappingType.partial,
-                      label: MappingType.partial.label(lang),
-                    ),
-                    FilterOption(
-                      value: MappingType.newProvision,
-                      label: MappingType.newProvision.label(lang),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const LegalDomainSelector(),
+                    const SizedBox(height: AppSpacing.xs),
+                    SingleRowFilterBar<MappingType?>(
+                      options: [
+                        FilterOption(value: null, label: AppStrings.get(lang, 'filterAll')),
+                        FilterOption(
+                          value: MappingType.oneToMany,
+                          label: MappingType.oneToMany.label(lang),
+                        ),
+                        FilterOption(
+                          value: MappingType.partial,
+                          label: MappingType.partial.label(lang),
+                        ),
+                        FilterOption(
+                          value: MappingType.newProvision,
+                          label: MappingType.newProvision.label(lang),
+                        ),
+                      ],
+                      selected: _filterType,
+                      onSelected: (val) {
+                        if (_filterType == val) return;
+                        setState(() => _filterType = val);
+                        _loadChanges(reset: true);
+                      },
                     ),
                   ],
-                  selected: _filterType,
-                  onSelected: (val) {
-                    if (_filterType == val) return;
-                    setState(() => _filterType = val);
-                    _loadChanges(reset: true);
-                  },
                 ),
               ),
               Expanded(
@@ -260,26 +273,27 @@ class _NotableChangesScreenState extends ConsumerState<NotableChangesScreen> {
                             AppStrings.get(lang, 'newInBns');
 
                         final barColor = switch (corr.mappingType) {
-                          MappingType.newProvision => tokens.bns,
+                          MappingType.newProvision => tokens.forest,
                           MappingType.oneToOne => tokens.ipc,
-                          _ => tokens.gold,
+                          MappingType.noDirectEquivalent => tokens.danger,
+                          _ => tokens.terracotta,
                         };
 
                         final card = Container(
                           decoration: BoxDecoration(
                             color: tokens.surface,
-                            borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                            borderRadius: BorderRadius.circular(AppSpacing.radiusCard),
                             border: Border.all(color: tokens.border),
                           ),
                           clipBehavior: Clip.antiAlias,
                           child: InkWell(
-                            borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+                            borderRadius: BorderRadius.circular(AppSpacing.radiusCard),
                             onTap: () => context.push('/comparison/${corr.id}', extra: corr),
                             child: Container(
                               decoration: BoxDecoration(
                                 border: Border(left: BorderSide(color: barColor, width: 5)),
                               ),
-                              padding: const EdgeInsets.all(14),
+                              padding: const EdgeInsets.all(AppSpacing.cardPadding),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -296,7 +310,7 @@ class _NotableChangesScreenState extends ConsumerState<NotableChangesScreen> {
                                       Icon(
                                         Icons.chevron_right_rounded,
                                         size: 18,
-                                        color: tokens.textMuted,
+                                        color: tokens.goldText,
                                       ),
                                       IdTag(
                                         label: ipcLabel,
@@ -312,6 +326,7 @@ class _NotableChangesScreenState extends ConsumerState<NotableChangesScreen> {
                                         ipcSec?.localizedTitle(lang) ??
                                         corr.localizedExplanation(lang),
                                     style: theme.textTheme.titleMedium?.copyWith(
+                                      color: tokens.text,
                                       fontWeight: FontWeight.w600,
                                     ),
                                   ),

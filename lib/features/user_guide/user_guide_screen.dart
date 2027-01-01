@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/l10n/app_strings.dart';
+import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_tokens.dart';
-import '../../data/providers/app_providers.dart';
+import '../../shared/widgets/app_shell_scaffold.dart';
 import '../../shared/widgets/motion_kit.dart';
 import '../../shared/widgets/premium_ui_components.dart';
+import '../../shared/widgets/tricolour_developer_footer.dart';
 import 'user_guide_data.dart';
 
 class UserGuideScreen extends ConsumerStatefulWidget {
@@ -18,6 +20,7 @@ class UserGuideScreen extends ConsumerStatefulWidget {
 }
 
 class _UserGuideScreenState extends ConsumerState<UserGuideScreen> {
+  final ScrollController _scrollController = ScrollController();
   final TextEditingController _searchCtrl = TextEditingController();
   String _query = '';
   final Set<String> _expandedChapters = {'getting_started'};
@@ -25,8 +28,18 @@ class _UserGuideScreenState extends ConsumerState<UserGuideScreen> {
 
   @override
   void dispose() {
+    _scrollController.dispose();
     _searchCtrl.dispose();
     super.dispose();
+  }
+
+  void _scrollToTop() {
+    if (!_scrollController.hasClients) return;
+    _scrollController.animateTo(
+      0,
+      duration: MotionKit.dur(context, const Duration(milliseconds: 380)),
+      curve: MotionKit.easeOutCubic,
+    );
   }
 
   bool _matchesChapter(GuideChapter chapter, String q) {
@@ -113,6 +126,9 @@ class _UserGuideScreenState extends ConsumerState<UserGuideScreen> {
               : AppStrings.get(lang, 'howToUseTitle'),
         ),
         centerTitle: false,
+        actions: const [
+          LanguageSwitcherAction(),
+        ],
       ),
       body: widget.isAcknowledgements
           ? SafeArea(
@@ -124,7 +140,7 @@ class _UserGuideScreenState extends ConsumerState<UserGuideScreen> {
                     decoration: BoxDecoration(
                       color: tokens.navy,
                       borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: const Color(0xFFFBBF24).withValues(alpha: 0.55)),
+                      border: Border.all(color: tokens.gold.withValues(alpha: 0.55)),
                     ),
                     child: Column(
                       children: [
@@ -135,9 +151,9 @@ class _UserGuideScreenState extends ConsumerState<UserGuideScreen> {
                             color: Colors.white.withValues(alpha: 0.14),
                             borderRadius: BorderRadius.circular(14),
                           ),
-                          child: const Icon(
+                          child: Icon(
                             Icons.balance_rounded,
-                            color: Color(0xFFFBBF24),
+                            color: tokens.gold,
                             size: 30,
                           ),
                         ),
@@ -247,10 +263,20 @@ class _UserGuideScreenState extends ConsumerState<UserGuideScreen> {
                 ],
               ),
             )
-          : SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
-          children: [
+          : CustomScrollView(
+              controller: _scrollController,
+              slivers: [
+                SliverToBoxAdapter(
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        maxWidth: AppSpacing.maxContentWidth,
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 16, 16, 20),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
             // Hero intro banner
             Container(
               padding: const EdgeInsets.all(16),
@@ -268,9 +294,9 @@ class _UserGuideScreenState extends ConsumerState<UserGuideScreen> {
                       color: Colors.white.withValues(alpha: 0.14),
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.menu_book_rounded,
-                      color: Color(0xFFFBBF24),
+                      color: tokens.gold,
                       size: 24,
                     ),
                   ),
@@ -403,6 +429,21 @@ class _UserGuideScreenState extends ConsumerState<UserGuideScreen> {
           ],
         ),
       ),
+    ),
+  ),
+),
+SliverFillRemaining(
+  hasScrollBody: false,
+  child: Align(
+    alignment: Alignment.bottomCenter,
+    child: TricolourDeveloperFooter(
+      lang: lang,
+      onBackToTop: _scrollToTop,
+    ),
+  ),
+),
+],
+),
     );
   }
 }
@@ -707,14 +748,14 @@ class _GuideSectionBlock extends StatelessWidget {
               width: double.infinity,
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: const Color(0xFFFEF3C7),
+                color: tokens.parchment,
                 borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: const Color(0xFFF59E0B).withValues(alpha: 0.45)),
+                border: Border.all(color: tokens.gold.withValues(alpha: 0.45)),
               ),
               child: Text(
                 section.note!.resolve(lang),
                 style: theme.textTheme.bodySmall?.copyWith(
-                  color: const Color(0xFF78350F),
+                  color: tokens.goldText,
                   height: 1.4,
                 ),
               ),

@@ -279,10 +279,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         ),
         title: Text(
           lang == AppLanguage.hi ? 'घटना खोज' : 'Incident Search',
-          style: TextStyle(
+          style: theme.textTheme.titleLarge?.copyWith(
             color: Colors.white,
-            fontSize: 17,
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w600,
           ),
         ),
         actions: const [
@@ -311,21 +310,22 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   _onQueryChanged('');
                 },
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: AppSpacing.xs),
               SizedBox(
                 width: double.infinity,
-                height: 40,
-                child: FilledButton.icon(
-                  onPressed: () {
-                    FocusScope.of(context).unfocus();
-                    final q = _searchController.text.trim();
-                    if (q.isNotEmpty) _executeIncidentSearch(q);
-                  },
-                  icon: const Icon(Icons.search_rounded, size: 17),
-                  label: Text(
-                    lang == AppLanguage.hi
-                        ? 'विधिक धाराएँ खोजें'
-                        : 'Search Legal Provisions',
+                child: PressScale(
+                  child: FilledButton.icon(
+                    onPressed: () {
+                      FocusScope.of(context).unfocus();
+                      final q = _searchController.text.trim();
+                      if (q.isNotEmpty) _executeIncidentSearch(q);
+                    },
+                    icon: const Icon(Icons.search_rounded, size: 18),
+                    label: Text(
+                      lang == AppLanguage.hi
+                          ? 'विधिक धाराएँ खोजें'
+                          : 'Search Legal Provisions',
+                    ),
                   ),
                 ),
               ),
@@ -482,7 +482,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       return [
         Text(
           AppStrings.get(lang, 'popularIncidents'),
-          style: theme.textTheme.titleMedium,
+          style: theme.textTheme.titleMedium?.copyWith(color: tokens.navy),
         ),
         const SizedBox(height: AppSpacing.xs),
         Wrap(
@@ -491,6 +491,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           children: _popularIncidentKeys.map((entry) {
             final label = AppStrings.get(lang, entry.$1);
             return ActionChip(
+              backgroundColor: tokens.surface,
+              side: BorderSide(color: tokens.border),
               label: Text(label),
               onPressed: () => _executeIncidentSearch(label),
             );
@@ -498,41 +500,64 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         ),
         const SizedBox(height: AppSpacing.md),
         Container(
-          padding: const EdgeInsets.all(AppSpacing.md),
           decoration: BoxDecoration(
             color: tokens.surface,
-            borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+            borderRadius: BorderRadius.circular(AppSpacing.radiusCard),
             border: Border.all(color: tokens.border),
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                lang == AppLanguage.hi ? 'खोज सुझाव' : 'Search Tips',
-                style: theme.textTheme.titleSmall?.copyWith(
-                  color: tokens.navy,
-                  fontWeight: FontWeight.w700,
+          clipBehavior: Clip.antiAlias,
+          child: Container(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            decoration: BoxDecoration(
+              border: Border(left: BorderSide(color: tokens.gold, width: 3.5)),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Icon(
+                      Icons.lightbulb_outline_rounded,
+                      size: 16,
+                      color: tokens.goldText,
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      lang == AppLanguage.hi ? 'खोज सुझाव' : 'Search Tips',
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        color: tokens.navy,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
                 ),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                AppStrings.get(lang, 'incidentSearchGuide'),
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: tokens.text,
-                  height: 1.4,
+                const SizedBox(height: 6),
+                Text(
+                  AppStrings.get(lang, 'incidentSearchGuide'),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: tokens.text,
+                    height: lang == AppLanguage.hi ? 1.55 : 1.45,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                lang == AppLanguage.hi
-                    ? 'उदाहरण: किसी व्यक्ति को धोखाधड़ी वाला ऑनलाइन भुगतान अनुरोध प्राप्त हुआ।'
-                    : 'Example: A person received a fraudulent online payment request.',
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: tokens.textMuted,
-                  fontStyle: FontStyle.italic,
+                const SizedBox(height: 8),
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: tokens.parchment,
+                    borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
+                  ),
+                  child: Text(
+                    lang == AppLanguage.hi
+                        ? 'उदाहरण: किसी व्यक्ति को धोखाधड़ी वाला ऑनलाइन भुगतान अनुरोध प्राप्त हुआ।'
+                        : 'Example: A person received a fraudulent online payment request.',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: tokens.textMuted,
+                    ),
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
         if (_historyEnabled && _recentHistory.isNotEmpty) ...[
@@ -540,12 +565,19 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                AppStrings.get(lang, 'recentSearches'),
-                style: theme.textTheme.titleSmall?.copyWith(
-                  color: tokens.navy,
-                  fontWeight: FontWeight.w700,
-                ),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.history_rounded, size: 17, color: tokens.forest),
+                  const SizedBox(width: 6),
+                  Text(
+                    AppStrings.get(lang, 'recentSearches'),
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      color: tokens.navy,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
               ),
               TextButton(
                 onPressed: () async {
@@ -556,11 +588,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               ),
             ],
           ),
+          const SizedBox(height: 4),
           Wrap(
             spacing: 8,
             runSpacing: 8,
             children: _recentHistory.map((h) {
               return InputChip(
+                backgroundColor: tokens.surface,
+                side: BorderSide(color: tokens.border),
+                deleteIconColor: tokens.textMuted,
                 label: Text(h),
                 onPressed: () => _executeIncidentSearch(h),
                 onDeleted: () async {
@@ -581,7 +617,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           runSpacing: 6,
           children: _suggestions.map((s) {
             return ActionChip(
-              avatar: Icon(Icons.search_rounded, size: 15, color: tokens.navy),
+              backgroundColor: tokens.surface,
+              side: BorderSide(color: tokens.border),
+              avatar: Icon(Icons.search_rounded, size: 15, color: tokens.forest),
               label: Text(s.keyword),
               onPressed: () => _executeIncidentSearch(s.keyword),
             );
@@ -590,9 +628,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         const SizedBox(height: AppSpacing.sm),
       ],
       if (_isIncidentSearching)
-        const Padding(
-          padding: EdgeInsets.symmetric(vertical: AppSpacing.lg),
-          child: Center(child: CircularProgressIndicator.adaptive()),
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: AppSpacing.xl),
+          child: Center(
+            child: CircularProgressIndicator.adaptive(
+              valueColor: AlwaysStoppedAnimation<Color>(tokens.forest),
+            ),
+          ),
         )
       else if (_incidentError != null)
         EmptyStateView(
@@ -612,13 +654,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             padding: const EdgeInsets.only(bottom: AppSpacing.xs),
             child: Text(
               '${AppStrings.get(lang, 'showingResultsFor')}${_groupedResult!.fuzzyCorrections.map((c) => '${c.original} → ${c.corrected}').join(', ')}',
-              style: theme.textTheme.bodySmall?.copyWith(color: tokens.navy),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: tokens.navy,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
-        ..._buildRankedGroup(context, lang, AppStrings.get(lang, 'mostRelevantProvisions'), _groupedResult!.mostRelevant, tokens.navy),
-        ..._buildRankedGroup(context, lang, AppStrings.get(lang, 'relatedProvisions'), _groupedResult!.related, const Color(0xFF0F766E)),
-        ..._buildRankedGroup(context, lang, AppStrings.get(lang, 'proceduralProvisions'), _groupedResult!.procedural, const Color(0xFFB45309)),
-        ..._buildRankedGroup(context, lang, AppStrings.get(lang, 'evidenceRelatedProvisions'), _groupedResult!.evidence, const Color(0xFF2563EB)),
+        ..._buildRankedGroup(context, lang, AppStrings.get(lang, 'mostRelevantProvisions'), _groupedResult!.mostRelevant, tokens.forest),
+        ..._buildRankedGroup(context, lang, AppStrings.get(lang, 'relatedProvisions'), _groupedResult!.related, tokens.terracotta),
+        ..._buildRankedGroup(context, lang, AppStrings.get(lang, 'proceduralProvisions'), _groupedResult!.procedural, tokens.goldText),
+        ..._buildRankedGroup(context, lang, AppStrings.get(lang, 'evidenceRelatedProvisions'), _groupedResult!.evidence, tokens.navy),
         if (_groupedResult!.clarifications.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.sm),
           Text(
@@ -659,10 +704,28 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final theme = Theme.of(context);
     return [
       Padding(
-        padding: const EdgeInsets.only(top: AppSpacing.sm, bottom: AppSpacing.xs),
-        child: Text(
-          '$title (${items.length})',
-          style: theme.textTheme.titleSmall?.copyWith(color: accent, fontWeight: FontWeight.w700),
+        padding: const EdgeInsets.only(top: AppSpacing.md, bottom: AppSpacing.xs),
+        child: Row(
+          children: [
+            Container(
+              width: 3,
+              height: 16,
+              decoration: BoxDecoration(
+                color: accent,
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                '$title (${items.length})',
+                style: theme.textTheme.titleSmall?.copyWith(
+                  color: accent,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+          ],
         ),
       ),
       ...items.map((item) {
@@ -670,13 +733,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         final corr = item.primaryCorrespondence;
         final isNew = sec.actCode == 'BNS_2023' || sec.actCode == 'BNSS_2023' || sec.actCode == 'BSA_2023';
         return Padding(
-          padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+          padding: const EdgeInsets.only(bottom: AppSpacing.sm),
           child: Card(
             child: InkWell(
-              borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+              borderRadius: BorderRadius.circular(AppSpacing.radiusCard),
               onTap: () => context.push('/section/${sec.id}'),
               child: Padding(
-                padding: const EdgeInsets.all(14),
+                padding: const EdgeInsets.all(AppSpacing.cardPadding),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -696,12 +759,18 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     const SizedBox(height: AppSpacing.xs),
                     Text(
                       sec.localizedTitle(lang),
-                      style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        color: tokens.text,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: 6),
                     Text(
                       '${AppStrings.get(lang, 'whyThisMatches')}${item.matchReasons.map((r) => _localizeMatchReason(r, lang)).join(' • ')}',
-                      style: theme.textTheme.bodySmall?.copyWith(color: accent, fontWeight: FontWeight.w500),
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: accent,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
                   ],
                 ),
@@ -774,7 +843,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                 Container(
                                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFFE6E9F1),
+                                    color: tokens.parchment,
                                     borderRadius: BorderRadius.circular(AppSpacing.radiusId),
                                   ),
                                   child: Text(

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../core/l10n/app_strings.dart';
-import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/theme/app_tokens.dart';
 import '../../data/models/legal_section.dart';
 import '../../data/models/section_correspondence.dart';
 
@@ -13,26 +13,30 @@ class OfflineBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final fg = isDark ? AppColors.verifiedFgDark : AppColors.verifiedFgLight;
-    final bg = isDark ? AppColors.verifiedBgDark : AppColors.verifiedBgLight;
+    final tokens = context.tokens;
 
     return Semantics(
       label: AppStrings.get(lang, 'offlineReady'),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
         decoration: BoxDecoration(
-          color: bg,
+          color: tokens.forestBg,
           borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
+          border: Border.all(
+            color: tokens.forest.withValues(alpha: 0.25),
+            width: 0.8,
+          ),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.offline_pin_outlined, size: 14, color: fg),
+            Icon(Icons.offline_pin_outlined, size: 14, color: tokens.forest),
             const SizedBox(width: 5),
             Text(
               AppStrings.get(lang, 'offlineReady'),
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(color: fg),
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                    color: tokens.forest,
+                  ),
             ),
           ],
         ),
@@ -60,23 +64,21 @@ class VerificationBadge extends StatelessWidget {
       return const SizedBox.shrink();
     }
 
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final tokens = context.tokens;
     final label = AppStrings.get(lang, 'verifiedBadge');
-    final fg = isDark ? AppColors.verifiedFgDark : AppColors.verifiedFgLight;
-    final bg = isDark ? AppColors.verifiedBgDark : AppColors.verifiedBgLight;
     const icon = Icons.verified_outlined;
 
     if (compact) {
       return Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 13, color: fg),
+          Icon(icon, size: 13, color: tokens.forest),
           const SizedBox(width: 5),
           Flexible(
             child: Text(
               label,
               style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                    color: fg,
+                    color: tokens.forest,
                     fontWeight: FontWeight.w500,
                   ),
               maxLines: 1,
@@ -90,17 +92,19 @@ class VerificationBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
+        color: tokens.forestBg,
+        borderRadius: BorderRadius.circular(AppSpacing.radiusChip),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 13.5, color: fg),
+          Icon(icon, size: 13.5, color: tokens.forest),
           const SizedBox(width: 5),
           Text(
             label,
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(color: fg),
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                  color: tokens.forest,
+                ),
           ),
         ],
       ),
@@ -121,23 +125,27 @@ class MappingBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final (fg, bg) = switch (type) {
+    final tokens = context.tokens;
+    final (fg, bg, borderColor) = switch (type) {
       MappingType.oneToOne => (
-          isDark ? AppColors.infoFgDark : AppColors.infoFgLight,
-          isDark ? AppColors.infoBgDark : AppColors.infoBgLight,
+          tokens.ipc,
+          tokens.ipcBg,
+          tokens.ipc.withValues(alpha: 0.16),
         ),
       MappingType.oneToMany || MappingType.manyToOne || MappingType.partial => (
-          isDark ? AppColors.pendingFgDark : AppColors.pendingFgLight,
-          isDark ? AppColors.pendingBgDark : AppColors.pendingBgLight,
+          tokens.terracotta,
+          tokens.parchment,
+          tokens.terracotta.withValues(alpha: 0.25),
         ),
       MappingType.noDirectEquivalent => (
-          isDark ? AppColors.cautionFgDark : AppColors.cautionFgLight,
-          isDark ? AppColors.cautionBgDark : AppColors.cautionBgLight,
+          tokens.danger,
+          tokens.dangerBg,
+          tokens.danger.withValues(alpha: 0.22),
         ),
       MappingType.newProvision => (
-          isDark ? AppColors.verifiedFgDark : AppColors.verifiedFgLight,
-          isDark ? AppColors.verifiedBgDark : AppColors.verifiedBgLight,
+          tokens.forest,
+          tokens.forestBg,
+          tokens.forest.withValues(alpha: 0.22),
         ),
     };
 
@@ -145,7 +153,8 @@ class MappingBadge extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
       decoration: BoxDecoration(
         color: bg,
-        borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
+        borderRadius: BorderRadius.circular(AppSpacing.radiusChip),
+        border: Border.all(color: borderColor, width: 0.8),
       ),
       child: Text(
         type.label(lang),
@@ -169,6 +178,7 @@ class EmptyStateView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
     final theme = Theme.of(context);
     return Center(
       child: SingleChildScrollView(
@@ -176,17 +186,25 @@ class EmptyStateView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 44, color: theme.colorScheme.outline),
+            Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: tokens.parchment,
+                shape: BoxShape.circle,
+                border: Border.all(color: tokens.border),
+              ),
+              child: Icon(icon, size: 32, color: tokens.navy),
+            ),
             const SizedBox(height: AppSpacing.md),
             Text(
               title,
-              style: theme.textTheme.titleMedium,
+              style: theme.textTheme.titleMedium?.copyWith(color: tokens.navy),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: AppSpacing.xs),
             Text(
               subtitle,
-              style: theme.textTheme.bodyMedium,
+              style: theme.textTheme.bodyMedium?.copyWith(color: tokens.textMuted),
               textAlign: TextAlign.center,
             ),
           ],
@@ -195,4 +213,3 @@ class EmptyStateView extends StatelessWidget {
     );
   }
 }
-

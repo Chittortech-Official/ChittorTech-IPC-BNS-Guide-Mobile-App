@@ -1,4 +1,4 @@
-/// Spacing and sizing constants aligned with Claude handover `design-tokens.json`.
+/// Heritage spacing and sizing tokens for NyayaSetu by ChittorTech.
 class AppSpacing {
   AppSpacing._();
 
@@ -10,11 +10,17 @@ class AppSpacing {
   static const double xl = 32;
   static const double xxl = 48;
 
+  static const double cardPadding = 16;
+  static const double sectionGap = 20;
+
   static const double radiusId = 4;
-  static const double radiusChip = 6;
+  static const double radiusChip = 8;
   static const double radiusSm = 8;
-  static const double radiusMd = 8;
+  static const double radiusButton = 10;
+  static const double radiusMd = 12;
+  static const double radiusCard = 12;
   static const double radiusLg = 16;
+  static const double radiusModal = 16;
   static const double radiusPill = 28;
 
   /// Minimum touch target size for field use (48x48dp).

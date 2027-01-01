@@ -61,6 +61,7 @@ Future<void> loadPersistedPreferences(WidgetRef ref) async {
   final savedDomain = await prefs.getLawDomain();
   // Safely read legacy theme preference without applying dark mode (light-mode only release).
   await prefs.getThemeMode();
+  if (!ref.context.mounted) return;
   ref.read(languageProvider.notifier).state = savedLang;
   ref.read(lawDomainProvider.notifier).state = savedDomain;
   ref.read(converterActFilterProvider.notifier).state = savedDomain.oldActCode;

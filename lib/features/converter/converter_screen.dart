@@ -316,8 +316,14 @@ class _ConverterScreenState extends ConsumerState<ConverterScreen> {
           domain.converterTitle(lang),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
+          style: theme.textTheme.titleLarge?.copyWith(
+            color: Colors.white,
+            fontWeight: FontWeight.w600,
+          ),
         ),
+        actions: const [
+          LanguageSwitcherAction(),
+        ],
       ),
       body: Center(
         child: ConstrainedBox(
@@ -353,6 +359,7 @@ class _ConverterScreenState extends ConsumerState<ConverterScreen> {
                             Expanded(
                               child: _DualConverterBox(
                                 actTitle: domain.oldShort,
+                                titleColor: tokens.ipc,
                                 hintText: AppStrings.get(lang, 'sectionNoHint'),
                                 controller: _leftController,
                                 onChanged: (val) {
@@ -376,16 +383,25 @@ class _ConverterScreenState extends ConsumerState<ConverterScreen> {
                               ),
                             ),
                             Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 6),
-                              child: Icon(
-                                Icons.swap_horiz_rounded,
-                                color: tokens.navy,
-                                size: 20,
+                              padding: const EdgeInsets.only(left: 8, right: 8, top: 18),
+                              child: Container(
+                                padding: const EdgeInsets.all(6),
+                                decoration: BoxDecoration(
+                                  color: tokens.parchment,
+                                  shape: BoxShape.circle,
+                                  border: Border.all(color: tokens.borderStrong),
+                                ),
+                                child: Icon(
+                                  Icons.swap_horiz_rounded,
+                                  color: tokens.forest,
+                                  size: 18,
+                                ),
                               ),
                             ),
                             Expanded(
                               child: _DualConverterBox(
                                 actTitle: domain.newShort,
+                                titleColor: tokens.bns,
                                 hintText: AppStrings.get(lang, 'sectionNoHint'),
                                 controller: _rightController,
                                 onChanged: (val) {
@@ -508,12 +524,14 @@ class _ConverterScreenState extends ConsumerState<ConverterScreen> {
 class _DualConverterBox extends StatelessWidget {
   const _DualConverterBox({
     required this.actTitle,
+    required this.titleColor,
     required this.hintText,
     required this.controller,
     required this.onChanged,
   });
 
   final String actTitle;
+  final Color titleColor;
   final String hintText;
   final TextEditingController controller;
   final ValueChanged<String> onChanged;
@@ -529,7 +547,7 @@ class _DualConverterBox extends StatelessWidget {
         Text(
           actTitle,
           style: theme.textTheme.labelLarge?.copyWith(
-            color: tokens.navy,
+            color: titleColor,
             fontWeight: FontWeight.w700,
             fontSize: 13,
           ),
@@ -539,7 +557,10 @@ class _DualConverterBox extends StatelessWidget {
           controller: controller,
           onChanged: onChanged,
           textInputAction: TextInputAction.search,
-          style: theme.textTheme.bodyMedium?.copyWith(fontSize: 14),
+          style: theme.textTheme.bodyMedium?.copyWith(
+            fontSize: 14,
+            color: tokens.text,
+          ),
           decoration: InputDecoration(
             hintText: hintText,
             hintStyle: theme.textTheme.bodyMedium?.copyWith(
@@ -554,8 +575,16 @@ class _DualConverterBox extends StatelessWidget {
               vertical: 10,
             ),
             border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
-              borderSide: BorderSide(color: tokens.border),
+              borderRadius: BorderRadius.circular(AppSpacing.radiusButton),
+              borderSide: BorderSide(color: tokens.border, width: 1.25),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(AppSpacing.radiusButton),
+              borderSide: BorderSide(color: tokens.border, width: 1.25),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(AppSpacing.radiusButton),
+              borderSide: BorderSide(color: tokens.forest, width: 1.8),
             ),
           ),
         ),

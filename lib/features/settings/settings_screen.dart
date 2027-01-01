@@ -7,10 +7,34 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_tokens.dart';
 import '../../core/utils/date_formatter.dart';
 import '../../data/providers/app_providers.dart';
+import '../../shared/widgets/app_shell_scaffold.dart';
 import '../../shared/widgets/motion_kit.dart';
+import '../../shared/widgets/tricolour_developer_footer.dart';
 
-class SettingsScreen extends ConsumerWidget {
+class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
+
+  @override
+  ConsumerState<SettingsScreen> createState() => _SettingsScreenState();
+}
+
+class _SettingsScreenState extends ConsumerState<SettingsScreen> {
+  final ScrollController _scrollController = ScrollController();
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  void _scrollToTop() {
+    if (!_scrollController.hasClients) return;
+    _scrollController.animateTo(
+      0,
+      duration: MotionKit.dur(context, const Duration(milliseconds: 380)),
+      curve: MotionKit.easeOutCubic,
+    );
+  }
 
   void _showHindiRestrictionDialog(BuildContext context) {
     final tokens = context.tokens;
@@ -79,7 +103,7 @@ class SettingsScreen extends ConsumerWidget {
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final lang = ref.watch(languageProvider);
     final tokens = context.tokens;
     final theme = Theme.of(context);
@@ -93,15 +117,25 @@ class SettingsScreen extends ConsumerWidget {
       backgroundColor: tokens.bg,
       appBar: AppBar(
         title: Text(AppStrings.get(lang, 'settingsTitle')),
+        actions: const [
+          LanguageSwitcherAction(),
+        ],
       ),
       body: SafeArea(
         top: false,
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: AppSpacing.maxContentWidth),
-            child: ListView(
-              padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
-              children: [
+        child: CustomScrollView(
+          controller: _scrollController,
+          slivers: [
+            SliverToBoxAdapter(
+              child: Center(
+                child: ConstrainedBox(
+                  constraints:
+                      const BoxConstraints(maxWidth: AppSpacing.maxContentWidth),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
                 // 1. Language Section
                 _SectionHeader(title: AppStrings.get(lang, 'language')),
                 _SettingsGroup(
@@ -206,15 +240,32 @@ class SettingsScreen extends ConsumerWidget {
                   children: [
                     _SettingsRow(
                       leadingIcon: Icons.verified_user_outlined,
-                      leadingColor: const Color(0xFF15803D),
+                      leadingColor: tokens.forest,
                       title: AppStrings.get(lang, 'privacyGuaranteeTitle'),
                       subtitle: AppStrings.get(lang, 'privacyGuaranteeBody'),
                     ),
                   ],
                 ),
-              ],
+                      ],
+                    ),
+                  ),
+                ),
+              ),
             ),
-          ),
+            SliverFillRemaining(
+              hasScrollBody: false,
+              child: Padding(
+                padding: const EdgeInsets.only(top: AppSpacing.lg),
+                child: Align(
+                  alignment: Alignment.bottomCenter,
+                  child: TricolourDeveloperFooter(
+                    lang: lang,
+                    onBackToTop: _scrollToTop,
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

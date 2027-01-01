@@ -109,14 +109,14 @@ class _SectionDetailScreenState extends ConsumerState<SectionDetailScreen> {
                               if (_section!.englishVerificationStatus == 'source_unavailable')
                                 _MetaChip(
                                   label: AppStrings.get(lang, 'sourceTextUnavailable'),
-                                  bg: const Color(0xFFE6E9F1),
+                                  bg: tokens.parchment,
                                   fg: tokens.text,
                                 ),
                               if (_section!.effectiveDate != null)
                                 _MetaChip(
                                   label:
                                       '${AppStrings.get(lang, 'effectiveDate')}: ${DateFormatter.formatDisplayDate(_section!.effectiveDate)}',
-                                  bg: const Color(0xFFE6E9F1),
+                                  bg: tokens.parchment,
                                   fg: tokens.text,
                                 ),
                             ],

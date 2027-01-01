@@ -6,8 +6,10 @@ import '../../core/l10n/app_strings.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_tokens.dart';
 import '../../core/utils/external_launcher.dart';
+import '../../shared/widgets/app_shell_scaffold.dart';
 import '../../shared/widgets/motion_kit.dart';
 import '../../shared/widgets/premium_ui_components.dart';
+import '../../shared/widgets/tricolour_developer_footer.dart';
 
 class FeedbackScreen extends ConsumerStatefulWidget {
   const FeedbackScreen({super.key});
@@ -20,6 +22,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
   static const String _contactEmail = 'contact@chittortech.in';
   static const int _maxFeedbackChars = 1500;
 
+  final _scrollController = ScrollController();
   final _formKey = GlobalKey<FormState>();
   final _nameCtrl = TextEditingController();
   final _emailCtrl = TextEditingController();
@@ -65,6 +68,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
 
   @override
   void dispose() {
+    _scrollController.dispose();
     _nameCtrl.dispose();
     _emailCtrl.dispose();
     _subjectCtrl.dispose();
@@ -348,6 +352,15 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
     );
   }
 
+  void _scrollToTop() {
+    if (!_scrollController.hasClients) return;
+    _scrollController.animateTo(
+      0,
+      duration: MotionKit.dur(context, const Duration(milliseconds: 380)),
+      curve: MotionKit.easeOutCubic,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final lang = ref.watch(languageProvider);
@@ -358,15 +371,25 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(AppStrings.get(lang, 'feedbackTitle')),
+        actions: const [
+          LanguageSwitcherAction(),
+        ],
       ),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: AppSpacing.maxContentWidth),
-          child: Form(
-            key: _formKey,
-            child: ListView(
-              padding: const EdgeInsets.all(AppSpacing.md),
-              children: [
+      body: CustomScrollView(
+        controller: _scrollController,
+        slivers: [
+          SliverToBoxAdapter(
+            child: Center(
+              child: ConstrainedBox(
+                constraints:
+                    const BoxConstraints(maxWidth: AppSpacing.maxContentWidth),
+                child: Form(
+                  key: _formKey,
+                  child: Padding(
+                    padding: const EdgeInsets.all(AppSpacing.md),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
                 NoticeBanner(
                   tone: NoticeTone.gold,
                   icon: Icons.mail_outline_rounded,
@@ -635,11 +658,25 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
                     ],
                   ),
                 ),
-                const SizedBox(height: AppSpacing.md),
-              ],
+                const SizedBox(height: AppSpacing.sm),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
             ),
           ),
-        ),
+          SliverFillRemaining(
+            hasScrollBody: false,
+            child: Align(
+              alignment: Alignment.bottomCenter,
+              child: TricolourDeveloperFooter(
+                lang: lang,
+                onBackToTop: _scrollToTop,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

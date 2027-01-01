@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/constants/app_constants.dart';
@@ -30,23 +31,27 @@ class _ChittorTechLegalAppState extends ConsumerState<ChittorTechLegalApp> {
   @override
   Widget build(BuildContext context) {
     final lang = ref.watch(languageProvider);
+    final isHindi = lang == AppLanguage.hi;
 
-    return MaterialApp.router(
-      title: AppConstants.appName,
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light(),
-      themeMode: ThemeMode.light,
-      locale: Locale(lang == AppLanguage.hi ? 'hi' : 'en', 'IN'),
-      supportedLocales: const [
-        Locale('en', 'IN'),
-        Locale('hi', 'IN'),
-      ],
-      localizationsDelegates: const [
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
-      routerConfig: appRouter,
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: AppTheme.systemOverlayStyle,
+      child: MaterialApp.router(
+        title: AppConstants.appName,
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.light(isHindi: isHindi),
+        themeMode: ThemeMode.light,
+        locale: Locale(isHindi ? 'hi' : 'en', 'IN'),
+        supportedLocales: const [
+          Locale('en', 'IN'),
+          Locale('hi', 'IN'),
+        ],
+        localizationsDelegates: const [
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        routerConfig: appRouter,
+      ),
     );
   }
 }

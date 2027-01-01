@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../core/constants/app_constants.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants/app_constants.dart';
@@ -33,8 +32,7 @@ class AppShellScaffold extends ConsumerWidget {
     final navDuration = MotionKit.dur(context, const Duration(milliseconds: 240));
     final clampedScaler = MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3);
 
-    final isDark = theme.brightness == Brightness.dark;
-    final activeAccent = isDark ? const Color(0xFFFBBF24) : tokens.navy;
+    final activeAccent = tokens.forest;
     final tabs = [
       _NavTabSpec(
         label: lang == AppLanguage.hi ? 'घटना खोज' : 'Incident',
@@ -76,11 +74,11 @@ class AppShellScaffold extends ConsumerWidget {
         decoration: BoxDecoration(
           color: tokens.surface,
           border: Border(top: BorderSide(color: tokens.border, width: 1.0)),
-          boxShadow: const [
+          boxShadow: [
             BoxShadow(
-              color: Color(0x0D0B1F4B),
+              color: tokens.navy.withValues(alpha: 0.05),
               blurRadius: 8,
-              offset: Offset(0, -2),
+              offset: const Offset(0, -2),
             ),
           ],
         ),
@@ -94,9 +92,7 @@ class AppShellScaffold extends ConsumerWidget {
                 children: List.generate(tabs.length, (index) {
                   final tab = tabs[index];
                   final isSelected = currentIdx == index;
-                  final fg = isSelected
-                      ? tab.accent
-                      : const Color(0xFF64748B);
+                  final fg = isSelected ? tab.accent : tokens.textMuted;
 
                   return Expanded(
                     child: Semantics(
@@ -123,7 +119,7 @@ class AppShellScaffold extends ConsumerWidget {
                                 height: 32,
                                 decoration: BoxDecoration(
                                   color: isSelected
-                                      ? tab.accent.withValues(alpha: isDark ? 0.22 : 0.12)
+                                      ? tokens.forestBg
                                       : Colors.transparent,
                                   borderRadius: BorderRadius.circular(16),
                                 ),
@@ -203,11 +199,21 @@ class _ChittorTechDrawer extends StatelessWidget {
       ),
       _DrawerMenuItem(
         icon: Icons.workspace_premium_outlined,
-        label: lang == AppLanguage.hi
-            ? 'समर्पण एवं आभार'
-            : 'Guidance & Acknowledgement',
+        label: lang == AppLanguage.hi ? 'आभार' : 'Gratitude',
+        subtitle: lang == AppLanguage.hi
+            ? 'चित्तौड़गढ़ पुलिस के प्रति सम्मान'
+            : 'Acknowledging Chittorgarh Police',
         selected: false,
-        onTap: () => onOpenRoute('/guidance-acknowledgements'),
+        onTap: () => onOpenRoute('/gratitude'),
+      ),
+      _DrawerMenuItem(
+        icon: Icons.account_balance_outlined,
+        label: lang == AppLanguage.hi ? 'चित्र दीर्घा' : 'Gallery',
+        subtitle: lang == AppLanguage.hi
+            ? 'भारतीय विधिक एवं संवैधानिक विरासत'
+            : 'Indian Legal & Constitutional Heritage',
+        selected: false,
+        onTap: () => onOpenRoute('/gallery'),
       ),
       _DrawerMenuItem(
         icon: Icons.settings_outlined,
@@ -225,19 +231,29 @@ class _ChittorTechDrawer extends StatelessWidget {
       child: SafeArea(
         child: Column(
           children: [
-            // Clean white header inspired by RPP Akhand Bharat
-            Padding(
+            // Clean heritage drawer header with ChittorTech logo & ivory frame
+            Container(
+              width: double.infinity,
+              color: tokens.bg,
               padding: const EdgeInsets.fromLTRB(20, 22, 20, 18),
               child: Column(
                 children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(14),
-                    child: Image.asset(
-                      AppConstants.officialLogoAsset,
-                      width: 72,
-                      height: 72,
-                      fit: BoxFit.contain,
-                      semanticLabel: AppConstants.appName,
+                  Container(
+                    padding: const EdgeInsets.all(6),
+                    decoration: BoxDecoration(
+                      color: tokens.surface,
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: tokens.borderStrong),
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(12),
+                      child: Image.asset(
+                        AppConstants.officialLogoAsset,
+                        width: 64,
+                        height: 64,
+                        fit: BoxFit.contain,
+                        semanticLabel: AppConstants.appName,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -254,7 +270,7 @@ class _ChittorTechDrawer extends StatelessWidget {
                     AppStrings.get(lang, 'statutoryTagline'),
                     textAlign: TextAlign.center,
                     style: theme.textTheme.bodySmall?.copyWith(
-                      color: tokens.gold,
+                      color: tokens.goldText,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -271,7 +287,7 @@ class _ChittorTechDrawer extends StatelessWidget {
                     child: Text(
                       AppStrings.get(lang, 'aboutAndSupport'),
                       style: theme.textTheme.labelSmall?.copyWith(
-                        color: tokens.gold,
+                        color: tokens.goldText,
                         letterSpacing: 0.7,
                       ),
                     ),
@@ -303,7 +319,7 @@ class _DrawerTile extends StatelessWidget {
     final tokens = context.tokens;
     final theme = Theme.of(context);
     return Material(
-      color: item.selected ? tokens.navy.withValues(alpha: 0.06) : Colors.transparent,
+      color: item.selected ? tokens.forestBg : Colors.transparent,
       child: InkWell(
         onTap: item.onTap,
         child: ConstrainedBox(
@@ -314,7 +330,11 @@ class _DrawerTile extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 13),
             child: Row(
               children: [
-                Icon(item.icon, size: 22, color: tokens.navy),
+                Icon(
+                  item.icon,
+                  size: 22,
+                  color: item.selected ? tokens.forest : tokens.navy,
+                ),
                 const SizedBox(width: 16),
                 Expanded(
                   child: Column(
@@ -324,7 +344,7 @@ class _DrawerTile extends StatelessWidget {
                       Text(
                         item.label,
                         style: theme.textTheme.bodyMedium?.copyWith(
-                          color: item.selected ? tokens.navy : tokens.text,
+                          color: item.selected ? tokens.forest : tokens.text,
                           fontWeight: item.selected ? FontWeight.w700 : FontWeight.w500,
                         ),
                       ),
@@ -387,33 +407,95 @@ class LanguageSwitcherAction extends ConsumerWidget {
     final lang = ref.watch(languageProvider);
     final isHi = lang == AppLanguage.hi;
     final tokens = context.tokens;
+    final theme = Theme.of(context);
+    final isNarrow = MediaQuery.sizeOf(context).width < 360;
 
     return Padding(
-      padding: const EdgeInsets.only(right: 12),
+      padding: const EdgeInsets.only(right: 10),
       child: Semantics(
         button: true,
         label: isHi ? 'Switch language to English' : 'भाषा हिंदी में बदलें',
         child: InkWell(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(20),
           onTap: () {
             final next = isHi ? AppLanguage.en : AppLanguage.hi;
             setAppLanguage(ref, next);
           },
-          child: Container(
-            width: 34,
-            height: 34,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: tokens.gold.withValues(alpha: 0.16),
-              borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: tokens.gold.withValues(alpha: 0.7)),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              minHeight: 36,
+              minWidth: 44,
             ),
-            child: Text(
-              isHi ? 'H' : 'E',
-              style: TextStyle(
-                color: tokens.gold,
-                fontWeight: FontWeight.w800,
-                fontSize: 15,
+            child: Container(
+              padding: EdgeInsets.symmetric(
+                horizontal: isNarrow ? 9 : 11,
+                vertical: 6,
+              ),
+              decoration: BoxDecoration(
+                color: tokens.navy2,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(
+                  color: tokens.gold.withValues(alpha: 0.72),
+                  width: 1.0,
+                ),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.translate_rounded,
+                    size: 14,
+                    color: tokens.gold,
+                  ),
+                  const SizedBox(width: 5),
+                  if (isNarrow)
+                    Text(
+                      isHi ? 'Eng' : 'हिंदी',
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w700,
+                        height: 1.2,
+                      ),
+                    )
+                  else
+                    Text.rich(
+                      TextSpan(
+                        children: [
+                          TextSpan(
+                            text: 'हिंदी',
+                            style: TextStyle(
+                              color: isHi
+                                  ? tokens.gold
+                                  : Colors.white.withValues(alpha: 0.8),
+                              fontWeight:
+                                  isHi ? FontWeight.w700 : FontWeight.w500,
+                            ),
+                          ),
+                          TextSpan(
+                            text: ' / ',
+                            style: TextStyle(
+                              color: Colors.white.withValues(alpha: 0.45),
+                              fontWeight: FontWeight.w400,
+                            ),
+                          ),
+                          TextSpan(
+                            text: 'Eng',
+                            style: TextStyle(
+                              color: !isHi
+                                  ? tokens.gold
+                                  : Colors.white.withValues(alpha: 0.8),
+                              fontWeight:
+                                  !isHi ? FontWeight.w700 : FontWeight.w500,
+                            ),
+                          ),
+                        ],
+                      ),
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        fontSize: 12.5,
+                        height: 1.25,
+                      ),
+                    ),
+                ],
               ),
             ),
           ),

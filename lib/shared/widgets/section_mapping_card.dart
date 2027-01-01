@@ -141,14 +141,14 @@ class _SectionMappingCardState extends State<SectionMappingCard> {
                   children: [
                     IdTag(label: pair[0].$1, color: pair[0].$2, bg: pair[0].$3),
                     if (pair.length > 1) ...[
-                      Icon(Icons.chevron_right_rounded, size: 18, color: tokens.textMuted),
+                      Icon(Icons.chevron_right_rounded, size: 18, color: tokens.goldText),
                       for (var i = 1; i < pair.length; i++)
                         IdTag(label: pair[i].$1, color: pair[i].$2, bg: pair[i].$3),
                       if (extraCounterparts > 0)
                         IdTag(
                           label: '+$extraCounterparts',
                           color: tokens.textMuted,
-                          bg: tokens.bg,
+                          bg: tokens.parchment,
                         ),
                     ],
                     if (primaryCorr != null)
@@ -182,7 +182,9 @@ class _SectionMappingCardState extends State<SectionMappingCard> {
                                 explanation,
                                 maxLines: 3,
                                 overflow: TextOverflow.ellipsis,
-                                style: theme.textTheme.bodySmall,
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: tokens.textMuted,
+                                ),
                               ),
                               const SizedBox(height: AppSpacing.sm),
                               Wrap(
