@@ -9,6 +9,7 @@ class AppConstants {
   static const String officialLogoAsset = 'assets/branding/chittortech_brand_mark.png';
   static const String brandWordmarkAsset = 'assets/branding/chittortech_logo.png';
   static const String legacyLogoAsset = 'assets/branding/chittortech_ipc_bns_guide_logo.png';
+  static const String rajasthanPoliceEmblemAsset = 'assets/branding/rajasthan_police_emblem.png';
 
   // Heritage illustration assets (offline bundled, mobile-optimized WebP)
   static const String courtIllustrationAsset = 'assets/illustrations/court.webp';

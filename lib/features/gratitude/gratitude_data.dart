@@ -37,8 +37,8 @@ const List<GratitudeOfficerEntry> gratitudeSeniorOfficers = [
     id: 'dharmendra-singh-yadav',
     nameEn: 'Shri Dharmendra Singh Yadav, IPS',
     nameHi: 'श्री धर्मेन्द्र सिंह यादव, आईपीएस (IPS)',
-    roleEn: 'Superintendent of Police, Chittorgarh',
-    roleHi: 'पुलिस अधीक्षक, चित्तौड़गढ़',
+    roleEn: 'Senior Superintendent of Police, Chittorgarh',
+    roleHi: 'वरिष्ठ पुलिस अधीक्षक, चित्तौड़गढ़',
     taglineEn: 'Strength in leadership. Vision in innovation.',
     taglineHi: 'नेतृत्व में दृढ़ता। नवाचार में दूरदर्शिता।',
     parasEn: [
@@ -83,8 +83,8 @@ const List<GratitudeOfficerEntry> gratitudeSeniorOfficers = [
     id: 'kartikeya-verma',
     nameEn: 'Shri Kartikeya Verma, IPS',
     nameHi: 'श्री कार्तिकेय वर्मा, आईपीएस (IPS)',
-    roleEn: 'IPS Probationer',
-    roleHi: 'प्रशिक्षु आईपीएस अधिकारी',
+    roleEn: 'IPS',
+    roleHi: 'आईपीएस',
     taglineEn: 'Fresh perspectives. Meaningful innovation.',
     taglineHi: 'नवीन दृष्टिकोण। सार्थक नवाचार।',
     parasEn: [

@@ -334,21 +334,18 @@ class _OfficerCard extends StatelessWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Neutral native officer recognition badge (no police insignia).
-                Container(
+                SizedBox(
                   width: 44,
                   height: 44,
-                  decoration: BoxDecoration(
-                    color: tokens.navyBg,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(
-                      color: tokens.navy.withValues(alpha: 0.16),
-                    ),
-                  ),
-                  child: Icon(
-                    Icons.account_balance_outlined,
-                    size: 22,
-                    color: tokens.navy,
+                  child: Image.asset(
+                    AppConstants.rajasthanPoliceEmblemAsset,
+                    width: 44,
+                    height: 44,
+                    fit: BoxFit.contain,
+                    filterQuality: FilterQuality.high,
+                    semanticLabel: isHi
+                        ? 'राजस्थान पुलिस प्रतीक चिह्न'
+                        : 'Rajasthan Police emblem',
                   ),
                 ),
                 const SizedBox(width: 12),

@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:chittortech_police_legal_assistant/app.dart';
+import 'package:chittortech_police_legal_assistant/core/constants/app_constants.dart';
 import 'package:chittortech_police_legal_assistant/core/l10n/app_strings.dart';
 import 'package:chittortech_police_legal_assistant/core/theme/app_theme.dart';
 import 'package:chittortech_police_legal_assistant/data/local/database_helper.dart';
@@ -62,6 +63,17 @@ void main() {
       expect(officer.roleEn, isNotEmpty);
       expect(officer.roleHi, isNotEmpty);
     }
+    final yadav = gratitudeSeniorOfficers
+        .firstWhere((o) => o.id == 'dharmendra-singh-yadav');
+    expect(yadav.roleEn, 'Senior Superintendent of Police, Chittorgarh');
+    expect(yadav.roleHi, 'वरिष्ठ पुलिस अधीक्षक, चित्तौड़गढ़');
+    final verma = gratitudeSeniorOfficers
+        .firstWhere((o) => o.id == 'kartikeya-verma');
+    expect(verma.roleEn, 'IPS');
+    expect(verma.roleHi, 'आईपीएस');
+    expect(verma.roleEn.toLowerCase(), isNot(contains('probation')));
+    expect(verma.roleEn.toLowerCase(), isNot(contains('trainee')));
+    expect(verma.roleHi, isNot(contains('प्रशिक्षु')));
   });
 
   testWidgets('Drawer has single Gratitude entry that navigates offline to GratitudeScreen',
@@ -122,6 +134,24 @@ void main() {
 
     expect(find.text('Acknowledging Chittorgarh Police'), findsOneWidget);
     expect(find.text('With respect, appreciation, and gratitude.'), findsOneWidget);
+    expect(find.byIcon(Icons.account_balance_outlined), findsNothing);
+    final enEmblems = tester.widgetList<Image>(find.byType(Image)).where((img) {
+      final provider = img.image;
+      return provider is AssetImage &&
+          provider.assetName == AppConstants.rajasthanPoliceEmblemAsset;
+    }).toList();
+    expect(enEmblems.length, 3);
+
+    await tester.scrollUntilVisible(
+      find.text('Shri Dharmendra Singh Yadav, IPS'),
+      300,
+    );
+    expect(find.text('Shri Dharmendra Singh Yadav, IPS'), findsOneWidget);
+    expect(
+      find.text('Senior Superintendent of Police, Chittorgarh'),
+      findsOneWidget,
+    );
+    expect(find.text('Superintendent of Police, Chittorgarh'), findsNothing);
 
     // Expand second officer and verify paragraph expansion works cleanly
     final secondToggle = find.byKey(const Key('officer_toggle_gajendra-singh-jodha'));
@@ -135,6 +165,9 @@ void main() {
 
     await tester.scrollUntilVisible(find.text('Shri Kartikeya Verma, IPS'), 300);
     expect(find.text('Shri Kartikeya Verma, IPS'), findsOneWidget);
+    expect(find.text('IPS'), findsOneWidget);
+    expect(find.textContaining('Probationer'), findsNothing);
+    expect(find.textContaining('Trainee'), findsNothing);
 
     await tester.scrollUntilVisible(
       find.text('A Shared Journey of Digital Innovation'),
@@ -179,12 +212,29 @@ void main() {
 
     expect(find.text('आभार'), findsOneWidget);
     expect(find.text('चित्तौड़गढ़ पुलिस के प्रति सादर आभार'), findsOneWidget);
+    expect(find.byIcon(Icons.account_balance_outlined), findsNothing);
+    final hiEmblems = tester.widgetList<Image>(find.byType(Image)).where((img) {
+      final provider = img.image;
+      return provider is AssetImage &&
+          provider.assetName == AppConstants.rajasthanPoliceEmblemAsset;
+    }).toList();
+    expect(hiEmblems.length, 3);
 
     await tester.scrollUntilVisible(
       find.text('श्री धर्मेन्द्र सिंह यादव, आईपीएस (IPS)'),
       300,
     );
     expect(find.text('श्री धर्मेन्द्र सिंह यादव, आईपीएस (IPS)'), findsOneWidget);
+    expect(find.text('वरिष्ठ पुलिस अधीक्षक, चित्तौड़गढ़'), findsOneWidget);
+    expect(find.text('पुलिस अधीक्षक, चित्तौड़गढ़'), findsNothing);
+
+    await tester.scrollUntilVisible(
+      find.text('श्री कार्तिकेय वर्मा, आईपीएस (IPS)'),
+      300,
+    );
+    expect(find.text('श्री कार्तिकेय वर्मा, आईपीएस (IPS)'), findsOneWidget);
+    expect(find.text('आईपीएस'), findsOneWidget);
+    expect(find.textContaining('प्रशिक्षु'), findsNothing);
 
     await tester.scrollUntilVisible(
       find.text('डिजिटल नवाचार की साझा यात्रा'),
