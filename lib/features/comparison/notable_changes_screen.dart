@@ -161,35 +161,28 @@ class _NotableChangesScreenState extends ConsumerState<NotableChangesScreen> {
                     bottom: BorderSide(color: tokens.border, width: 1.0),
                   ),
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const LegalDomainSelector(),
-                    const SizedBox(height: AppSpacing.xs),
-                    SingleRowFilterBar<MappingType?>(
-                      options: [
-                        FilterOption(value: null, label: AppStrings.get(lang, 'filterAll')),
-                        FilterOption(
-                          value: MappingType.oneToMany,
-                          label: MappingType.oneToMany.label(lang),
-                        ),
-                        FilterOption(
-                          value: MappingType.partial,
-                          label: MappingType.partial.label(lang),
-                        ),
-                        FilterOption(
-                          value: MappingType.newProvision,
-                          label: MappingType.newProvision.label(lang),
-                        ),
-                      ],
-                      selected: _filterType,
-                      onSelected: (val) {
-                        if (_filterType == val) return;
-                        setState(() => _filterType = val);
-                        _loadChanges(reset: true);
-                      },
+                child: SingleRowFilterBar<MappingType?>(
+                  options: [
+                    FilterOption(value: null, label: AppStrings.get(lang, 'filterAll')),
+                    FilterOption(
+                      value: MappingType.oneToMany,
+                      label: MappingType.oneToMany.label(lang),
+                    ),
+                    FilterOption(
+                      value: MappingType.partial,
+                      label: MappingType.partial.label(lang),
+                    ),
+                    FilterOption(
+                      value: MappingType.newProvision,
+                      label: MappingType.newProvision.label(lang),
                     ),
                   ],
+                  selected: _filterType,
+                  onSelected: (val) {
+                    if (_filterType == val) return;
+                    setState(() => _filterType = val);
+                    _loadChanges(reset: true);
+                  },
                 ),
               ),
               Expanded(

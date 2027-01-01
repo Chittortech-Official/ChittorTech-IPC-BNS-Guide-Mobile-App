@@ -6,6 +6,8 @@ import 'package:chittortech_police_legal_assistant/core/theme/app_typography.dar
 import 'package:chittortech_police_legal_assistant/data/local/database_helper.dart';
 import 'package:chittortech_police_legal_assistant/data/models/section_correspondence.dart';
 import 'package:chittortech_police_legal_assistant/data/providers/app_providers.dart';
+import 'package:chittortech_police_legal_assistant/features/comparison/notable_changes_screen.dart';
+import 'package:chittortech_police_legal_assistant/features/converter/converter_screen.dart';
 import 'package:chittortech_police_legal_assistant/features/home/home_screen.dart';
 import 'package:chittortech_police_legal_assistant/shared/widgets/app_shell_scaffold.dart';
 import 'package:chittortech_police_legal_assistant/shared/widgets/premium_ui_components.dart';
@@ -197,6 +199,66 @@ void main() {
     expect(newText.style?.color, AppColors.forestGreen);
     final activeSegText = tester.widget<Text>(find.text('One'));
     expect(activeSegText.style?.color, AppColors.forestGreen);
+  });
+
+  testWidgets('LegalDomainSelector is absent from Changes screen and present in Converter screen',
+      (tester) async {
+    Future<void> waitForLoad() async {
+      for (var i = 0; i < 30; i++) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+        await tester.pump();
+        if (find.byType(CircularProgressIndicator).evaluate().isEmpty) {
+          break;
+        }
+      }
+      await tester.pump(const Duration(milliseconds: 300));
+    }
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          languageProvider.overrideWith((ref) => AppLanguage.en),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.light(isHindi: false),
+          home: const MediaQuery(
+            data: MediaQueryData(size: Size(412, 800)),
+            child: NotableChangesScreen(),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    await waitForLoad();
+
+    expect(find.byType(LegalDomainSelector), findsNothing);
+    expect(find.byType(SingleRowFilterBar<MappingType?>), findsOneWidget);
+    expect(find.text('Procedure'), findsNothing);
+    expect(find.text('Evidence'), findsNothing);
+    expect(tester.takeException(), isNull);
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          languageProvider.overrideWith((ref) => AppLanguage.en),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.light(isHindi: false),
+          home: const MediaQuery(
+            data: MediaQueryData(size: Size(412, 800)),
+            child: ConverterScreen(),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    await waitForLoad();
+
+    expect(find.byType(LegalDomainSelector), findsOneWidget);
+    expect(find.text('Offences'), findsOneWidget);
+    expect(find.text('Procedure'), findsOneWidget);
+    expect(find.text('Evidence'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 }
 
